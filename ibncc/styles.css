@@ -247,3 +247,11 @@ a.contexto::after { content: "▾"; font-size: 11px; opacity: .7; }
   #impressao .imp-kv td:first-child { font-weight: 700; }
   #impressao tr { break-inside: avoid; }
 }
+
+.etapa-card { margin-bottom: 12px; padding: 18px 18px; }
+.etapa-card b.serif { font-size: 24px; display: block; }
+.etapa-card .fonte { margin: 2px 0 8px; }
+.etapa-status { display: inline-block; font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #ecebe8; color: #555; }
+.etapa-status.ok { background: rgba(90,124,111,.14); color: var(--salvia); font-weight: 600; }
+.etapa-card.em-prep b.serif { color: #6b6b6b; }
+.continuar { margin: 4px 0 18px; border-color: var(--salvia); }

@@ -5,7 +5,7 @@
   const CAT = window.IBNCC_CATALOGO;
   const REG = {};
   window.IBNCC_REGISTRAR = (id, obj) => { REG[id] = Object.assign({ id }, obj); };
-  const VERSAO_APP = '0.12 (teste)';
+  const VERSAO_APP = '0.13 (teste)';
 
   // ---------- utilidades ----------
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -264,22 +264,43 @@
   }
 
   // ---------- telas ----------
-  function telaEscolher(etapaFoco) {
-    const etapas = CAT.etapas.map((e) => {
-      const anos = e.anos.length
-        ? `<div class="anos">${e.anos.map((a) => {
-          if (!disponivel(a)) return `<div class="ano-item indisponivel"><b>${esc(a.nome)}</b><span>Em preparação</span></div>`;
-          return `<div class="ano-item"><b>${esc(a.nome)}</b><div class="ano-comps">${a.componentes.map((c) => `<a href="#/ir/${a.id}/${c.id}">${esc(c.nome)}</a>`).join('')}</div>${(a.em_preparacao || []).length ? `<span class="fonte">Em preparação: ${esc(lista(a.em_preparacao))}</span>` : ''}</div>`;
-        }).join('')}</div>`
-        : '<p class="fonte" style="margin:6px 0 0">Em preparação. No Ensino Médio, as habilidades são organizadas por área do conhecimento, para as três séries.</p>';
-      return `<section class="cartao etapa${etapaFoco === e.id ? ' foco' : ''}" id="etapa-${e.id}"><h2 style="margin-top:0">${esc(e.nome)}</h2><p class="fonte" style="margin:0 0 10px">${esc(e.sub)}</p>${anos}</section>`;
+  const etapaDoAno = (id) => { const r = acharAno(id); return r ? r.etapa : null; };
+  function resumoEtapa(e) {
+    const disp = e.anos.filter(disponivel);
+    if (!disp.length) return { ok: false, txt: 'Em preparação' };
+    const n = new Set(disp.flatMap((a) => a.componentes.map((c) => c.id))).size;
+    const faixa = disp.length > 1 ? `${disp[0].nome.replace(' ano', '')} ao ${disp[disp.length - 1].nome}` : disp[0].nome;
+    return { ok: true, txt: `Disponível: ${faixa} · ${n} disciplinas, com Computação` };
+  }
+  function telaInicio() {
+    const c = compAtual();
+    const continuar = c ? `<a class="cartao cartao-link continuar" href="#/bimestres"><div><p class="rotulo" style="margin:0">Continuar de onde parou</p><b class="serif" style="font-size:20px">${esc(c.nome)} · ${esc(ANO.nome)}</b>${TURMAS.length > 1 ? `<div class="fonte">${esc(turmaAtual().nome)}</div>` : ''}</div><span class="seta">→</span></a>` : '';
+    const cards = CAT.etapas.map((e) => {
+      const r = resumoEtapa(e);
+      return `<a class="cartao cartao-link etapa-card${r.ok ? '' : ' em-prep'}" href="#/etapa/${e.id}"><div><b class="serif">${esc(e.nome)}</b><div class="fonte">${esc(e.sub)}</div><span class="etapa-status${r.ok ? ' ok' : ''}">${esc(r.txt)}</span></div><span class="seta">→</span></a>`;
     }).join('');
     tela.innerHTML = `
-      <p class="rotulo">${atual ? 'Trocar etapa, ano ou disciplina' : 'Boas-vindas'}</p>
-      <h1>O que você vai acompanhar?</h1>
-      <p class="descricao">Escolha o ano e a disciplina. Só os dados do ano escolhido são guardados no aparelho, e é possível trocar a qualquer momento.</p>
-      ${etapas}`;
-    if (etapaFoco) setTimeout(() => { const el = $('#etapa-' + etapaFoco); if (el) el.scrollIntoView({ block: 'start' }); }, 30);
+      <p class="rotulo">Boas-vindas</p>
+      <h1>BNCC para acompanhar o ano letivo</h1>
+      <p class="descricao">As habilidades de cada ano, organizadas por bimestre, com explicações, Computação integrada e pontes entre as disciplinas. A escolha começa pela etapa de ensino.</p>
+      ${continuar}
+      <h2>Etapas</h2>
+      ${cards}`;
+  }
+  function telaEscolher(etapaId) {
+    const e = CAT.etapas.find((x) => x.id === etapaId) || (ANO && etapaDoAno(ANO.id));
+    if (!e) return telaInicio();
+    const anos = e.anos.length
+      ? `<div class="anos">${e.anos.map((a) => {
+        if (!disponivel(a)) return `<div class="ano-item indisponivel"><b>${esc(a.nome)}</b><span>Em preparação</span></div>`;
+        return `<div class="ano-item"><b>${esc(a.nome)}</b><div class="ano-comps">${a.componentes.map((c) => `<a href="#/ir/${a.id}/${c.id}">${esc(c.nome)}</a>`).join('')}</div>${(a.em_preparacao || []).length ? `<span class="fonte">Em preparação: ${esc(lista(a.em_preparacao))}</span>` : ''}</div>`;
+      }).join('')}</div>`
+      : '<p class="fonte" style="margin:6px 0 0">Em preparação. No Ensino Médio, as habilidades são organizadas por área do conhecimento, para as três séries.</p>';
+    tela.innerHTML = `
+      <p class="rotulo"><a href="#/inicio">← Todas as etapas</a></p>
+      <h1>${esc(e.nome)}</h1>
+      <p class="descricao">${esc(e.sub)}. ${e.anos.some(disponivel) ? 'A escolha do ano e da disciplina abre o acompanhamento. Só os dados do ano escolhido são guardados no aparelho, e é possível trocar a qualquer momento.' : ''}</p>
+      <section class="cartao etapa">${anos}</section>`;
   }
 
   function telaBimestres(n) {
@@ -390,7 +411,7 @@
       <p class="rotulo">Sobre o aplicativo</p>
       <h1>I-BNCC</h1>
       <p class="descricao">A BNCC em formato de aplicativo, para consulta rápida e acompanhamento do que foi trabalhado em sala. Esta versão de teste traz ${esc(disponiveis())}, com as habilidades de Computação integradas de forma transversal. As demais disciplinas e anos estão em preparação.</p>
-      <div class="botoes" style="margin-bottom:12px"><a class="btn" href="#/escolher">Trocar etapa, ano ou disciplina</a></div>
+      <div class="botoes" style="margin-bottom:12px"><a class="btn" href="#/inicio">Trocar etapa, ano ou disciplina</a></div>
 
       <div class="cartao">
         <h3 style="margin-top:0">O que é oficial e o que é sugestão</h3>
@@ -853,14 +874,14 @@
   let ultimaAba = 'bimestres';
   function render() {
     const partes = location.hash.replace(/^#\/?/, '').split('/');
-    let aba = partes[0] || (ANO ? 'bimestres' : 'escolher');
+    let aba = partes[0] || (ANO ? 'bimestres' : 'inicio');
     if (aba === 'ir') {
       selecionar(partes[1], partes[2]).then(() => { history.replaceState(null, '', '#/bimestres'); render(); })
-        .catch(() => { history.replaceState(null, '', '#/escolher'); render(); });
+        .catch(() => { history.replaceState(null, '', '#/inicio'); render(); });
       return;
     }
-    if (aba === 'etapa') { aba = 'escolher'; partes[1] = partes[1] || ''; }
-    if (!ANO && aba !== 'escolher') aba = 'escolher';
+    if (aba === 'etapa') aba = 'escolher';
+    if (!ANO && !['escolher', 'inicio'].includes(aba)) aba = 'inicio';
     if (aba === 'h') {
       const c = partes[1];
       if (HAB[c] || CO[c]) { if ($('#painel').hidden) { renderAba(ultimaAba); abrir(c); } return; }
@@ -878,7 +899,7 @@
     renderAba(aba, partes[1]);
   }
   function renderAba(aba, arg) {
-    const telas = { escolher: () => telaEscolher(arg), bimestres: () => telaBimestres(arg), trilha: telaTrilha, computacao: telaComputacao, buscar: telaBuscar, sobre: telaSobre,
+    const telas = { inicio: telaInicio, escolher: () => telaEscolher(arg), bimestres: () => telaBimestres(arg), trilha: telaTrilha, computacao: telaComputacao, buscar: telaBuscar, sobre: telaSobre,
       planejar: telaPlanejar, plano: () => telaPlano(arg), relatorio: () => telaRelatorio(arg) };
     if (!telas[aba]) aba = 'bimestres';
     if (aba !== ultimaAba) window.scrollTo(0, 0);
