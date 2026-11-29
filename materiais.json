@@ -12,7 +12,7 @@
     {
      "slug": "anos-iniciais",
      "nome": "Anos Iniciais",
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -53,7 +53,7 @@
     {
      "slug": "matematica",
      "nome": "Matemática",
-     "total": 1
+     "total": 2
     },
     {
      "slug": "computacao",
@@ -74,7 +74,7 @@
     {
      "slug": "downloads",
      "nome": "Material gratuito",
-     "total": 20
+     "total": 21
     },
     {
      "slug": "recursos",
@@ -85,6 +85,28 @@
   }
  ],
  "materiais": [
+  {
+   "slug": "atividade-bncc-ef01ma10-sequencias-e-padroes",
+   "titulo": "Atividade BNCC EF01MA10: Sequências e Padrões",
+   "descricao": "Baixe atividade de Matemática 1º ano alinhada à BNCC EF01MA10 sobre sequências recursivas, padrões e pensamento algébrico, com gabarito e fichas…",
+   "tipo": "downloads",
+   "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/11/caminho-educativo-com-blocos-coloridos-e-formas-geometricas-6b0cac11af42a.png",
+   "etapa": [
+    "anos-iniciais"
+   ],
+   "area": [
+    "matematica"
+   ],
+   "rotulos": [
+    "Anos Iniciais",
+    "Matemática",
+    "Material Didático"
+   ],
+   "habilidades": [
+    "EF01MA10"
+   ],
+   "data": "2026-11-29T22:50:58.000Z"
+  },
   {
    "slug": "a-aventura-dos-numeros-na-vila-dos-bichinhos-atividade-de-matematica-para-o-1o-ano-ef01ma01",
    "titulo": "A Aventura dos Números na Vila dos Bichinhos: Atividade de Matemática para o 1º Ano (EF01MA01)",
