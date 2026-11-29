@@ -5,7 +5,7 @@
   const CAT = window.IBNCC_CATALOGO;
   const REG = {};
   window.IBNCC_REGISTRAR = (id, obj) => { REG[id] = Object.assign({ id }, obj); };
-  const VERSAO_APP = '0.13 (teste)';
+  const VERSAO_APP = '0.14 (teste)';
 
   // ---------- utilidades ----------
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -277,7 +277,9 @@
     const continuar = c ? `<a class="cartao cartao-link continuar" href="#/bimestres"><div><p class="rotulo" style="margin:0">Continuar de onde parou</p><b class="serif" style="font-size:20px">${esc(c.nome)} · ${esc(ANO.nome)}</b>${TURMAS.length > 1 ? `<div class="fonte">${esc(turmaAtual().nome)}</div>` : ''}</div><span class="seta">→</span></a>` : '';
     const cards = CAT.etapas.map((e) => {
       const r = resumoEtapa(e);
-      return `<a class="cartao cartao-link etapa-card${r.ok ? '' : ' em-prep'}" href="#/etapa/${e.id}"><div><b class="serif">${esc(e.nome)}</b><div class="fonte">${esc(e.sub)}</div><span class="etapa-status${r.ok ? ' ok' : ''}">${esc(r.txt)}</span></div><span class="seta">→</span></a>`;
+      const corpo = `<div><b class="serif">${esc(e.nome)}</b><div class="fonte">${esc(e.sub)}</div><span class="etapa-status${r.ok ? ' ok' : ''}">${esc(r.txt)}</span></div>`;
+      return r.ok ? `<a class="cartao cartao-link etapa-card" href="#/etapa/${e.id}">${corpo}<span class="seta">→</span></a>`
+        : `<div class="cartao etapa-card em-prep" aria-disabled="true">${corpo}</div>`;
     }).join('');
     tela.innerHTML = `
       <p class="rotulo">Boas-vindas</p>
@@ -289,7 +291,7 @@
   }
   function telaEscolher(etapaId) {
     const e = CAT.etapas.find((x) => x.id === etapaId) || (ANO && etapaDoAno(ANO.id));
-    if (!e) return telaInicio();
+    if (!e || !e.anos.some(disponivel)) { history.replaceState(null, '', '#/inicio'); return telaInicio(); }
     const anos = e.anos.length
       ? `<div class="anos">${e.anos.map((a) => {
         if (!disponivel(a)) return `<div class="ano-item indisponivel"><b>${esc(a.nome)}</b><span>Em preparação</span></div>`;
