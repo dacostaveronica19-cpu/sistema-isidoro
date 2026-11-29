@@ -136,8 +136,11 @@ function buyUrl(rawHtml) {
 // Códigos de habilidade da BNCC (EF01MA01, EF15LP01, EF01CO04, EM13CHS101...) citados no título, no texto ou nas tags do post.
 // O app I-BNCC usa esta lista para mostrar o material na habilidade certa.
 const CODIGO_BNCC = /\b(EF\d{2}[A-Z]{2}\d{2}|EM\d{2}[A-Z]{2,3}\d{2,3})\b/gi;
+// Links para outros posts (carrossel de posts recentes, "leia também") não contam: os códigos ali são de outro material.
+const LINK_OUTRO_POST = /<a\b[^>]*\bhref\s*=\s*["'][^"']*(?:academiaisidoro\.wordpress\.com\/\d{4}\/|sistemaisidoro\.com\.br\/materiais\/)[^"']*["'][^>]*>[\s\S]*?<\/a>/gi;
 function habilidadesOf(post) {
-  const texto = [decode(post.title || ''), plain(post.content), ...Object.values(post.tags || {}).map((t) => decode(t.name))].join(' ');
+  const corpo = String(post.content || '').replace(LINK_OUTRO_POST, ' ');
+  const texto = [decode(post.title || ''), plain(corpo), ...Object.values(post.tags || {}).map((t) => decode(t.name))].join(' ');
   return [...new Set((texto.match(CODIGO_BNCC) || []).map((c) => c.toUpperCase()))];
 }
 function labelsOf(post, limit = 2) {
