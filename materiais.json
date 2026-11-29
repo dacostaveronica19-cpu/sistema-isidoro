@@ -102,6 +102,9 @@
     "Matemática",
     "Material Didático"
    ],
+   "habilidades": [
+    "EF01MA01"
+   ],
    "data": "2026-11-26T17:10:22.000Z"
   },
   {
@@ -140,6 +143,10 @@
     "EJAI",
     "História Antiga",
     "Material Didático"
+   ],
+   "habilidades": [
+    "EF06HI01",
+    "EF06HI19"
    ],
    "data": "2026-11-13T14:01:04.000Z"
   },
@@ -228,6 +235,9 @@
     "história contempo",
     "Recurso Didático"
    ],
+   "habilidades": [
+    "EF01MA01"
+   ],
    "data": "2026-06-10T18:12:34.000Z"
   },
   {
@@ -300,6 +310,10 @@
     "Ensino Fundamental",
     "Material Didático"
    ],
+   "habilidades": [
+    "EF01CO04",
+    "EF15LP01"
+   ],
    "data": "2026-05-12T18:40:47.000Z"
   },
   {
@@ -368,6 +382,10 @@
     "educação inclusiva",
     "História Antiga",
     "Material Didático"
+   ],
+   "habilidades": [
+    "EM13CHS101",
+    "EM13CHS106"
    ],
    "data": "2026-02-12T19:56:51.000Z"
   },
@@ -442,6 +460,12 @@
     "História da América",
     "Niède Guidon",
     "pré-história"
+   ],
+   "habilidades": [
+    "EF06HI04",
+    "EF06HI05",
+    "EM13CHS101",
+    "EM13CHS104"
    ],
    "data": "2025-07-04T19:39:12.000Z"
   },
@@ -545,6 +569,12 @@
     "História moderna",
     "Material Didático",
     "Mineração"
+   ],
+   "habilidades": [
+    "EF07HI11",
+    "EF07HI13",
+    "EM13CHS103",
+    "EM13CHS201"
    ],
    "data": "2025-02-14T19:40:31.000Z"
   },
