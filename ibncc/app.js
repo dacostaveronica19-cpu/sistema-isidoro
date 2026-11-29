@@ -5,7 +5,7 @@
   const CAT = window.IBNCC_CATALOGO;
   const REG = {};
   window.IBNCC_REGISTRAR = (id, obj) => { REG[id] = Object.assign({ id }, obj); };
-  const VERSAO_APP = '0.14 (teste)';
+  const VERSAO_APP = '0.15 (teste)';
 
   // ---------- utilidades ----------
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -166,7 +166,12 @@
     salvar(HAB[cod].comp);
   }
   const trabalhada = (cod) => (naTrilha(cod) ? !!nivel(cod) : marcada(cod));
-  const coTrabalhada = (c) => (VINC_CO[c] || []).some((v) => trabalhada(v.hab));
+  const coAvulsa = (c) => !(VINC_CO[c] || []).length;
+  const chaveCoAvulsa = () => `ibncc:v1:co-avulsa-${ANO.id}ano` + (turmaId === 'principal' ? '' : ':' + turmaId);
+  const coManual = () => ler(chaveCoAvulsa(), {});
+  function alternarCoManual(c) { const m = coManual(); if (m[c]) delete m[c]; else m[c] = new Date().toISOString(); if (!gravar(chaveCoAvulsa(), m)) avisar('Não foi possível salvar neste aparelho.'); }
+  const coTrabalhada = (c) => (coAvulsa(c) ? !!coManual()[c] : (VINC_CO[c] || []).some((v) => trabalhada(v.hab)));
+  const avisoCoAvulsa = (c) => `<p class="fonte aviso-co">Nenhuma disciplina do ${esc(ANO.nome)} tem uma atividade de sala que trabalhe esta habilidade junto com ela. Por isso, ela não é marcada automaticamente: a marcação é feita aqui, quando a habilidade for trabalhada à parte (por exemplo, numa aula sobre como o computador funciona).</p><button class="marcacao-grande" role="checkbox" aria-checked="${!!coManual()[c]}" data-co-marcar="${c}"><span class="caixa">${CHECK}</span>${coManual()[c] ? 'Trabalhada' : 'Marcar como trabalhada'}</button>`;
   const coVia = (c) => [...new Set((VINC_CO[c] || []).filter((v) => trabalhada(v.hab)).map((v) => v.comp.nome))];
 
   // ---------- cartões ----------
@@ -209,6 +214,7 @@
   const cartaoHab = (c, mostrarComp) => (naTrilha(c) ? cartaoTrilha(c, mostrarComp) : cartaoBimestre(c, mostrarComp));
 
   function statusCO(c) {
+    if (coAvulsa(c)) { const d = coManual()[c]; return d ? `✓ Trabalhada (marcação direta em ${new Date(d).toLocaleDateString('pt-BR')})` : 'Sem vínculo com as disciplinas deste ano: marcação direta'; }
     const via = coVia(c);
     return via.length ? `✓ Trabalhada por meio de ${lista(via)}` : 'Ainda sem habilidade vinculada marcada';
   }
@@ -222,6 +228,7 @@
         <p class="hab-texto">${esc(h.texto)}</p>
         <div class="co-status ${ok ? 'sim' : 'nao'}">${statusCO(c)}</div>
       </button>
+      ${coAvulsa(c) ? `<div style="padding:0 14px 12px">${avisoCoAvulsa(c)}</div>` : ''}
       ${vs.length ? `<div style="padding:0 14px 12px"><div class="fonte">Habilidades vinculadas (${esc(lista([...new Set(vs.map((v) => v.comp.curto))]))}):</div><div class="via">${via}</div></div>` : ''}
     </div>`;
   }
@@ -859,8 +866,8 @@
       <dl class="ficha"><dt>Eixo</dt><dd>${esc(h.eixo)}</dd><dt>Objeto de conhecimento</dt><dd>${esc(h.objeto_conhecimento)}</dd></dl>
       <div class="cartao" style="margin:8px 0"><b class="co-status ${ok ? 'sim' : 'nao'}">${statusCO(c)}</b></div>
       <div class="explica"><p class="rotulo">Texto oficial</p><h3 style="margin-top:4px">Explicação da habilidade</h3><p>${esc(h.explicacao)}</p><p><b>Exemplos</b></p><p>${esc(h.exemplos)}</p></div>
-      <p class="rotulo" style="margin-top:18px">Habilidades vinculadas</p>
-      ${porComp}
+      ${coAvulsa(c) ? `<div class="cartao" style="margin:8px 0">${avisoCoAvulsa(c)}</div>` : `<p class="rotulo" style="margin-top:18px">Habilidades vinculadas</p>
+      ${porComp}`}
       ${secaoPontes(c)}
       ${blocoMateriais(c)}`;
   }
@@ -922,9 +929,10 @@
   }
 
   document.addEventListener('click', (ev) => {
-    const t = ev.target.closest('[data-marcar],[data-nivel],[data-abrir],[data-fechar],[data-filtro],[data-acao]');
+    const t = ev.target.closest('[data-co-marcar],[data-marcar],[data-nivel],[data-abrir],[data-fechar],[data-filtro],[data-acao]');
     if (!t) return;
     if (t.dataset.acao && cliquePlanejar(t)) return;
+    if (t.dataset.coMarcar) { const c = t.dataset.coMarcar; alternarCoManual(c); avisar(coManual()[c] ? c + ' marcada como trabalhada' : 'Marcação desfeita'); atualizarTudo(); if (!$('#painel').hidden && $('#painel-titulo').textContent === c) $('#painel-corpo').innerHTML = detalhe(c); return; }
     if (t.dataset.marcar) { alternarMarcada(t.dataset.marcar); avisar(marcada(t.dataset.marcar) ? t.dataset.marcar + ' marcada como trabalhada' : 'Marcação desfeita'); atualizarTudo(); }
     else if (t.dataset.nivel) { definirNivel(t.dataset.cod, t.dataset.nivel); const n = nivel(t.dataset.cod); avisar(n ? t.dataset.cod + ': ' + NIVEIS.find((x) => x.id === n).rotulo : 'Nível desfeito'); atualizarTudo(); }
     else if (t.dataset.abrir) {

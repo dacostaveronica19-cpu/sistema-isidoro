@@ -256,3 +256,4 @@ a.contexto::after { content: "▾"; font-size: 11px; opacity: .7; }
 .etapa-card.em-prep b.serif { color: #6b6b6b; }
 .continuar { margin: 4px 0 18px; border-color: var(--salvia); }
 .etapa-card.em-prep { background: transparent; box-shadow: none; }
+.aviso-co { background: var(--sugestao-claro); color: #4d3d0a; border-radius: 10px; padding: 10px 12px; margin: 6px 0 10px; }
