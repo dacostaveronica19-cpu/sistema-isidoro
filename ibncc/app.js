@@ -5,7 +5,7 @@
   const CAT = window.IBNCC_CATALOGO;
   const REG = {};
   window.IBNCC_REGISTRAR = (id, obj) => { REG[id] = Object.assign({ id }, obj); };
-  const VERSAO_APP = '0.10 (teste)';
+  const VERSAO_APP = '0.10.1 (teste)';
 
   // ---------- utilidades ----------
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -820,7 +820,7 @@
     const ms = MAT[c] || [];
     if (!ms.length) return '';
     return '<h3>Materiais do Sistema Isidoro</h3>' + ms.map((m) => `
-      <a class="material" href="${esc(m.pagina)}" target="_blank" rel="noopener">${seloAcesso(m)}<span>${esc(m.titulo)}</span></a>`).join('');
+      <a class="material" href="${esc(m.pagina)}" target="_blank" rel="noopener">${seloAcesso(m)}<span>${esc(m.titulo)}${m.acao ? `<small class="material-acao">${esc(m.acao)} →</small>` : ''}</span></a>`).join('');
   }
 
   // ---------- navegação ----------

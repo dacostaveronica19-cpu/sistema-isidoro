@@ -144,6 +144,7 @@ dl.ficha dd { margin: 0; }
 .vinculo button { all: unset; cursor: pointer; font-weight: 700; color: var(--azul); }
 .material { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 12px 14px; margin: 8px 0; text-decoration: none; color: var(--tinta); }
 .material:hover { border-color: var(--salvia); }
+.material-acao { display: block; margin-top: 4px; color: var(--salvia); font-weight: 600; font-size: 13px; }
 .marcacao-grande { display: flex; align-items: center; gap: 12px; width: 100%; background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 12px 14px; cursor: pointer; text-align: left; font-weight: 600; }
 .marcacao-grande[aria-checked="true"] { background: var(--salvia); color: #fff; border-color: var(--salvia); }
 .marcacao-grande[aria-checked="true"] .caixa { border-color: #fff; }
