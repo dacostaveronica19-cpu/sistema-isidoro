@@ -5,7 +5,7 @@
   const CAT = window.IBNCC_CATALOGO;
   const REG = {};
   window.IBNCC_REGISTRAR = (id, obj) => { REG[id] = Object.assign({ id }, obj); };
-  const VERSAO_APP = '0.10.1 (teste)';
+  const VERSAO_APP = '0.10.2 (teste)';
 
   // ---------- utilidades ----------
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -66,6 +66,31 @@
   function usarTurma(id) { if (!turmaPor(id)) return; turmaId = id; salvarTurmas(); atualizarCabecalho(); }
   const NIVEIS = [{ id: 'iniciada', rotulo: 'Iniciada' }, { id: 'em_desenvolvimento', rotulo: 'Em desenvolvimento' }, { id: 'trabalhada_no_ano', rotulo: 'Trabalhada no ano' }];
 
+  // Materiais do portal (materiais.json do Sistema Isidoro): entram sozinhos quando o post traz o código da habilidade.
+  const SITE = 'https://sistemaisidoro.com.br';
+  const ACAO_PORTAL = { downloads: 'Baixar no Sistema Isidoro', planos: 'Ver o plano de aula no Sistema Isidoro', recursos: 'Ver o material no Sistema Isidoro' };
+  let MAT_PORTAL = ler('ibncc:materiais-portal', []);
+  const chaveLink = (u) => String(u || '').toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
+  function juntarMateriaisPortal() {
+    (Array.isArray(MAT_PORTAL) ? MAT_PORTAL : []).forEach((m) => (m.habilidades || []).forEach((c) => {
+      const lista = (MAT[c] = MAT[c] || []);
+      if (!lista.some((x) => chaveLink(x.pagina) === chaveLink(m.pagina))) lista.push(m);
+    }));
+  }
+  function buscarMateriaisPortal() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    fetch('../materiais.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d || !Array.isArray(d.materiais)) return;
+      const lista = d.materiais.filter((m) => m && m.slug && Array.isArray(m.habilidades) && m.habilidades.length).map((m) => ({
+        titulo: String(m.titulo || ''), acesso: m.tipo === 'recursos' ? 'pago' : 'gratuito', acao: ACAO_PORTAL[m.tipo] || ACAO_PORTAL.recursos,
+        pagina: SITE + '/materiais/' + encodeURIComponent(m.slug) + '/', habilidades: m.habilidades.map((c) => String(c).toUpperCase()),
+      }));
+      if (JSON.stringify(lista) === JSON.stringify(MAT_PORTAL)) return;
+      MAT_PORTAL = lista; gravar('ibncc:materiais-portal', lista);
+      if (ANO) { const a = acharAno(ANO.id); if (a) { indexarAno(a.ano); if ($('#painel').hidden) recarregarTela(); } }
+    }).catch(() => {});
+  }
+
   function indexarAno(a) {
     const comps = a.componentes.map((c) => REG[c.arquivo]);
     HAB = {}; CO = {}; VINC_HAB = {}; VINC_CO = {}; MAT = {}; BIM_DE = {}; CO_BIM = {};
@@ -84,6 +109,7 @@
       (comp.materiais || []).forEach((m) => m.habilidades.forEach((c) => { (MAT[c] = MAT[c] || []).push(m); }));
     });
     if (a.co) REG[a.co].habilidades.forEach((h) => { CO[h.codigo] = h; });
+    juntarMateriaisPortal();
     PONTES = a.pontes && REG[a.pontes] ? REG[a.pontes].pontes : []; PONTES_DE = {};
     PONTES.forEach((p) => p.habilidades.forEach((x) => { (PONTES_DE[x.cod] = PONTES_DE[x.cod] || []).push(p); }));
     ANO = { id: a.id, nome: a.nome, comps };
@@ -961,6 +987,7 @@
   }
 
   // ---------- início ----------
+  buscarMateriaisPortal();
   const inicial = location.hash;
   const iniciar = () => {
     if (inicial.startsWith('#/h/')) {

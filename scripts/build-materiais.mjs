@@ -133,6 +133,13 @@ function buyUrl(rawHtml) {
   }
   return '';
 }
+// Códigos de habilidade da BNCC (EF01MA01, EF15LP01, EF01CO04, EM13CHS101...) citados no título, no texto ou nas tags do post.
+// O app I-BNCC usa esta lista para mostrar o material na habilidade certa.
+const CODIGO_BNCC = /\b(EF\d{2}[A-Z]{2}\d{2}|EM\d{2}[A-Z]{2,3}\d{2,3})\b/gi;
+function habilidadesOf(post) {
+  const texto = [decode(post.title || ''), plain(post.content), ...Object.values(post.tags || {}).map((t) => decode(t.name))].join(' ');
+  return [...new Set((texto.match(CODIGO_BNCC) || []).map((c) => c.toUpperCase()))];
+}
 function labelsOf(post, limit = 2) {
   const section = Object.values(CATEGORIES);
   const names = [];
@@ -477,6 +484,7 @@ for (const post of rawPosts) {
     buy: TYPES[key].paid ? buyUrl(String(post.content || '')) : '',
     modified: modified && !isNaN(modified) ? modified.toISOString() : '',
     date: post.date ? new Date(post.date).toISOString() : '',
+    habilidades: habilidadesOf(post),
   };
   item.facets = classifyFacets(item);
   items.push(item);
@@ -512,7 +520,7 @@ for (const g of FILTROS.grupos) {
 // Dados para a página inicial e para qualquer filtro no navegador.
 writeFileSync(join(ROOT, 'materiais.json'), JSON.stringify({
   grupos,
-  materiais: items.map((i) => ({ slug: i.slug, titulo: i.title, descricao: i.description, tipo: i.key, imagem: i.image, preco: i.price || undefined, etapa: i.facets.etapa, area: i.facets.area, rotulos: i.allLabels, data: i.date })),
+  materiais: items.map((i) => ({ slug: i.slug, titulo: i.title, descricao: i.description, tipo: i.key, imagem: i.image, preco: i.price || undefined, etapa: i.facets.etapa, area: i.facets.area, rotulos: i.allLabels, habilidades: i.habilidades.length ? i.habilidades : undefined, data: i.date })),
 }, null, 1) + '\n');
 
 // Relatório para a autora: o que ficou sem classificação e como cada rótulo do blog foi lido.

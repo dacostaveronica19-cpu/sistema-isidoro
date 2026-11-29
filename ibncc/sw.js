@@ -1,7 +1,7 @@
 // Service worker do I-BNCC: guarda os arquivos do app para uso sem internet.
 // Os dados de cada ano (dados/*.js) são guardados quando o ano é aberto pela primeira vez.
 // Ao publicar uma nova versão, basta mudar o número abaixo.
-const VERSAO = 'ibncc-v0.10.1';
+const VERSAO = 'ibncc-v0.10.2';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -35,6 +35,11 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // Lista de materiais do portal: sempre da rede, com a cópia guardada só para uso sem internet.
+  if (new URL(req.url).pathname === '/materiais.json') {
+    e.respondWith(fetch(req).then((resp) => { if (resp && resp.ok) { const copia = resp.clone(); caches.open(VERSAO).then((c) => c.put(req, copia)); } return resp; }).catch(() => caches.match(req, { ignoreSearch: true })));
+    return;
+  }
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       const rede = fetch(req).then((resp) => {
