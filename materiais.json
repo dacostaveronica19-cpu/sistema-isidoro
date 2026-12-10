@@ -136,11 +136,31 @@
      "slug": "recursos",
      "nome": "Recurso especial",
      "total": 8
+    },
+    {
+     "slug": "formacao",
+     "nome": "Formação continuada",
+     "total": 10
     }
    ]
   }
  ],
  "materiais": [
+  {
+   "slug": "a-ia-ja-faz-o-trabalho-de-juniores-e-agora-o-conselho-de-dario-amodei-e-14-cursos-gratuitos-para-comecar-hoje",
+   "titulo": "A IA já faz o trabalho de juniores. E agora? O conselho de Dario Amodei — e 14 cursos gratuitos para começar hoje",
+   "descricao": "Em janeiro de 2026, o CEO da Anthropic, Dario Amodei, foi perguntado numa entrevista à NBC o que um jovem recém-formado no ensino médio deveria fazer…",
+   "tipo": "formacao",
+   "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
+   "etapa": [],
+   "componente": [],
+   "area": [],
+   "rotulos": [
+    "Inteligência Artificial"
+   ],
+   "formacao": true,
+   "data": "2026-12-07T12:58:28.000Z"
+  },
   {
    "slug": "atividade-bncc-ef01ma10-sequencias-e-padroes",
    "titulo": "Atividade BNCC EF01MA10: Sequências e Padrões",
@@ -252,9 +272,28 @@
    "componente": [],
    "area": [],
    "rotulos": [
+    "Formação Continuada",
     "EJA"
    ],
+   "formacao": true,
    "data": "2026-11-05T13:01:38.000Z"
+  },
+  {
+   "slug": "ia-na-escola-antes-de-ensinar-a-ferramenta-precisamos-formar-quem-ensina",
+   "titulo": "IA na escola: antes de ensinar a ferramenta, precisamos formar quem ensina",
+   "descricao": "A UNESCO abre uma nova edição gratuita de seu curso sobre inteligência artificial, cidadania digital e educação — agora também em português. Mais do que…",
+   "tipo": "formacao",
+   "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/10/thoughtful-educator-in-a-classroom.png",
+   "etapa": [],
+   "componente": [],
+   "area": [],
+   "rotulos": [
+    "Inteligência Artificial",
+    "educação",
+    "Formação Continuada"
+   ],
+   "formacao": true,
+   "data": "2026-10-07T14:04:26.000Z"
   },
   {
    "slug": "o-enigma-do-homem-de-gelo-um-jogo-para-aprender-como-a-ciencia-chega-a-uma-conclusao",
@@ -283,6 +322,87 @@
     "EM13CHS103"
    ],
    "data": "2026-09-28T19:09:31.000Z"
+  },
+  {
+   "slug": "ia-o-altar-que-ninguem-acendeu-mas-todos-alimentam",
+   "titulo": "IA – O altar que ninguém acendeu, mas todos alimentam",
+   "descricao": "Crianças eram lançadas no fogo de Moloque por povos que acreditavam não ter escolha. Hoje, empresas e países alimentam outro altar: a corrida pela…",
+   "tipo": "formacao",
+   "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/09/foster_bible_pictures_0074-1_offering_to_molech.jpg",
+   "etapa": [],
+   "componente": [],
+   "area": [],
+   "rotulos": [
+    "Inteligência Artificial",
+    "Conceitos",
+    "riscos"
+   ],
+   "formacao": true,
+   "data": "2026-09-24T17:41:44.000Z"
+  },
+  {
+   "slug": "ia-na-educacao-novidades-da-semana-e-prompts-para-professores",
+   "titulo": "IA na educação: novidades da semana e prompts para professores",
+   "descricao": "Resumo semanal de inteligência artificial na educação: declaração da UNESCO, privacidade escolar, Google Forms, Classroom, NotebookLM e 2 prompts prontos",
+   "tipo": "formacao",
+   "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
+   "etapa": [],
+   "componente": [],
+   "area": [],
+   "rotulos": [
+    "Inteligência Artificial",
+    "IA para professores",
+    "prompts para professores"
+   ],
+   "formacao": true,
+   "data": "2026-09-21T16:53:58.000Z"
+  },
+  {
+   "slug": "a-transparencia-que-o-mec-exige-da-ia-nao-existe-nem-para-quem-a-constroi",
+   "titulo": "A transparência que o MEC exige da IA não existe nem para quem a constrói",
+   "descricao": "O cientista chefe da OpenIA, Jakub Pachocki, alerta para as dificuldades de auditar as Inteligências Artificiais. Quais são os desafios disso para a…",
+   "tipo": "formacao",
+   "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/09/pachocki.png",
+   "etapa": [],
+   "componente": [],
+   "area": [],
+   "rotulos": [
+    "Inteligência Artificial",
+    "educação",
+    "Educação Científica"
+   ],
+   "formacao": true,
+   "data": "2026-09-10T11:00:00.000Z"
+  },
+  {
+   "slug": "o-referencial-de-ia-do-mec-promete-o-que-a-infraestrutura-brasileira-nao-sustenta",
+   "titulo": "O Referencial de IA do MEC promete o que a infraestrutura brasileira não sustenta",
+   "descricao": "O Ministério da Educação publicou um referencial para o uso de inteligência artificial (IA) nas escolas brasileiras, com princípios de ética, proteção de…",
+   "tipo": "formacao",
+   "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/09/atlas_schloss_linderhof.jpg",
+   "etapa": [],
+   "componente": [],
+   "area": [],
+   "rotulos": [
+    "Inteligência Artificial"
+   ],
+   "formacao": true,
+   "data": "2026-09-08T16:48:21.000Z"
+  },
+  {
+   "slug": "enquanto-o-cne-trava-o-mercado-acelera",
+   "titulo": "Enquanto o CNE trava, o mercado acelera",
+   "descricao": "Enquanto o Conselho Nacional de Educação gastava uma semana desenhando os limites do que uma criança de 8 anos pode fazer sozinha com um chatbot, Google…",
+   "tipo": "formacao",
+   "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/09/gemini_generated_image_ezdtjdezdtjdezdt.jpg",
+   "etapa": [],
+   "componente": [],
+   "area": [],
+   "rotulos": [
+    "Inteligência Artificial"
+   ],
+   "formacao": true,
+   "data": "2026-09-07T17:45:32.000Z"
   },
   {
    "slug": "por-que-ensinamos-a-escala-cartografica-do-jeito-errado-e-como-consertar-isso",
@@ -954,9 +1074,11 @@
    "componente": [],
    "area": [],
    "rotulos": [
+    "Formação Continuada",
     "DUA",
     "educação inclusiva"
    ],
+   "formacao": true,
    "data": "2024-08-20T14:22:55.000Z"
   },
   {
@@ -1057,6 +1179,7 @@
     "historia-da-africa"
    ],
    "rotulos": [
+    "Formação Continuada",
     "África",
     "Cultura Afro-Brasileira",
     "Ensino Médio",
@@ -1107,6 +1230,7 @@
     "EM13CHS601",
     "EM13LP52"
    ],
+   "formacao": true,
    "data": "2024-08-06T14:41:28.000Z"
   }
  ]

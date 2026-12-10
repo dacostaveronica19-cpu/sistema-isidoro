@@ -87,6 +87,7 @@ Sistema <span class="text-sage">Isidoro</span>
 <a href="/#planos-de-aula" class="text-[#5e5e5b] hover:text-sage transition-colors">Planos de Aula</a>
 <a href="/#downloads-gratuitos" class="text-[#5e5e5b] hover:text-sage transition-colors">Materiais Gratuitos</a>
 <a href="/#recursos-especiais" class="text-[#5e5e5b] hover:text-sage transition-colors">Loja</a>
+<a href="/formacao-continuada/" class="text-[#5e5e5b] hover:text-sage transition-colors">Formação Continuada</a>
 </nav>
 </div>
 </div>
@@ -98,6 +99,7 @@ Sistema <span class="text-sage">Isidoro</span>
 <a href="/#planos-de-aula" class="block text-[#5e5e5b] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Planos de Aula</a>
 <a href="/#downloads-gratuitos" class="block text-[#5e5e5b] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Materiais Gratuitos</a>
 <a href="/#recursos-especiais" class="block text-[#5e5e5b] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Loja</a>
+<a href="/formacao-continuada/" class="block text-[#5e5e5b] hover:text-sage py-1.5 transition-colors">Formação Continuada</a>
 </nav>
 </header>
 <main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -148,14 +150,20 @@ Sistema <span class="text-sage">Isidoro</span>
 <button type="button" data-chip data-grupo="tipo" data-valor="planos" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm transition-colors bg-white text-[#34322d] border-black/15 hover:border-sage">Plano de aula <span class="text-xs opacity-70">5</span></button>
 <button type="button" data-chip data-grupo="tipo" data-valor="downloads" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm transition-colors bg-white text-[#34322d] border-black/15 hover:border-sage">Material gratuito <span class="text-xs opacity-70">21</span></button>
 <button type="button" data-chip data-grupo="tipo" data-valor="recursos" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm transition-colors bg-white text-[#34322d] border-black/15 hover:border-sage">Recurso especial <span class="text-xs opacity-70">8</span></button>
+<button type="button" data-chip data-grupo="tipo" data-valor="formacao" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm transition-colors bg-white text-[#34322d] border-black/15 hover:border-sage">Formação continuada <span class="text-xs opacity-70">10</span></button>
 </div>
 </fieldset>
 <div class="mt-5 flex items-center justify-between gap-4">
-<p id="contagem" class="text-sm font-medium text-[#34322d]" aria-live="polite">34 materiais</p>
+<p id="contagem" class="text-sm font-medium text-[#34322d]" aria-live="polite">41 materiais</p>
 <button type="button" id="limpar-filtros" class="text-sm text-sage underline hidden" hidden>Limpar filtros</button>
 </div>
 </div>
 <ul id="lista-materiais" class="mt-8 space-y-4">
+<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="formacao" data-etapa="" data-componente="" data-area="">
+<p class="text-xs text-[#6b6a66]">Formação continuada</p>
+<a href="/materiais/a-ia-ja-faz-o-trabalho-de-juniores-e-agora-o-conselho-de-dario-amodei-e-14-cursos-gratuitos-para-comecar-hoje/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">A IA já faz o trabalho de juniores. E agora? O conselho de Dario Amodei — e 14 cursos gratuitos para começar hoje</a>
+<p class="mt-1 text-sm text-[#5e5e5b]">Em janeiro de 2026, o CEO da Anthropic, Dario Amodei, foi perguntado numa entrevista à NBC o que um jovem recém-formado no ensino médio deveria fazer…</p>
+</li>
 <li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="downloads" data-etapa="anos-iniciais" data-componente="matematica" data-area="">
 <p class="text-xs text-[#6b6a66]">Material gratuito · Anos Iniciais · Matemática</p>
 <a href="/materiais/atividade-bncc-ef01ma10-sequencias-e-padroes/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">Atividade BNCC EF01MA10: Sequências e Padrões</a>
@@ -176,15 +184,45 @@ Sistema <span class="text-sage">Isidoro</span>
 <a href="/materiais/historia-na-eja-conheca-a-colecao-completa-do-6o-periodo-elaborada-pelo-sistema-isidoro/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">História na EJA – conheça a coleção completa do 6º período elaborada pelo Sistema Isidoro</a>
 <p class="mt-1 text-sm text-[#5e5e5b]">Coleção autoral de História para o 6º período da EJA desenvolvida pela professora e doutora Verônica Silveira no Sistema Isidoro. Estruturada em 5…</p>
 </li>
-<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="planos" data-etapa="eja" data-componente="" data-area="">
-<p class="text-xs text-[#6b6a66]">Plano de aula · EJA</p>
+<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="planos formacao" data-etapa="eja" data-componente="" data-area="">
+<p class="text-xs text-[#6b6a66]">Plano de aula · Formação continuada · EJA</p>
 <a href="/materiais/materiais-didaticos-para-eja-estrategias-contra-a-evasao/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">Materiais didáticos para EJA: estratégias contra a evasão</a>
 <p class="mt-1 text-sm text-[#5e5e5b]">O material didático para a EJA influencia diretamente a permanência do estudante adulto na escola. O texto reúne o que a pesquisa educacional brasileira…</p>
+</li>
+<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="formacao" data-etapa="" data-componente="" data-area="">
+<p class="text-xs text-[#6b6a66]">Formação continuada</p>
+<a href="/materiais/ia-na-escola-antes-de-ensinar-a-ferramenta-precisamos-formar-quem-ensina/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">IA na escola: antes de ensinar a ferramenta, precisamos formar quem ensina</a>
+<p class="mt-1 text-sm text-[#5e5e5b]">A UNESCO abre uma nova edição gratuita de seu curso sobre inteligência artificial, cidadania digital e educação — agora também em português. Mais do que…</p>
 </li>
 <li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="downloads" data-etapa="ensino-medio" data-componente="historia" data-area="historia-antiga">
 <p class="text-xs text-[#6b6a66]">Material gratuito · Ensino Médio · História · História Antiga</p>
 <a href="/materiais/o-enigma-do-homem-de-gelo-um-jogo-para-aprender-como-a-ciencia-chega-a-uma-conclusao/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">O enigma do Homem de Gelo: um jogo para aprender como a ciência chega a uma conclusão</a>
 <p class="mt-1 text-sm text-[#5e5e5b]">Hipótese, evidência, crítica e correção: é assim que a ciência funciona, e agora dá para praticar. Investigue o caso de Ötzi, o Homem de Gelo, em um jogo…</p>
+</li>
+<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="formacao" data-etapa="" data-componente="" data-area="">
+<p class="text-xs text-[#6b6a66]">Formação continuada</p>
+<a href="/materiais/ia-o-altar-que-ninguem-acendeu-mas-todos-alimentam/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">IA – O altar que ninguém acendeu, mas todos alimentam</a>
+<p class="mt-1 text-sm text-[#5e5e5b]">Crianças eram lançadas no fogo de Moloque por povos que acreditavam não ter escolha. Hoje, empresas e países alimentam outro altar: a corrida pela…</p>
+</li>
+<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="formacao" data-etapa="" data-componente="" data-area="">
+<p class="text-xs text-[#6b6a66]">Formação continuada</p>
+<a href="/materiais/ia-na-educacao-novidades-da-semana-e-prompts-para-professores/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">IA na educação: novidades da semana e prompts para professores</a>
+<p class="mt-1 text-sm text-[#5e5e5b]">Resumo semanal de inteligência artificial na educação: declaração da UNESCO, privacidade escolar, Google Forms, Classroom, NotebookLM e 2 prompts prontos</p>
+</li>
+<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="formacao" data-etapa="" data-componente="" data-area="">
+<p class="text-xs text-[#6b6a66]">Formação continuada</p>
+<a href="/materiais/a-transparencia-que-o-mec-exige-da-ia-nao-existe-nem-para-quem-a-constroi/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">A transparência que o MEC exige da IA não existe nem para quem a constrói</a>
+<p class="mt-1 text-sm text-[#5e5e5b]">O cientista chefe da OpenIA, Jakub Pachocki, alerta para as dificuldades de auditar as Inteligências Artificiais. Quais são os desafios disso para a…</p>
+</li>
+<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="formacao" data-etapa="" data-componente="" data-area="">
+<p class="text-xs text-[#6b6a66]">Formação continuada</p>
+<a href="/materiais/o-referencial-de-ia-do-mec-promete-o-que-a-infraestrutura-brasileira-nao-sustenta/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">O Referencial de IA do MEC promete o que a infraestrutura brasileira não sustenta</a>
+<p class="mt-1 text-sm text-[#5e5e5b]">O Ministério da Educação publicou um referencial para o uso de inteligência artificial (IA) nas escolas brasileiras, com princípios de ética, proteção de…</p>
+</li>
+<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="formacao" data-etapa="" data-componente="" data-area="">
+<p class="text-xs text-[#6b6a66]">Formação continuada</p>
+<a href="/materiais/enquanto-o-cne-trava-o-mercado-acelera/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">Enquanto o CNE trava, o mercado acelera</a>
+<p class="mt-1 text-sm text-[#5e5e5b]">Enquanto o Conselho Nacional de Educação gastava uma semana desenhando os limites do que uma criança de 8 anos pode fazer sozinha com um chatbot, Google…</p>
 </li>
 <li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="planos" data-etapa="6-ano" data-componente="geografia" data-area="">
 <p class="text-xs text-[#6b6a66]">Plano de aula · 6º ano · Geografia</p>
@@ -301,8 +339,8 @@ Sistema <span class="text-sage">Isidoro</span>
 <a href="/materiais/ensinando-a-pre-historia-desafios-e-estrategias-eficazes/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">Ensinando a Pré-História: Desafios e Estratégias Eficazes</a>
 <p class="mt-1 text-sm text-[#5e5e5b]">Ensinar a pré-história pode ser um grande desafio para professores, especialmente porque se trata de um período tão distante e abstrato para os alunos…</p>
 </li>
-<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="downloads" data-etapa="educacao-inclusiva" data-componente="" data-area="">
-<p class="text-xs text-[#6b6a66]">Material gratuito · Educação Inclusiva</p>
+<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="downloads formacao" data-etapa="educacao-inclusiva" data-componente="" data-area="">
+<p class="text-xs text-[#6b6a66]">Material gratuito · Formação continuada · Educação Inclusiva</p>
 <a href="/materiais/o-desenho-universal-para-a-aprendizagem-e-um-material-didatico-gratuito/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">O Desenho Universal para a Aprendizagem e um material didático gratuito</a>
 <p class="mt-1 text-sm text-[#5e5e5b]">Felizmente, as políticas públicas voltadas para a educação têm se dedicado cada vez mais a promover a inclusão. Se há alguns anos jovens com necessidades…</p>
 </li>
@@ -321,8 +359,8 @@ Sistema <span class="text-sage">Isidoro</span>
 <a href="/materiais/material-didatico-de-historia-antiga-para-jovens-estrategias-e-recursos/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">Material Didático de História Antiga para Jovens: Estratégias e Recursos</a>
 <p class="mt-1 text-sm text-[#5e5e5b]">O currículo de História na educação básica brasileira, muitas vezes centrado na cronologia, pode ser desafiador, especialmente ao abordar temas complexos…</p>
 </li>
-<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="recursos" data-etapa="ensino-medio" data-componente="historia" data-area="historia-da-africa">
-<p class="text-xs text-[#6b6a66]">Recurso especial · Ensino Médio · História · História da África</p>
+<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="recursos formacao" data-etapa="ensino-medio" data-componente="historia" data-area="historia-da-africa">
+<p class="text-xs text-[#6b6a66]">Recurso especial · Formação continuada · Ensino Médio · História · História da África</p>
 <a href="/materiais/historia-da-africa-e-cultura-afro-brasileira/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">História da África e Cultura Afro-Brasileira</a>
 <p class="mt-1 text-sm text-[#5e5e5b]">Conheça nosso material especial sobre a História da África e Cultura Afro-Brasileira! São duas apresentações, com um total de 40 slides explicativos!</p>
 </li>
