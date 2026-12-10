@@ -10,7 +10,8 @@
         {"slug": "7-ano", "nome": "7º ano", "aliases": ["7º ano", "7 ano", "sétimo ano"]},
         {"slug": "8-ano", "nome": "8º ano", "aliases": ["8º ano", "8 ano", "oitavo ano"]},
         {"slug": "9-ano", "nome": "9º ano", "aliases": ["9º ano", "9 ano", "nono ano"]},
-        {"slug": "ensino-medio", "nome": "Ensino Médio", "aliases": ["Ensino Médio"]}
+        {"slug": "ensino-medio", "nome": "Ensino Médio", "aliases": ["Ensino Médio"]},
+        {"slug": "educacao-inclusiva", "nome": "Educação Inclusiva", "aliases": ["Educação Inclusiva", "EducaçãoInclusiva", "inclusão educacional", "atividade adaptada", "atividades adaptadas", "material adaptado", "avaliação adaptada", "Desenho Universal para a Aprendizagem", "DesenhoUniversal", "DUA"]}
       ]
     },
     {
