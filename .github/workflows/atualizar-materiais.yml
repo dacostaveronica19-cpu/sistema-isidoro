@@ -28,7 +28,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Pega a versão mais nova da main, e não o commit que disparou a
+      # execução: se outra execução publicou enquanto esta esperava na fila,
+      # esta parte do que já está lá.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -44,10 +49,31 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A materiais formacao-continuada materiais.json sitemap.xml robots.txt .github/relatorio-filtros.md
+          CAMINHOS="materiais formacao-continuada materiais.json sitemap.xml robots.txt .github/relatorio-filtros.md"
+          git add -A $CAMINHOS
           if git diff --cached --quiet; then
             echo "Nada mudou."
-          else
-            git commit -m "Atualiza páginas dos materiais"
-            git push
+            exit 0
           fi
+          git commit -m "Atualiza páginas dos materiais"
+          # Se a main mudou durante a execução (outro commit ou outra
+          # execução), o push é recusado. Nesse caso, refaz as páginas sobre
+          # a main nova e tenta de novo, até 3 vezes.
+          for tentativa in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "A main mudou durante a execução. Refazendo sobre a versão nova ($tentativa/3)."
+            sleep $((tentativa * 5))
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/build-materiais.mjs
+            git add -A $CAMINHOS
+            if git diff --cached --quiet; then
+              echo "Nada mudou depois de atualizar."
+              exit 0
+            fi
+            git commit -m "Atualiza páginas dos materiais"
+          done
+          echo "Não foi possível publicar depois de 3 tentativas."
+          exit 1
