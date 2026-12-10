@@ -1,5 +1,5 @@
 {
- "_como_editar": "Textos da página /comece/, feita para o link da bio do TikTok. 'material' é o endereço do material em /materiais/ a que a oferta se refere. Enquanto 'link_inscricao' estiver vazio, o botão leva à página desse material. Depois de escolher o serviço de e-mail, cole aqui o endereço do formulário de inscrição (começando por https://) e o botão passa a levar a ele.",
+ "_como_editar": "Textos da página /comece/, feita para o link da bio do TikTok. 'material' é o endereço do material em /materiais/ a que a oferta se refere. Enquanto 'link_inscricao' estiver vazio, o botão leva à página desse material. Depois de escolher o serviço de e-mail, cole aqui o endereço do formulário de inscrição (começando por https://) e o botão passa a levar a ele. A inscrição usa a newsletter do WordPress.com: a página de inscrição fica no blog (amostra-eja) e o link da amostra vai na mensagem de boas-vindas, em Configurações > Newsletter do blog.",
  "material": "historia-na-eja-conheca-a-colecao-completa-do-6o-periodo-elaborada-pelo-sistema-isidoro",
  "titulo": "História na EJA: amostra grátis da coleção do 6º período",
  "subtitulo": "Um trecho da coleção de História para o 6º período da Educação de Jovens e Adultos (EJA), para conhecer o formato antes da compra.",
@@ -10,10 +10,10 @@
   "As 15 habilidades da Base Nacional Comum Curricular (BNCC) previstas para a etapa"
  ],
  "para_quem": "Professores de História que dão aula no 6º período da EJA ou que preparam material para turmas de adultos.",
- "como_funciona_com_inscricao": "Depois da inscrição, a amostra chega por e-mail. O mesmo endereço recebe os próximos materiais gratuitos do Sistema Isidoro.",
+ "como_funciona_com_inscricao": "O botão leva à página de inscrição do blog Academia Isidoro. Depois da inscrição, o WordPress.com envia um e-mail de confirmação; com a inscrição confirmada, chega uma mensagem com o link da amostra. O mesmo endereço recebe os próximos materiais gratuitos do Sistema Isidoro.",
  "como_funciona_sem_inscricao": "O botão leva à página da coleção, onde estão o link da amostra e a opção de compra.",
  "chamada_com_inscricao": "Receber a amostra por e-mail",
  "chamada_sem_inscricao": "Ver a coleção e a amostra",
  "aviso_privacidade": "O e-mail é usado só para enviar materiais do Sistema Isidoro, e a inscrição pode ser cancelada a qualquer momento.",
- "link_inscricao": ""
+ "link_inscricao": "https://academiaisidoro.wordpress.com/amostra-eja/"
 }
