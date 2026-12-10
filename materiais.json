@@ -156,8 +156,7 @@
    "area": [],
    "rotulos": [
     "Anos Iniciais",
-    "Matemática",
-    "Material Didático"
+    "Matemática"
    ],
    "habilidades": [
     "EF01MA10"
@@ -179,8 +178,7 @@
    "area": [],
    "rotulos": [
     "Anos Iniciais",
-    "Matemática",
-    "Material Didático"
+    "Matemática"
    ],
    "habilidades": [
     "EF01MA01"
@@ -229,8 +227,7 @@
    ],
    "rotulos": [
     "EJAI",
-    "História Antiga",
-    "Material Didático"
+    "História Antiga"
    ],
    "habilidades": [
     "EF06HI01",
@@ -250,7 +247,7 @@
    "componente": [],
    "area": [],
    "rotulos": [
-    "Material Didático"
+    "EJA"
    ],
    "data": "2026-11-05T13:01:38.000Z"
   },
@@ -273,7 +270,6 @@
     "Recursos Digitais",
     "Ensino Médio",
     "Jogo Histórico",
-    "Material Didático",
     "pré-história"
    ],
    "data": "2026-09-28T19:09:31.000Z"
@@ -321,8 +317,7 @@
     "História Contemporânea",
     "9º ano",
     "educação inclusiva",
-    "historia contemporânea",
-    "primeira guerra mundial"
+    "Primeira Guerra Mundial"
    ],
    "data": "2026-06-11T17:05:45.000Z"
   },
@@ -347,9 +342,7 @@
     "9º ano",
     "Belle Époque",
     "DUA",
-    "educação inclusiva",
-    "história contempo",
-    "Recurso Didático"
+    "educação inclusiva"
    ],
    "data": "2026-06-10T18:12:34.000Z"
   },
@@ -372,9 +365,8 @@
     "Fontes Históricas",
     "Recursos Digitais",
     "7º ano",
-    "HISTÓRIA DO BRASIL",
-    "INDÍGENAS",
-    "PLANO DE AULA"
+    "História do Brasil",
+    "povos indígenas"
    ],
    "data": "2026-06-03T19:49:58.000Z"
   },
@@ -398,8 +390,7 @@
     "9º ano",
     "Ensino Médio",
     "História das Mulheres",
-    "Kit pedagógico",
-    "Material Didático"
+    "Kit pedagógico"
    ],
    "data": "2026-05-27T16:47:28.000Z"
   },
@@ -420,8 +411,7 @@
    ],
    "rotulos": [
     "História do Brasil",
-    "Conceitos",
-    "Material Didático"
+    "Conceitos"
    ],
    "data": "2026-05-26T19:09:24.000Z"
   },
@@ -440,10 +430,8 @@
    ],
    "area": [],
    "rotulos": [
-    "COMPUTAÇÃO",
-    "Desplugada",
-    "Ensino Fundamental",
-    "Material Didático"
+    "Computação",
+    "Desplugada"
    ],
    "habilidades": [
     "EF01CO04",
@@ -478,8 +466,7 @@
     "8º ano",
     "9º ano",
     "Conceitos",
-    "Ensino Médio",
-    "Material Didático"
+    "Ensino Médio"
    ],
    "data": "2026-03-20T18:14:09.000Z"
   },
@@ -503,8 +490,7 @@
     "EJA",
     "Ensino de História",
     "História da África",
-    "Material Didático",
-    "metodologias ativas ensino de história"
+    "Metodologias Ativas"
    ],
    "data": "2026-03-13T19:09:49.000Z"
   },
@@ -527,8 +513,7 @@
     "Fontes Históricas",
     "História do Brasil",
     "8º ano",
-    "escravidão",
-    "Material Didático"
+    "escravidão"
    ],
    "data": "2026-03-04T19:30:46.000Z"
   },
@@ -554,8 +539,7 @@
     "6º ano",
     "educação inclusiva",
     "Ensino Médio",
-    "História Antiga",
-    "Material Didático"
+    "História Antiga"
    ],
    "habilidades": [
     "EM13CHS101",
@@ -581,8 +565,7 @@
    "rotulos": [
     "ENEM",
     "Ensino Médio",
-    "História Contemporânea",
-    "Material Didático"
+    "História Contemporânea"
    ],
    "data": "2025-11-13T20:10:54.000Z"
   },
@@ -605,7 +588,7 @@
    "rotulos": [
     "atividade adaptada",
     "educação inclusiva",
-    "História moderna"
+    "História Moderna"
    ],
    "data": "2025-09-18T18:10:58.000Z"
   },
@@ -628,8 +611,7 @@
     "História do Brasil",
     "9º ano",
     "Brasil Republicano",
-    "Conceitos",
-    "Material Didático"
+    "Conceitos"
    ],
    "data": "2025-08-07T19:55:13.000Z"
   },
@@ -683,7 +665,7 @@
     "historia-moderna"
    ],
    "rotulos": [
-    "História moderna",
+    "História Moderna",
     "8º ano"
    ],
    "data": "2025-06-05T19:28:40.000Z"
@@ -704,9 +686,9 @@
     "historia-antiga"
    ],
    "rotulos": [
-    "EducaçãoCientífica",
+    "Educação Científica",
     "EJA",
-    "HistóriaHumana",
+    "História da Humanidade",
     "pré-história"
    ],
    "data": "2025-03-31T16:44:35.000Z"
@@ -723,8 +705,7 @@
    "componente": [],
    "area": [],
    "rotulos": [
-    "educação inclusiva",
-    "Material Didático"
+    "educação inclusiva"
    ],
    "data": "2025-03-28T17:43:26.000Z"
   },
@@ -747,10 +728,9 @@
    "rotulos": [
     "História da África",
     "História do Brasil",
-    "#EducaçãoHistórica",
-    "#HistóriaDaÁfrica",
-    "#RevoltaDosMalês",
-    "8º ano"
+    "8º ano",
+    "Ensino de História",
+    "Revolta dos Malês"
    ],
    "data": "2025-03-21T18:55:17.000Z"
   },
@@ -800,8 +780,7 @@
     "História do Brasil",
     "7º ano",
     "Ensino Médio",
-    "História moderna",
-    "Material Didático",
+    "História Moderna",
     "Mineração"
    ],
    "habilidades": [
@@ -830,12 +809,11 @@
    ],
    "rotulos": [
     "Fontes Históricas",
-    "#ArteHistórica",
-    "#ExpediçãoLangsdorff",
-    "#Rugendas",
     "8º ano",
     "artes",
-    "História do Brasil"
+    "Expedição Langsdorff",
+    "História do Brasil",
+    "Rugendas"
    ],
    "data": "2024-08-30T00:13:56.000Z"
   },
@@ -856,8 +834,9 @@
    ],
    "rotulos": [
     "6º ano",
+    "Ensino de História",
     "linha do tempo",
-    "metodologias ativas ensino de história",
+    "Metodologias Ativas",
     "pré-história"
    ],
    "data": "2024-08-23T19:10:27.000Z"
@@ -874,8 +853,7 @@
    "componente": [],
    "area": [],
    "rotulos": [
-    "AprendizagemParaTodos",
-    "DesenhoUniversal",
+    "DUA",
     "educação inclusiva"
    ],
    "data": "2024-08-20T14:22:55.000Z"
@@ -897,12 +875,11 @@
     "historia-da-africa"
    ],
    "rotulos": [
-    "História moderna",
+    "História Moderna",
     "7º ano",
     "África",
-    "CulturaAfro",
+    "Cultura Afro-Brasileira",
     "História da África",
-    "MaterialEducacional",
     "Metodologias Ativas"
    ],
    "data": "2024-08-14T16:59:05.000Z"
@@ -926,8 +903,8 @@
    "rotulos": [
     "Geografia",
     "Ensino Médio",
-    "Gameficação",
-    "História moderna"
+    "Gamificação",
+    "História Moderna"
    ],
    "data": "2024-08-12T17:56:47.000Z"
   },
@@ -977,8 +954,7 @@
     "África",
     "Cultura Afro-Brasileira",
     "Ensino Médio",
-    "História",
-    "Material Didático"
+    "História"
    ],
    "data": "2024-08-06T14:41:28.000Z"
   }
