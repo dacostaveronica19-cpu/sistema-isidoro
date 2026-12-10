@@ -257,3 +257,22 @@ a.contexto::after { content: "▾"; font-size: 11px; opacity: .7; }
 .continuar { margin: 4px 0 18px; border-color: var(--salvia); }
 .etapa-card.em-prep { background: transparent; box-shadow: none; }
 .aviso-co { background: var(--sugestao-claro); color: #4d3d0a; border-radius: 10px; padding: 10px 12px; margin: 6px 0 10px; }
+
+/* proposta integrada (anos finais) */
+body:not(.com-integracao) .so-af { display: none; }
+body.com-integracao .so-ai { display: none; }
+.seg3 { grid-template-columns: 1fr 1fr 1fr; }
+.seg a { text-align: center; padding: 9px; border-radius: 8px; font-weight: 600; color: var(--texto); text-decoration: none; }
+.seg a[aria-current="true"] { background: #fff; color: var(--salvia-escuro); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.periodo-nav { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; text-align: center; margin: 4px 0 10px; }
+.eixo-bim { background: var(--salvia-suave); border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
+.selo-eixo, .selo-eixo-peq, .selo-semana { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #fff; border: 1px solid var(--salvia-suave); color: var(--salvia-escuro); margin-right: 4px; }
+.selo-eixo-peq { font-size: 11px; padding: 1px 6px; }
+.selo-ponte { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: #f3e7cf; color: #6b4e16; }
+details.outra { border-bottom: 1px solid rgba(0,0,0,.08); padding: 10px 0; }
+details.outra summary { cursor: pointer; }
+details.outra ul { list-style: none; padding: 0; margin: 8px 0 0; }
+details.outra li { padding: 6px 0; font-size: 14px; line-height: 1.45; }
+details.outra li > button { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--salvia-escuro); cursor: pointer; text-decoration: underline; }
+.outra-texto { display: block; }
+.form .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

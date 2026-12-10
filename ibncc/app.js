@@ -44,7 +44,7 @@
 
   // índice do ano carregado
   let ANO = null; // { id, nome, comps: [comp], co: {cod: h} }
-  let HAB = {}, CO = {}, VINC_HAB = {}, VINC_CO = {}, MAT = {}, BIM_DE = {}, CO_BIM = {}, PONTES = [], PONTES_DE = {};
+  let HAB = {}, CO = {}, VINC_HAB = {}, VINC_CO = {}, MAT = {}, BIM_DE = {}, CO_BIM = {}, PONTES = [], PONTES_DE = {}, INTEG = null;
   const ESTADO = {}; // chave (disciplina + ano + turma) -> { marcadas, trilha, log, atualizado }
   const vazio = () => ({ marcadas: {}, trilha: {}, log: [], atualizado: null });
 
@@ -122,6 +122,7 @@
     if (a.co) REG[a.co].habilidades.forEach((h) => { CO[h.codigo] = h; });
     juntarMateriaisPortal();
     PONTES = a.pontes && REG[a.pontes] ? REG[a.pontes].pontes : []; PONTES_DE = {};
+    INTEG = a.integracao && REG[a.integracao] ? REG[a.integracao] : null;
     PONTES.forEach((p) => p.habilidades.forEach((x) => { (PONTES_DE[x.cod] = PONTES_DE[x.cod] || []).push(p); }));
     ANO = { id: a.id, nome: a.nome, comps };
   }
@@ -133,7 +134,7 @@
   function selecionar(anoId, compId) {
     const r = acharAno(anoId);
     if (!r || !disponivel(r.ano)) return Promise.reject(new Error('indisponível'));
-    const arquivos = r.ano.componentes.map((c) => c.arquivo).concat(r.ano.co ? [r.ano.co] : [], r.ano.pontes ? [r.ano.pontes] : []);
+    const arquivos = r.ano.componentes.map((c) => c.arquivo).concat(r.ano.co ? [r.ano.co] : [], r.ano.pontes ? [r.ano.pontes] : [], r.ano.integracao ? [r.ano.integracao] : []);
     tela.innerHTML = '<p class="vazio">Carregando…</p>';
     return Promise.all(arquivos.map(carregarScript)).then(() => {
       indexarAno(r.ano);
@@ -202,7 +203,7 @@
       <button class="hab-corpo" data-abrir="${c}">
         <div class="hab-cod">${c} ${nomeComp(c, mostrarComp)}</div>
         <p class="hab-texto">${esc(h.texto)}</p>
-        <div class="hab-meta"><span>${esc(h[comp.meta])}</span>${selosHab(c)}</div>
+        <div class="hab-meta"><span>${esc(h[comp.meta])}</span>${comp.semanas && comp.semanas[c] ? `<span class="selo selo-semana">${rotuloSemanas(comp.semanas[c])}</span>` : ''}${selosHab(c)}</div>
       </button>
       <button class="marcar" role="checkbox" aria-checked="${m}" data-marcar="${c}" aria-label="Marcar ${c} como trabalhada"><span class="caixa">${CHECK}</span></button>
     </div>`;
@@ -334,6 +335,110 @@
       <section class="cartao etapa">${anos}</section>`;
   }
 
+  // ---------- proposta integrada (anos finais): semanas, meses e bimestres ----------
+  const isoLocal = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const dataDe = (iso) => { const [a, m, d] = iso.split('-').map(Number); return new Date(a, m - 1, d); };
+  function calPadrao() {
+    const hoje = new Date(); const ano = hoje.getMonth() >= 10 ? hoje.getFullYear() + 1 : hoje.getFullYear();
+    const f = new Date(ano, 1, 1); while (f.getDay() !== 1) f.setDate(f.getDate() + 1);
+    return { inicio: isoLocal(f), recessoApos: 20, semanasRecesso: 2 };
+  }
+  const calendario = () => Object.assign(calPadrao(), ler('ibncc:calendario', {}));
+  const totalSemanas = () => (INTEG ? INTEG.semanas_bimestre * 4 : 40);
+  const bimestreDe = (w) => Math.ceil(w / (INTEG ? INTEG.semanas_bimestre : 10));
+  function inicioSemana(w) {
+    const c = calendario(); const d = dataDe(c.inicio);
+    while (d.getDay() !== 1) d.setDate(d.getDate() - 1);
+    d.setDate(d.getDate() + 7 * (w - 1 + (w > Number(c.recessoApos) ? Number(c.semanasRecesso) : 0)));
+    return d;
+  }
+  const fimSemana = (w) => { const d = inicioSemana(w); d.setDate(d.getDate() + 4); return d; };
+  const curtaData = (d) => `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+  const mesDaSemana = (w) => { const d = inicioSemana(w); d.setDate(d.getDate() + 2); return isoLocal(d).slice(0, 7); };
+  const nomeMes = (ym) => { const [a, m] = ym.split('-'); return MESES[Number(m) - 1] + ' de ' + a; };
+  function mesesDoAno() { const ms = []; for (let w = 1; w <= totalSemanas(); w++) { const m = mesDaSemana(w); if (!ms.includes(m)) ms.push(m); } return ms; }
+  const semanasDoMes = (ym) => { const ws = []; for (let w = 1; w <= totalSemanas(); w++) if (mesDaSemana(w) === ym) ws.push(w); return ws; };
+  const semanasDoBimestre = (n) => { const sb = INTEG ? INTEG.semanas_bimestre : 10; return Array.from({ length: sb }, (_, i) => (n - 1) * sb + i + 1); };
+  function semanaAtual() {
+    const hoje = dataDe(hojeISO());
+    for (let w = 1; w <= totalSemanas(); w++) { const fim = inicioSemana(w); fim.setDate(fim.getDate() + 6); if (hoje <= fim) return w; }
+    return totalSemanas();
+  }
+  const rotuloSemanas = (s) => (s[0] === s[1] ? `Semana ${s[0]}` : `Semanas ${s[0]}–${s[1]}`);
+  const codsNoPeriodo = (comp, semanas) => (comp.semanas ? comp.habilidades.map((h) => h.codigo).filter((c) => { const s = comp.semanas[c]; return s && semanas.some((w) => w >= s[0] && w <= s[1]); }) : []);
+  const pontesNoPeriodo = (semanas) => PONTES.filter((p) => { if (!p.semanas) return false; const base = (p.bimestre - 1) * INTEG.semanas_bimestre; return semanas.some((w) => w >= base + p.semanas[0] && w <= base + p.semanas[1]); });
+  const nomeEixo = (e) => (INTEG && INTEG.eixos[e]) || '';
+
+  function telaIntegrado() {
+    if (!INTEG) { tela.innerHTML = '<h1>Proposta integrada</h1><p class="vazio">A proposta integrada semana a semana está disponível para os anos finais. Nos anos iniciais, as pontes entre disciplinas aparecem em cada bimestre.</p>'; return; }
+    const partes = location.hash.replace(/^#\/?/, '').split('/');
+    const modo = ['semana', 'mes', 'bimestre'].includes(partes[1]) ? partes[1] : 'semana';
+    const N = totalSemanas(); const atualW = semanaAtual();
+    let semanas, titulo, sub, ant = null, prox = null, valor;
+    if (modo === 'semana') {
+      const w = Math.min(N, Math.max(1, Number(partes[2]) || atualW)); valor = w; semanas = [w];
+      titulo = `Semana ${w}`; sub = `${curtaData(inicioSemana(w))} a ${curtaData(fimSemana(w))} · ${bimestreDe(w)}º bimestre · ${nomeMes(mesDaSemana(w))}`;
+      if (w > 1) ant = `semana/${w - 1}`; if (w < N) prox = `semana/${w + 1}`;
+    } else if (modo === 'mes') {
+      const ms = mesesDoAno(); const m = ms.includes(partes[2]) ? partes[2] : mesDaSemana(atualW); const i = ms.indexOf(m); valor = m;
+      semanas = semanasDoMes(m); titulo = nomeMes(m).replace(/^./, (x) => x.toUpperCase());
+      sub = `Semanas ${semanas[0]} a ${semanas[semanas.length - 1]} · ${curtaData(inicioSemana(semanas[0]))} a ${curtaData(fimSemana(semanas[semanas.length - 1]))}`;
+      if (i > 0) ant = `mes/${ms[i - 1]}`; if (i < ms.length - 1) prox = `mes/${ms[i + 1]}`;
+    } else {
+      const n = Math.min(4, Math.max(1, Number(partes[2]) || bimestreDe(atualW))); valor = n;
+      semanas = semanasDoBimestre(n); titulo = `${n}º bimestre`;
+      sub = `Semanas ${semanas[0]} a ${semanas[semanas.length - 1]} · ${curtaData(inicioSemana(semanas[0]))} a ${curtaData(fimSemana(semanas[semanas.length - 1]))}`;
+      if (n > 1) ant = `bimestre/${n - 1}`; if (n < 4) prox = `bimestre/${n + 1}`;
+    }
+    const comp = compAtual();
+    const bims = [...new Set(semanas.map(bimestreDe))];
+    const minhas = codsNoPeriodo(comp, semanas);
+    const pontes = pontesNoPeriodo(semanas);
+    const naPonte = new Set(pontes.flatMap((p) => p.habilidades.map((x) => x.cod)));
+    const outras = ANO.comps.filter((c) => c !== comp).map((c) => ({ c, cods: codsNoPeriodo(c, semanas) })).filter((x) => x.cods.length);
+    const cos = Object.values(CO).filter((h) => bims.includes(h.bimestre)).map((h) => h.codigo);
+    const aulas = (comp.aulas_semana || 0) * semanas.length;
+    const eixos = bims.map((n) => INTEG.bimestres[n - 1]).map((b) => `<div class="eixo-bim"><p class="rotulo" style="margin:0">${b.n}º bimestre · eixo interdisciplinar proposto</p><b class="serif">${esc(b.titulo)}</b> <span class="selo selo-eixo">${esc(nomeEixo(b.eixo))}</span><p style="margin:6px 0 0">${esc(b.texto)}</p></div>`).join('');
+    const linhaOutra = (c) => { const { h } = HAB[c]; const s = HAB[c].comp.semanas[c]; return `<li><button data-abrir="${c}">${c}</button>${naPonte.has(c) ? ' <span class="selo selo-ponte">ponte</span>' : ''} <span class="selo selo-eixo-peq">${esc(nomeEixo(h.eixo))}</span><span class="outra-texto">${esc(h.texto)}</span>${modo !== 'semana' ? `<span class="fonte"> · ${rotuloSemanas(s)}</span>` : ''}</li>`; };
+    const nomePlano = { semana: 'semanal', mes: 'mensal', bimestre: 'bimestral' }[modo];
+    const cal = calendario();
+    tela.innerHTML = `
+      ${trocaDisciplina()}
+      <p class="rotulo">Proposta integrada · ${esc(ANO.nome)}</p>
+      <div class="seg seg3" role="group" aria-label="Período">
+        <a href="#/integrado/semana" aria-current="${modo === 'semana'}">Semana</a><a href="#/integrado/mes" aria-current="${modo === 'mes'}">Mês</a><a href="#/integrado/bimestre" aria-current="${modo === 'bimestre'}">Bimestre</a>
+      </div>
+      <div class="periodo-nav">${ant ? `<a class="btn btn-peq" href="#/integrado/${ant}" aria-label="Período anterior">←</a>` : '<span></span>'}<div><h1 style="margin:0">${esc(titulo)}</h1><p class="fonte" style="margin:2px 0 0">${esc(sub)}</p></div>${prox ? `<a class="btn btn-peq" href="#/integrado/${prox}" aria-label="Próximo período">→</a>` : '<span></span>'}</div>
+      ${semanas.includes(atualW) ? '' : `<p class="fonte" style="text-align:center;margin:4px 0 0"><a href="#/integrado/${modo}">Ir para o período atual</a></p>`}
+      ${eixos}
+      <h2>${esc(comp.nome)}</h2>
+      <p class="fonte" style="margin-top:-6px">${minhas.length} ${minhas.length === 1 ? 'habilidade' : 'habilidades'} neste período${aulas ? ` · cerca de ${aulas} aulas de 45 minutos (${comp.aulas_semana} por semana)` : ''}</p>
+      <div class="lista">${minhas.map((c) => cartaoBimestre(c)).join('') || '<p class="vazio">Nenhuma habilidade prevista para este período.</p>'}</div>
+      ${minhas.length ? `<div class="botoes" style="margin-top:10px"><button class="btn btn-primario" data-acao="integ-plano" data-modo="${modo}" data-valor="${esc(String(valor))}">Criar planejamento ${nomePlano} com estas habilidades</button></div>` : ''}
+      ${pontes.length ? `<h2>Pontes entre disciplinas neste período</h2><p class="fonte" style="margin-top:-6px">Situações de sala em que várias disciplinas trabalham o mesmo tema ao mesmo tempo.</p>${pontes.map((p) => blocoPonte(p, false)).join('')}` : ''}
+      <h2>Nas outras disciplinas</h2>
+      <p class="fonte" style="margin-top:-6px">O que os colegas trabalham no mesmo período, se seguirem esta proposta. O eixo de cada habilidade é uma sugestão para encontrar temas em comum.</p>
+      ${outras.map((x) => `<details class="outra"><summary><b>${esc(x.c.nome)}</b> <span class="fonte">· ${x.cods.length} ${x.cods.length === 1 ? 'habilidade' : 'habilidades'}${x.cods.some((c) => naPonte.has(c)) ? ' · com ponte' : ''}</span></summary><ul>${x.cods.map(linhaOutra).join('')}</ul></details>`).join('')}
+      ${cos.length ? `<h2>Computação no bimestre</h2><div class="lista">${cos.map(cartaoCO).join('')}</div>` : ''}
+      <details class="cartao" style="margin-top:18px"><summary><b>Calendário usado na proposta</b> <span class="fonte">· início em ${dataBR(cal.inicio)}</span></summary>
+        <div class="form" style="margin-top:10px">
+          <label>Início do ano letivo<input type="date" data-cal="inicio" value="${esc(cal.inicio)}"></label>
+          <div class="duas"><label>Recesso depois da semana<input type="number" min="0" max="${N}" data-cal="recessoApos" value="${esc(String(cal.recessoApos))}"></label><label>Semanas de recesso<input type="number" min="0" max="8" data-cal="semanasRecesso" value="${esc(String(cal.semanasRecesso))}"></label></div>
+          <p class="fonte" style="margin:0">A proposta tem ${N} semanas letivas (${INTEG.semanas_bimestre} por bimestre). As datas servem para localizar a semana atual e agrupar as semanas por mês; feriados não são descontados.</p>
+        </div></details>
+      <p class="fonte" style="margin-top:14px"><span class="selo selo-sugestao">Sugestão</span> ${esc(INTEG.nota)}</p>`;
+  }
+  function planoDoPeriodo(modo, valor) {
+    const comp = compAtual();
+    const semanas = modo === 'semana' ? [Number(valor)] : modo === 'mes' ? semanasDoMes(valor) : semanasDoBimestre(Number(valor));
+    const base = { comps: [comp.comp], habilidades: codsNoPeriodo(comp, semanas), inicio: isoLocal(inicioSemana(semanas[0])), fim: isoLocal(fimSemana(semanas[semanas.length - 1])) };
+    if (modo === 'semana') Object.assign(base, { tipo: 'semanal', semana: Number(valor), bimestre: bimestreDe(Number(valor)) });
+    else if (modo === 'mes') Object.assign(base, { tipo: 'mensal', mes: valor });
+    else Object.assign(base, { tipo: 'bimestral', bimestre: Number(valor) });
+    return criarPlano(base);
+  }
+  const semanasDoPlano = (p) => (p.tipo === 'semanal' ? [Number(p.semana) || 1] : p.tipo === 'mensal' ? (p.mes ? semanasDoMes(p.mes) : []) : semanasDoBimestre(p.bimestre || 1));
+
   function telaBimestres(n) {
     const comp = compAtual();
     n = Math.min(4, Math.max(1, Number(n) || ultimoBimestre()));
@@ -349,6 +454,7 @@
       <nav class="seletor" aria-label="Bimestres">${seletor}</nav>
       <h2>${n}º bimestre — ${esc(b.titulo)}</h2>
       <div class="foco"><span class="selo selo-sugestao">Sugestão</span> ${esc(b.foco)}</div>
+      ${INTEG ? `<a class="cartao cartao-link" href="#/integrado/semana/${bimestreDe(semanaAtual()) === n ? semanaAtual() : semanasDoBimestre(n)[0]}"><div><p class="rotulo" style="margin:0">Eixo interdisciplinar proposto: ${esc(nomeEixo(INTEG.bimestres[n - 1].eixo))}</p><b class="serif" style="font-size:18px">${esc(INTEG.bimestres[n - 1].titulo)}</b><div class="fonte">Ver semana a semana, com o que as outras disciplinas trabalham ao mesmo tempo</div></div><span class="seta">→</span></a>` : ''}
       <h3>Habilidades do bimestre</h3>
       <div class="lista">${b.hab.map((c) => cartaoBimestre(c)).join('')}</div>
       ${b.co.length && Object.keys(CO).length ? `<h3>Computação em destaque neste bimestre</h3><div class="lista">${b.co.map(cartaoCO).join('')}</div>` : ''}
@@ -493,6 +599,7 @@
 
   function referencia(p) {
     if (p.tipo === 'mensal') { if (!p.mes) return 'Mensal'; const [a, m] = p.mes.split('-'); return MESES[Number(m) - 1] + ' de ' + a; }
+    if (p.tipo === 'semanal') return p.semana ? `semana ${p.semana}` : 'Semanal';
     return p.bimestre ? p.bimestre + 'º bimestre' : 'Bimestral';
   }
   const tituloPlano = (p) => `${referencia(p).replace(/^./, (c) => c.toUpperCase())} · ${(turmaPor(p.turma) || { nome: 'Turma' }).nome}`;
@@ -597,7 +704,7 @@
       const grupos = comp.bimestres.map((b) => `<details class="pl-grupo"${p.tipo === 'bimestral' && p.bimestre === b.n ? ' open' : ''}><summary>${b.n}º bimestre — ${esc(b.titulo)} <span class="fonte">(${b.hab.filter((c) => sel.has(c)).length}/${b.hab.length})</span></summary>${b.hab.map((c) => linhaHab(c, sel.has(c))).join('')}</details>`).join('')
         + (comp.trilha.length ? `<details class="pl-grupo"><summary>Trilha contínua <span class="fonte">(${comp.trilha.filter((c) => sel.has(c)).length}/${comp.trilha.length})</span></summary>${comp.trilha.map((c) => linhaHab(c, sel.has(c))).join('')}</details>` : '');
       return `<div class="cartao"><h3 style="margin-top:0">${esc(comp.nome)} <span class="fonte">· ${nsel} selecionada${nsel === 1 ? '' : 's'}</span></h3>
-        <div class="botoes" style="margin-bottom:8px">${[1, 2, 3, 4].map((n) => `<button class="btn btn-peq" data-acao="plano-sugerir" data-comp="${comp.comp}" data-bim="${n}">+ ${n}º bim</button>`).join('')}<button class="btn btn-peq" data-acao="plano-sugerir" data-comp="${comp.comp}" data-bim="trilha">+ Trilha</button>${nsel ? `<button class="btn btn-peq btn-perigo" data-acao="plano-limpar" data-comp="${comp.comp}">Limpar</button>` : ''}</div>
+        <div class="botoes" style="margin-bottom:8px">${[1, 2, 3, 4].map((n) => `<button class="btn btn-peq" data-acao="plano-sugerir" data-comp="${comp.comp}" data-bim="${n}">+ ${n}º bim</button>`).join('')}${comp.trilha.length ? `<button class="btn btn-peq" data-acao="plano-sugerir" data-comp="${comp.comp}" data-bim="trilha">+ Trilha</button>` : ''}${INTEG && comp.semanas && p.tipo !== 'bimestral' ? `<button class="btn btn-peq" data-acao="plano-sugerir" data-comp="${comp.comp}" data-bim="periodo">+ Proposta ${p.tipo === 'semanal' ? 'da semana' : 'do mês'}</button>` : ''}${nsel ? `<button class="btn btn-peq btn-perigo" data-acao="plano-limpar" data-comp="${comp.comp}">Limpar</button>` : ''}</div>
         <p class="fonte" style="margin:0 0 6px">Os botões incluem as habilidades sugeridas para cada bimestre na organização do app. Também é possível marcar uma a uma.</p>
         ${grupos}</div>`;
     }).join('');
@@ -611,8 +718,11 @@
         <div class="seg" role="group" aria-label="Tipo de planejamento">
           <button data-acao="plano-tipo" data-tipo="bimestral" aria-pressed="${p.tipo === 'bimestral'}">Bimestral</button>
           <button data-acao="plano-tipo" data-tipo="mensal" aria-pressed="${p.tipo === 'mensal'}">Mensal</button>
+          ${INTEG ? `<button data-acao="plano-tipo" data-tipo="semanal" aria-pressed="${p.tipo === 'semanal'}">Semanal</button>` : ''}
         </div>
-        ${p.tipo === 'mensal'
+        ${p.tipo === 'semanal'
+          ? `<label>Semana<select data-plano="semana">${Array.from({ length: totalSemanas() }, (_, i) => i + 1).map((w) => `<option value="${w}" ${Number(p.semana) === w ? 'selected' : ''}>Semana ${w} (${curtaData(inicioSemana(w))} a ${curtaData(fimSemana(w))})</option>`).join('')}</select></label>`
+          : p.tipo === 'mensal'
           ? `<label>Mês<input type="month" data-plano="mes" value="${esc(p.mes)}"></label>`
           : `<label>Bimestre<select data-plano="bimestre">${[1, 2, 3, 4].map((n) => `<option value="${n}" ${p.bimestre === n ? 'selected' : ''}>${n}º bimestre</option>`).join('')}</select></label>`}
         <div class="duas"><label>Início<input type="date" data-plano="inicio" value="${esc(p.inicio)}"></label><label>Fim<input type="date" data-plano="fim" value="${esc(p.fim)}"></label></div>
@@ -676,7 +786,7 @@
   }
   const NOTA = 'Textos das habilidades transcritos da BNCC (BRASIL, 2018) e da BNCC Computação (BRASIL, 2022). Organização por bimestre, vínculos e pontes: sugestão do I-BNCC (Sistema Isidoro, Verônica Silveira).';
   function docPlano(p) {
-    const b = [{ t: 'titulo', x: 'Planejamento ' + (p.tipo === 'mensal' ? 'mensal' : 'bimestral') }, { t: 'sub', x: referencia(p).replace(/^./, (c) => c.toUpperCase()) }, cabecalhoDoc(p)];
+    const b = [{ t: 'titulo', x: 'Planejamento ' + (p.tipo === 'mensal' ? 'mensal' : p.tipo === 'semanal' ? 'semanal' : 'bimestral') }, { t: 'sub', x: referencia(p).replace(/^./, (c) => c.toUpperCase()) }, cabecalhoDoc(p)];
     const sel = new Set(p.habilidades);
     p.comps.map(compPor).filter(Boolean).forEach((comp) => {
       const cods = comp.habilidades.map((h) => h.codigo).filter((c) => sel.has(c));
@@ -758,6 +868,7 @@
   function cliquePlanejar(t) {
     const a = t.dataset.acao; const p = planoDaTela();
     switch (a) {
+      case 'integ-plano': { const np = planoDoPeriodo(t.dataset.modo, t.dataset.valor); avisar('Planejamento criado com a proposta do período'); location.hash = '#/plano/' + np.id; return true; }
       case 'turma-nova': editTurma = 'nova'; telaPlanejar(); return true;
       case 'turma-editar': editTurma = t.dataset.id; telaPlanejar(); return true;
       case 'turma-cancelar': editTurma = null; telaPlanejar(); return true;
@@ -784,7 +895,7 @@
       case 'plano-comp': { const c = t.dataset.comp; if (p.comps.includes(c)) { if (p.comps.length > 1) p.comps = p.comps.filter((x) => x !== c); } else p.comps.push(c); break; }
       case 'plano-sugerir': {
         const comp = compPor(t.dataset.comp);
-        const cods = t.dataset.bim === 'trilha' ? comp.trilha : comp.bimestres.find((b) => b.n === Number(t.dataset.bim)).hab;
+        const cods = t.dataset.bim === 'trilha' ? comp.trilha : t.dataset.bim === 'periodo' ? codsNoPeriodo(comp, semanasDoPlano(p)) : comp.bimestres.find((b) => b.n === Number(t.dataset.bim)).hab;
         p.habilidades = [...new Set(p.habilidades.concat(cods))]; break;
       }
       case 'plano-limpar': { const cods = new Set(compPor(t.dataset.comp).habilidades.map((h) => h.codigo)); p.habilidades = p.habilidades.filter((c) => !cods.has(c)); break; }
@@ -816,12 +927,13 @@
     const k = el.dataset.plano; if (!k) return;
     if (!final && el.tagName !== 'TEXTAREA') return;
     let v = el.value;
-    if (k === 'bimestre') v = Number(v);
+    if (k === 'bimestre' || k === 'semana') v = Number(v);
+    if (k === 'semana' && v) { p.bimestre = bimestreDe(v); p.inicio = isoLocal(inicioSemana(v)); p.fim = isoLocal(fimSemana(v)); }
     p[k] = v;
     if (k === 'mes' && v) { const [a, m] = v.split('-').map(Number); p.inicio = `${v}-01`; p.fim = `${v}-${String(new Date(a, m, 0).getDate()).padStart(2, '0')}`; }
     if (k === 'turma') usarTurma(v);
     p.atualizado = new Date().toISOString(); salvarPlanos();
-    if (final && ['mes', 'bimestre', 'turma', 'inicio', 'fim'].includes(k)) recarregarTela();
+    if (final && ['mes', 'bimestre', 'semana', 'turma', 'inicio', 'fim'].includes(k)) recarregarTela();
   }
 
   // ---------- painel de detalhe ----------
@@ -850,7 +962,7 @@
     const marcacao = tr
       ? `<p class="fonte" style="margin:4px 0">Nível de progresso no ${esc(ANO.nome)}</p><div class="niveis" style="padding:0" role="group" aria-label="Nível de progresso">${botoesNivel(c)}</div>`
       : `<button class="marcacao-grande" role="checkbox" aria-checked="${marcada(c)}" data-marcar="${c}"><span class="caixa">${CHECK}</span>${marcada(c) ? 'Trabalhada' : 'Marcar como trabalhada'}</button>`;
-    const bim = tr ? '<span class="selo selo-sugestao">Trilha contínua: todos os bimestres</span>' : `<span class="selo selo-sugestao">Sugestão: ${BIM_DE[c]}º bimestre</span>`;
+    const bim = tr ? '<span class="selo selo-sugestao">Trilha contínua: todos os bimestres</span>' : `<span class="selo selo-sugestao">Sugestão: ${BIM_DE[c]}º bimestre${comp.semanas && comp.semanas[c] ? ' · ' + rotuloSemanas(comp.semanas[c]).toLowerCase() : ''}</span>${h.eixo && INTEG ? `<span class="selo selo-eixo-peq">Eixo proposto: ${esc(nomeEixo(h.eixo))}</span>` : ''}`;
     let html = `
       <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="selo selo-comp">${esc(comp.nome)}</span><span class="selo selo-tipo">${esc(comp.tipos[h.tipo] || '')}</span>${bim}</div>
       <div class="oficial"><span class="selo selo-oficial">Texto oficial da BNCC</span><p><b>(${c})</b> ${esc(h.texto)}</p><div class="fonte">${esc(h.fonte)}</div></div>
@@ -930,7 +1042,7 @@
     renderAba(aba, partes[1]);
   }
   function renderAba(aba, arg) {
-    const telas = { inicio: telaInicio, formacao: telaFormacao, escolher: () => telaEscolher(arg), bimestres: () => telaBimestres(arg), trilha: telaTrilha, computacao: telaComputacao, buscar: telaBuscar, sobre: telaSobre,
+    const telas = { inicio: telaInicio, formacao: telaFormacao, integrado: telaIntegrado, escolher: () => telaEscolher(arg), bimestres: () => telaBimestres(arg), trilha: telaTrilha, computacao: telaComputacao, buscar: telaBuscar, sobre: telaSobre,
       planejar: telaPlanejar, plano: () => telaPlano(arg), relatorio: () => telaRelatorio(arg) };
     if (!telas[aba]) aba = 'bimestres';
     if (aba !== ultimaAba) window.scrollTo(0, 0);
@@ -939,6 +1051,7 @@
     const abaNav = ['plano', 'relatorio'].includes(aba) ? 'planejar' : aba;
     document.querySelectorAll('.abas a').forEach((a) => { if (a.dataset.aba === abaNav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.body.classList.toggle('sem-ano', !ANO);
+    document.body.classList.toggle('com-integracao', !!INTEG);
   }
   function atualizarTudo() {
     const y = window.scrollY;
@@ -973,7 +1086,14 @@
     }
     else if (t.dataset.acao === 'instalar' && eventoInstalar) { eventoInstalar.prompt(); eventoInstalar = null; }
   });
-  document.addEventListener('change', (ev) => { if (ev.target.dataset.acao === 'importar') importar(ev.target.files[0]); else mudancaPlanejar(ev, true); });
+  document.addEventListener('change', (ev) => {
+    if (ev.target.dataset.cal) {
+      const c = ler('ibncc:calendario', {}); const k = ev.target.dataset.cal; const v = ev.target.value;
+      if (k === 'inicio') { if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; c.inicio = v; } else c[k] = Math.max(0, Number(v) || 0);
+      gravar('ibncc:calendario', c); avisar('Calendário atualizado'); recarregarTela(); return;
+    }
+    if (ev.target.dataset.acao === 'importar') importar(ev.target.files[0]); else mudancaPlanejar(ev, true);
+  });
   document.addEventListener('input', (ev) => mudancaPlanejar(ev, false));
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fechar(false); });
   window.addEventListener('hashchange', () => render());
