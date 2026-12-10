@@ -13,6 +13,36 @@
      "slug": "anos-iniciais",
      "nome": "Anos Iniciais",
      "total": 3
+    },
+    {
+     "slug": "6-ano",
+     "nome": "6º ano",
+     "total": 2
+    },
+    {
+     "slug": "7-ano",
+     "nome": "7º ano",
+     "total": 2
+    },
+    {
+     "slug": "8-ano",
+     "nome": "8º ano",
+     "total": 1
+    },
+    {
+     "slug": "9-ano",
+     "nome": "9º ano",
+     "total": 3
+    },
+    {
+     "slug": "ensino-medio",
+     "nome": "Ensino Médio",
+     "total": 9
+    },
+    {
+     "slug": "educacao-inclusiva",
+     "nome": "Educação Inclusiva",
+     "total": 8
     }
    ]
   },
@@ -23,7 +53,7 @@
     {
      "slug": "historia",
      "nome": "História",
-     "total": 25
+     "total": 27
     },
     {
      "slug": "geografia",
@@ -59,7 +89,7 @@
     {
      "slug": "historia-antiga",
      "nome": "História Antiga",
-     "total": 5
+     "total": 7
     },
     {
      "slug": "historia-moderna",
@@ -74,12 +104,12 @@
     {
      "slug": "historia-do-brasil",
      "nome": "História do Brasil",
-     "total": 10
+     "total": 11
     },
     {
      "slug": "historia-da-africa",
      "nome": "História da África",
-     "total": 3
+     "total": 4
     }
    ]
   },
@@ -159,7 +189,8 @@
    "tipo": "recursos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/11/01_capa_caderno_estudante.png",
    "etapa": [
-    "eja"
+    "eja",
+    "9-ano"
    ],
    "componente": [
     "historia"
@@ -170,6 +201,7 @@
    ],
    "rotulos": [
     "História do Brasil",
+    "9º ano",
     "EJA",
     "História Contemporânea"
    ],
@@ -223,13 +255,21 @@
    "descricao": "Hipótese, evidência, crítica e correção: é assim que a ciência funciona, e agora dá para praticar. Investigue o caso de Ötzi, o Homem de Gelo, em um jogo…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/09/gemini_generated_image_vckfgwvckfgwvckf.jpg",
-   "etapa": [],
-   "componente": [],
-   "area": [],
+   "etapa": [
+    "ensino-medio"
+   ],
+   "componente": [
+    "historia"
+   ],
+   "area": [
+    "historia-antiga"
+   ],
    "rotulos": [
     "Recursos Digitais",
+    "Ensino Médio",
     "Jogo Histórico",
-    "Material Didático"
+    "Material Didático",
+    "pré-história"
    ],
    "data": "2026-09-28T19:09:31.000Z"
   },
@@ -259,7 +299,9 @@
    "descricao": "Precisa de materiais inclusivos e prontos para uso? Conheça esta avaliação adaptada sobre a Primeira Guerra Mundial, projetada para estimular a autonomia…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/06/pexels-photo-15447299.jpeg",
-   "etapa": [],
+   "etapa": [
+    "educacao-inclusiva"
+   ],
    "componente": [
     "historia"
    ],
@@ -280,7 +322,9 @@
    "descricao": "A realidade das salas de aula hoje exige muito do tempo do professor, que frequentemente se vê obrigado a preparar caminhos diferentes para explicar o…",
    "tipo": "recursos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/06/hotbelleepoque.png",
-   "etapa": [],
+   "etapa": [
+    "educacao-inclusiva"
+   ],
    "componente": [
     "historia"
    ],
@@ -325,7 +369,10 @@
    "descricao": "Este material é a versão em português brasileiro do kit de atividades desenvolvido pela Europeana, traduzido por Verônica Silveira como parte do Projeto…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/mulheresnaciencia.png",
-   "etapa": [],
+   "etapa": [
+    "9-ano",
+    "ensino-medio"
+   ],
    "componente": [
     "historia",
     "sociologia"
@@ -333,6 +380,8 @@
    "area": [],
    "rotulos": [
     "Sociologia",
+    "9º ano",
+    "Ensino Médio",
     "História das Mulheres",
     "Kit pedagógico",
     "Material Didático"
@@ -393,7 +442,14 @@
    "descricao": "Encontrar o equilíbrio entre a complexidade teórica e a acessibilidade pedagógica é o grande desafio de quem leciona História para os anos finais do…",
    "tipo": "recursos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/03/cidadaniabrasil.png",
-   "etapa": [],
+   "etapa": [
+    "6-ano",
+    "7-ano",
+    "8-ano",
+    "9-ano",
+    "ensino-medio",
+    "educacao-inclusiva"
+   ],
    "componente": [
     "historia"
    ],
@@ -402,7 +458,12 @@
    ],
    "rotulos": [
     "História do Brasil",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
     "Conceitos",
+    "Ensino Médio",
     "Material Didático"
    ],
    "data": "2026-03-20T18:14:09.000Z"
@@ -417,10 +478,13 @@
    "componente": [
     "historia"
    ],
-   "area": [],
+   "area": [
+    "historia-da-africa"
+   ],
    "rotulos": [
     "Conceitos",
     "Ensino de História",
+    "História da África",
     "Material Didático",
     "metodologias ativas ensino de história"
    ],
@@ -453,7 +517,10 @@
    "descricao": "Conheça o recurso didático sobre a invenção da escrita, desenvolvido no âmbito do Projeto Isidoro para atuar como um suporte complementar fundamental na…",
    "tipo": "recursos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
-   "etapa": [],
+   "etapa": [
+    "ensino-medio",
+    "educacao-inclusiva"
+   ],
    "componente": [
     "historia"
    ],
@@ -463,6 +530,7 @@
    "rotulos": [
     "Antiguidade",
     "educação inclusiva",
+    "Ensino Médio",
     "História Antiga",
     "Material Didático"
    ],
@@ -478,7 +546,9 @@
    "descricao": "Em resposta à dificuldade de interpretação e concentração no ENEM 2025, esta postagem oferece uma atividade avaliativa estruturada sobre a Primeira…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2025/11/pexels-photo-26570843.jpg",
-   "etapa": [],
+   "etapa": [
+    "ensino-medio"
+   ],
    "componente": [
     "historia"
    ],
@@ -487,6 +557,7 @@
    ],
    "rotulos": [
     "ENEM",
+    "Ensino Médio",
     "História Contemporânea",
     "Material Didático"
    ],
@@ -499,7 +570,8 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2025/09/image.png",
    "etapa": [
-    "eja"
+    "eja",
+    "educacao-inclusiva"
    ],
    "componente": [
     "historia"
@@ -541,7 +613,10 @@
    "descricao": "Explore com os seus alunos a pré-história brasileira com esse recurso exclusivo e disponível gratuitamente!",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2025/07/niede-1024x683-1.png",
-   "etapa": [],
+   "etapa": [
+    "6-ano",
+    "ensino-medio"
+   ],
    "componente": [
     "historia"
    ],
@@ -552,6 +627,8 @@
    "rotulos": [
     "Fontes Históricas",
     "História do Brasil",
+    "6º ano",
+    "Ensino Médio",
     "História da América",
     "Niède Guidon",
     "pré-história"
@@ -594,11 +671,14 @@
    "componente": [
     "historia"
    ],
-   "area": [],
+   "area": [
+    "historia-antiga"
+   ],
    "rotulos": [
     "EducaçãoCientífica",
     "EJA",
-    "HistóriaHumana"
+    "HistóriaHumana",
+    "pré-história"
    ],
    "data": "2025-03-31T16:44:35.000Z"
   },
@@ -608,11 +688,13 @@
    "descricao": "Em um ambiente educacional inclusivo, a valorização da união, diversidade e perseverança fortalece vínculos e promove um aprendizado acolhedor. Esta…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2025/03/montessori.png",
-   "etapa": [],
+   "etapa": [
+    "educacao-inclusiva"
+   ],
    "componente": [],
    "area": [],
    "rotulos": [
-    "EducaçãoInclusiva",
+    "educação inclusiva",
     "Material Didático"
    ],
    "data": "2025-03-28T17:43:26.000Z"
@@ -667,7 +749,11 @@
    "descricao": "Este material aborda a mineração no Brasil colonial de forma clara e inclusiva",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
-   "etapa": [],
+   "etapa": [
+    "7-ano",
+    "ensino-medio",
+    "educacao-inclusiva"
+   ],
    "componente": [
     "historia"
    ],
@@ -677,6 +763,8 @@
    ],
    "rotulos": [
     "História do Brasil",
+    "7º ano",
+    "Ensino Médio",
     "História moderna",
     "Material Didático",
     "Mineração"
@@ -696,14 +784,18 @@
    "tipo": "planos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2024/08/rugendas-memorias-da-escravidao-post-para-instagram.png",
    "etapa": [],
-   "componente": [],
-   "area": [],
+   "componente": [
+    "historia"
+   ],
+   "area": [
+    "historia-do-brasil"
+   ],
    "rotulos": [
     "Fontes Históricas",
     "#ArteHistórica",
     "#ExpediçãoLangsdorff",
-    "#HistóriaDoBrasi",
-    "#Rugendas"
+    "#Rugendas",
+    "História do Brasil"
    ],
    "data": "2024-08-30T00:13:56.000Z"
   },
@@ -733,13 +825,15 @@
    "descricao": "Felizmente, as políticas públicas voltadas para a educação têm se dedicado cada vez mais a promover a inclusão. Se há alguns anos jovens com necessidades…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
-   "etapa": [],
+   "etapa": [
+    "educacao-inclusiva"
+   ],
    "componente": [],
    "area": [],
    "rotulos": [
     "AprendizagemParaTodos",
     "DesenhoUniversal",
-    "EducaçãoInclusiva"
+    "educação inclusiva"
    ],
    "data": "2024-08-20T14:22:55.000Z"
   },
@@ -773,7 +867,9 @@
    "descricao": "Boas notícias! Na última semana, dediquei-me com mais atenção às redes sociais. Os resultados estão começando a aparecer. Para comemorar, decidi publicar…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
-   "etapa": [],
+   "etapa": [
+    "ensino-medio"
+   ],
    "componente": [
     "historia",
     "geografia"
@@ -783,6 +879,7 @@
    ],
    "rotulos": [
     "Geografia",
+    "Ensino Médio",
     "Gameficação",
     "História moderna"
    ],
@@ -818,7 +915,9 @@
    "descricao": "Conheça nosso material especial sobre a História da África e Cultura Afro-Brasileira! São duas apresentações, com um total de 40 slides explicativos!",
    "tipo": "recursos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2024/08/africa1.jpg",
-   "etapa": [],
+   "etapa": [
+    "ensino-medio"
+   ],
    "componente": [
     "historia"
    ],
@@ -828,6 +927,7 @@
    "rotulos": [
     "África",
     "Cultura Afro-Brasileira",
+    "Ensino Médio",
     "História",
     "Material Didático"
    ],
