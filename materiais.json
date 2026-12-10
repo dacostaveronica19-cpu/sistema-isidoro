@@ -12,13 +12,49 @@
     {
      "slug": "anos-iniciais",
      "nome": "Anos Iniciais",
+     "total": 3
+    }
+   ]
+  },
+  {
+   "id": "componente",
+   "titulo": "Componente curricular",
+   "valores": [
+    {
+     "slug": "historia",
+     "nome": "História",
+     "total": 25
+    },
+    {
+     "slug": "geografia",
+     "nome": "Geografia",
      "total": 2
+    },
+    {
+     "slug": "matematica",
+     "nome": "Matemática",
+     "total": 2
+    },
+    {
+     "slug": "lingua-portuguesa",
+     "nome": "Língua Portuguesa",
+     "total": 1
+    },
+    {
+     "slug": "sociologia",
+     "nome": "Sociologia",
+     "total": 1
+    },
+    {
+     "slug": "computacao",
+     "nome": "Computação",
+     "total": 1
     }
    ]
   },
   {
    "id": "area",
-   "titulo": "Área ou período",
+   "titulo": "Período ou tema histórico",
    "valores": [
     {
      "slug": "historia-antiga",
@@ -44,21 +80,6 @@
      "slug": "historia-da-africa",
      "nome": "História da África",
      "total": 3
-    },
-    {
-     "slug": "geografia",
-     "nome": "Geografia",
-     "total": 2
-    },
-    {
-     "slug": "matematica",
-     "nome": "Matemática",
-     "total": 2
-    },
-    {
-     "slug": "computacao",
-     "nome": "Computação",
-     "total": 1
     }
    ]
   },
@@ -94,9 +115,10 @@
    "etapa": [
     "anos-iniciais"
    ],
-   "area": [
+   "componente": [
     "matematica"
    ],
+   "area": [],
    "rotulos": [
     "Anos Iniciais",
     "Matemática",
@@ -116,9 +138,10 @@
    "etapa": [
     "anos-iniciais"
    ],
-   "area": [
+   "componente": [
     "matematica"
    ],
+   "area": [],
    "rotulos": [
     "Anos Iniciais",
     "Matemática",
@@ -138,6 +161,9 @@
    "etapa": [
     "eja"
    ],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-contemporanea",
     "historia-do-brasil"
@@ -145,7 +171,7 @@
    "rotulos": [
     "História do Brasil",
     "EJA",
-    "história contemporânea"
+    "História Contemporânea"
    ],
    "data": "2026-11-24T17:49:27.000Z"
   },
@@ -157,6 +183,9 @@
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/11/gemini_generated_image_kfxu6rkfxu6rkfxu.jpeg",
    "etapa": [
     "eja"
+   ],
+   "componente": [
+    "historia"
    ],
    "area": [
     "historia-antiga"
@@ -181,6 +210,7 @@
    "etapa": [
     "eja"
    ],
+   "componente": [],
    "area": [],
    "rotulos": [
     "Material Didático"
@@ -194,6 +224,7 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/09/gemini_generated_image_vckfgwvckfgwvckf.jpg",
    "etapa": [],
+   "componente": [],
    "area": [],
    "rotulos": [
     "Recursos Digitais",
@@ -209,9 +240,10 @@
    "tipo": "planos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/06/chatgpt-image-jun-24-2026-10_28_57-am.png",
    "etapa": [],
-   "area": [
+   "componente": [
     "geografia"
    ],
+   "area": [],
    "rotulos": [
     "Geografia",
     "Recursos Digitais",
@@ -228,11 +260,14 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/06/pexels-photo-15447299.jpeg",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-contemporanea"
    ],
    "rotulos": [
-    "história contemporânea",
+    "História Contemporânea",
     "educação inclusiva",
     "historia contemporânea",
     "primeira guerra mundial"
@@ -246,11 +281,14 @@
    "tipo": "recursos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/06/hotbelleepoque.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-contemporanea"
    ],
    "rotulos": [
-    "história contemporânea",
+    "História Contemporânea",
     "Belle Époque",
     "DUA",
     "educação inclusiva",
@@ -266,6 +304,9 @@
    "tipo": "planos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/06/debret_-_carga_de_cavalaria_guaicuru.jpg",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-do-brasil"
    ],
@@ -285,6 +326,10 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/mulheresnaciencia.png",
    "etapa": [],
+   "componente": [
+    "historia",
+    "sociologia"
+   ],
    "area": [],
    "rotulos": [
     "Sociologia",
@@ -303,6 +348,9 @@
    "etapa": [
     "eja"
    ],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-do-brasil"
    ],
@@ -319,10 +367,14 @@
    "descricao": "O letramento digital no início do Ensino Fundamental é frequentemente reduzido ao uso instrumental de dispositivos. No entanto, a Habilidade EF01CO04…",
    "tipo": "recursos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
-   "etapa": [],
-   "area": [
+   "etapa": [
+    "anos-iniciais"
+   ],
+   "componente": [
+    "lingua-portuguesa",
     "computacao"
    ],
+   "area": [],
    "rotulos": [
     "COMPUTAÇÃO",
     "Desplugada",
@@ -342,6 +394,9 @@
    "tipo": "recursos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/03/cidadaniabrasil.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-do-brasil"
    ],
@@ -359,6 +414,9 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/03/tempo.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [],
    "rotulos": [
     "Conceitos",
@@ -375,6 +433,9 @@
    "tipo": "planos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/03/inocencio2.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-do-brasil"
    ],
@@ -393,6 +454,9 @@
    "tipo": "recursos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-antiga"
    ],
@@ -415,12 +479,15 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2025/11/pexels-photo-26570843.jpg",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-contemporanea"
    ],
    "rotulos": [
     "ENEM",
-    "história contemporânea",
+    "História Contemporânea",
     "Material Didático"
    ],
    "data": "2025-11-13T20:10:54.000Z"
@@ -433,6 +500,9 @@
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2025/09/image.png",
    "etapa": [
     "eja"
+   ],
+   "componente": [
+    "historia"
    ],
    "area": [
     "historia-moderna"
@@ -451,6 +521,9 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-do-brasil"
    ],
@@ -469,6 +542,9 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2025/07/niede-1024x683-1.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-antiga",
     "historia-do-brasil"
@@ -495,6 +571,9 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-moderna"
    ],
@@ -512,6 +591,9 @@
    "etapa": [
     "eja"
    ],
+   "componente": [
+    "historia"
+   ],
    "area": [],
    "rotulos": [
     "EducaçãoCientífica",
@@ -527,6 +609,7 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2025/03/montessori.png",
    "etapa": [],
+   "componente": [],
    "area": [],
    "rotulos": [
     "EducaçãoInclusiva",
@@ -541,6 +624,9 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2025/03/califadosokotocapa-1.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-do-brasil",
     "historia-da-africa"
@@ -561,6 +647,9 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-do-brasil"
    ],
@@ -579,6 +668,9 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-moderna",
     "historia-do-brasil"
@@ -604,6 +696,7 @@
    "tipo": "planos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2024/08/rugendas-memorias-da-escravidao-post-para-instagram.png",
    "etapa": [],
+   "componente": [],
    "area": [],
    "rotulos": [
     "Fontes Históricas",
@@ -621,6 +714,9 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-antiga"
    ],
@@ -638,6 +734,7 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
    "etapa": [],
+   "componente": [],
    "area": [],
    "rotulos": [
     "AprendizagemParaTodos",
@@ -653,6 +750,9 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-moderna",
     "historia-da-africa"
@@ -674,13 +774,16 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
    "etapa": [],
-   "area": [
-    "historia-moderna",
+   "componente": [
+    "historia",
     "geografia"
    ],
+   "area": [
+    "historia-moderna"
+   ],
    "rotulos": [
-    "Gameficação",
     "Geografia",
+    "Gameficação",
     "História moderna"
    ],
    "data": "2024-08-12T17:56:47.000Z"
@@ -692,6 +795,9 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2024/08/1.png",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-antiga"
    ],
@@ -713,6 +819,9 @@
    "tipo": "recursos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2024/08/africa1.jpg",
    "etapa": [],
+   "componente": [
+    "historia"
+   ],
    "area": [
     "historia-da-africa"
    ],
