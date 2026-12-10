@@ -30,6 +30,10 @@ const FORMACAO_CATS = ['formacao-continuada', 'inteligencia-artificial'];
 const DEFAULT_IMAGE = 'https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png';
 const AUTHOR = 'Verônica Silveira';
 const FILTROS = JSON.parse(readFileSync(join(ROOT, 'config', 'filtros.json'), 'utf8'));
+// Preços e conteúdo dos pacotes pagos, por endereço do material. Editado à mão em config/precos.json.
+const PRECOS = JSON.parse(readFileSync(join(ROOT, 'config', 'precos.json'), 'utf8')).materiais || {};
+// Textos da página /comece/ (link da bio) e endereço do formulário de inscrição por e-mail.
+const CAPTACAO = JSON.parse(readFileSync(join(ROOT, 'config', 'captacao.json'), 'utf8'));
 const RESERVED_SLUGS = new Set(FILTROS.grupos.map((g) => g.id));
 const TIPO_GRUPO = { id: 'tipo', titulo: 'Tipo de material' };
 
@@ -277,7 +281,7 @@ ${PAGE_SCRIPT}
 
 // ---------- páginas ----------
 function materialPage(m) {
-  const { post, key, title, slug, url, description, image, labels, price, buy, modified } = m;
+  const { post, key, title, slug, url, description, image, labels, price, buy, inclui, modified } = m;
   const typeInfo = TYPES[key];
   const body = sanitizeHtml(String(post.content || ''), SANITIZE);
   const date = post.date ? new Date(post.date) : null;
@@ -301,9 +305,15 @@ function materialPage(m) {
   if (typeInfo.paid && price && buy) schema.offers = { '@type': 'Offer', price: priceNumber(price), priceCurrency: 'BRL', url: buy };
 
   const buyBox = typeInfo.paid && (price || buy) ? `
-<div class="mb-8 rounded-xl border border-black/10 bg-white p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div class="mb-8 rounded-xl border border-black/10 bg-white p-5">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 <div>${price ? `<p class="text-2xl font-bold font-serif text-[#34322d]">${esc(price)}</p>` : ''}<p class="text-sm text-[#5e5e5b]">Material pago${buy ? `, vendido pela ${platformOf(buy)}` : ''}.</p></div>
 ${buy ? `<a href="${esc(buy)}" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-6 py-3 bg-sage text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity">Comprar na ${platformOf(buy)}<span class="sr-only"> (abre em nova aba)</span></a>` : ''}
+</div>${inclui.length ? `
+<div class="mt-5 border-t border-black/10 pt-4">
+<h2 class="text-sm font-semibold text-[#34322d]">O que vem no pacote</h2>
+<ul class="mt-2 list-disc pl-5 space-y-1 text-sm text-[#5e5e5b]">${inclui.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+</div>` : ''}
 </div>` : '';
   const featured = httpsUrl(post.featured_image) ? `<div class="mb-8"><img src="${esc(httpsUrl(post.featured_image))}" alt="" loading="lazy" class="w-full max-h-[32rem] object-cover rounded-xl"></div>` : '';
   const facetLinks = FILTROS.grupos.flatMap((g) => (m.facets[g.id] || []).map((v) => `<a href="/materiais/${g.id}/${v}/" class="inline-block px-2 py-0.5 rounded-full bg-[#f1f1ef] text-xs text-[#5e5e5b] hover:bg-sage hover:text-white normal-case tracking-normal">${esc(valorPorSlug(g.id, v).nome)}</a>`));
@@ -324,7 +334,7 @@ ${dateText ? `<p class="mt-4 text-sm text-[#6b6a66]">${esc(dateText)}</p>` : ''}
 ${featured}
 <div class="article-prose text-base leading-8 text-[#34322d]">
 ${body}
-</div>
+</div>${!typeInfo.paid && (m.facets.etapa || []).includes('eja') && slug !== CAPTACAO.material ? ofertaBox() : ''}
 </article>
 </div>
 </main>`;
@@ -347,7 +357,8 @@ function itemCard(i, { showChips = true } = {}) {
   return `<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="${i.key}${i.formacao && i.key !== 'formacao' ? ' formacao' : ''}"${FILTROS.grupos.map((g) => ` data-${g.id}="${(i.facets[g.id] || []).join(' ')}"`).join('')}>
 ${showChips ? `<p class="text-xs text-[#6b6a66]">${tags.map(esc).join(' · ')}</p>` : ''}
 <a href="/materiais/${encodeURIComponent(i.slug)}/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">${esc(i.title)}</a>
-<p class="mt-1 text-sm text-[#5e5e5b]">${esc(i.description)}</p>
+<p class="mt-1 text-sm text-[#5e5e5b]">${esc(i.description)}</p>${i.price ? `
+<p class="mt-2 text-base font-bold font-serif text-[#34322d]">${esc(i.price)}</p>` : ''}
 </li>`;
 }
 
@@ -423,6 +434,7 @@ ${g.valores.map((v) => `<button type="button" data-chip data-grupo="${g.id}" dat
 <nav aria-label="Navegação" class="mb-8 text-sm font-medium"><a href="/" class="text-sage hover:underline">← Voltar ao portal</a></nav>
 <h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#34322d]">Todos os materiais</h1>
 <p class="mt-4 text-base text-[#5e5e5b]">Planos de aula, materiais gratuitos e recursos especiais do Sistema Isidoro. Os filtros combinam entre grupos: por exemplo, EJA e História Antiga mostra o que atende às duas escolhas.</p>
+${ofertaBox()}
 <div class="mt-6 rounded-xl border border-black/10 bg-white p-5">
 <h2 class="text-lg font-bold font-serif text-[#34322d]">Filtrar</h2>
 ${painel}
@@ -445,6 +457,59 @@ ${items.map((i) => itemCard(i)).join('\n')}
     ogImage: DEFAULT_IMAGE,
     main,
   }).replace('</body>', HUB_SCRIPT + '\n</body>');
+}
+
+// Página de entrada para o link da bio: a oferta gratuita, a inscrição por e-mail e a loja.
+function comecePage(items) {
+  const c = CAPTACAO;
+  const material = items.find((i) => i.slug === c.material);
+  const inscricao = httpsUrl(c.link_inscricao);
+  const destino = inscricao || (material ? `/materiais/${encodeURIComponent(material.slug)}/` : '/materiais/');
+  const lista = (arr) => (Array.isArray(arr) ? arr : []).map((t) => `<li>${esc(t)}</li>`).join('');
+  const loja = items.filter((i) => i.key === 'recursos');
+  const main = `<main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<div class="max-w-2xl mx-auto">
+<p class="text-sm text-[#6b6a66]">Materiais de <a href="${SITE}/" class="text-sage hover:underline">${esc(AUTHOR)}</a>, do Sistema Isidoro</p>
+<h1 class="mt-3 text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#34322d]">${esc(c.titulo)}</h1>
+<p class="mt-4 text-base text-[#5e5e5b]">${esc(c.subtitulo)}</p>
+<div class="mt-8 rounded-xl border border-black/10 bg-white p-5 sm:p-6">
+<h2 class="text-sm font-semibold text-[#34322d]">O que a coleção contém</h2>
+<ul class="mt-2 list-disc pl-5 space-y-1 text-sm text-[#5e5e5b]">${lista(c.contem)}</ul>
+<h2 class="mt-5 text-sm font-semibold text-[#34322d]">Para quem</h2>
+<p class="mt-1 text-sm text-[#5e5e5b]">${esc(c.para_quem)}</p>
+<h2 class="mt-5 text-sm font-semibold text-[#34322d]">Como funciona</h2>
+<p class="mt-1 text-sm text-[#5e5e5b]">${esc(inscricao ? c.como_funciona_com_inscricao : c.como_funciona_sem_inscricao)}</p>
+<a href="${esc(destino)}"${inscricao ? ' target="_blank" rel="noopener noreferrer"' : ''} class="mt-6 w-full inline-flex justify-center items-center px-6 py-3 bg-sage text-white text-base font-medium rounded-lg hover:opacity-90 transition-opacity">${esc(inscricao ? c.chamada_com_inscricao : c.chamada_sem_inscricao)}${inscricao ? '<span class="sr-only"> (abre em nova aba)</span>' : ''}</a>
+${inscricao ? `<p class="mt-3 text-xs text-[#6b6a66]">${esc(c.aviso_privacidade)} <a href="/privacidade.html" class="underline">Política de privacidade</a>.</p>` : ''}
+</div>
+${loja.length ? `<h2 class="mt-12 text-2xl font-bold font-serif text-[#34322d]">Materiais da loja</h2>
+<ul class="mt-4 space-y-4">
+${loja.map((i) => itemCard(i, { showChips: false })).join('\n')}
+</ul>` : ''}
+<h2 class="mt-12 text-2xl font-bold font-serif text-[#34322d]">Mais materiais</h2>
+<ul class="mt-4 space-y-2 text-base">
+<li><a href="/materiais/" class="text-sage hover:underline">Todos os materiais</a>, com filtros por etapa, componente curricular e período histórico</li>
+${items.some((i) => i.formacao) ? '<li><a href="/formacao-continuada/" class="text-sage hover:underline">Formação continuada</a>, textos para professores</li>' : ''}
+<li><a href="/" class="text-sage hover:underline">Página inicial do Sistema Isidoro</a></li>
+</ul>
+</div>
+</main>`;
+  return pageShell({
+    title: `${c.titulo} | Sistema Isidoro`,
+    description: c.subtitulo,
+    canonical: SITE + '/comece/',
+    ogType: 'website',
+    ogImage: material ? material.image : DEFAULT_IMAGE,
+    main,
+  });
+}
+
+// Aviso que leva à página /comece/, usado na lista de materiais e nas páginas gratuitas da EJA.
+function ofertaBox() {
+  return `<div class="mt-6 rounded-xl border border-sage/30 bg-white p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<p class="text-sm text-[#34322d]">${esc(CAPTACAO.titulo)}</p>
+<a href="/comece/" class="shrink-0 inline-flex justify-center items-center px-5 py-2.5 border border-sage text-sage text-sm font-medium rounded-lg hover:bg-sage/5">Saber mais</a>
+</div>`;
 }
 
 function formacaoPage(items) {
@@ -511,14 +576,17 @@ for (const post of rawPosts) {
   const title = decode(post.title || 'Sem título');
   const description = truncate(plain(post.excerpt) || plain(post.content), 155) || title;
   const modified = post.modified ? new Date(post.modified) : null;
+  const preco = TYPES[key].paid ? PRECOS[slug] || {} : {};
   const item = {
     post, key, slug, title, description,
     url: `${SITE}/materiais/${encodeURIComponent(slug)}/`,
     image: httpsUrl(post.featured_image) || DEFAULT_IMAGE,
     labels: labelsOf(post),
     allLabels: labelsOf(post, 100),
-    price: TYPES[key].paid ? priceTag(post) : '',
-    buy: TYPES[key].paid ? buyUrl(String(post.content || '')) : '',
+    // O preço de config/precos.json vale mais que a tag "R$" do blog; com "preco" vazio lá, nenhum preço aparece.
+    price: TYPES[key].paid ? ('preco' in preco ? String(preco.preco || '').trim() : priceTag(post)) : '',
+    buy: TYPES[key].paid ? (platformOf(httpsUrl(preco.link) || '') ? httpsUrl(preco.link) : buyUrl(String(post.content || ''))) : '',
+    inclui: Array.isArray(preco.inclui) ? preco.inclui.map((t) => String(t).trim()).filter(Boolean) : [],
     modified: modified && !isNaN(modified) ? modified.toISOString() : '',
     date: post.date ? new Date(post.date).toISOString() : '',
     habilidades: habilidadesOf(post),
@@ -526,6 +594,9 @@ for (const post of rawPosts) {
   };
   item.facets = classifyFacets(item);
   items.push(item);
+}
+for (const slug of Object.keys(PRECOS)) {
+  if (!items.some((i) => i.slug === slug && TYPES[i.key].paid)) console.warn(`config/precos.json: nenhum material pago com o endereço "${slug}".`);
 }
 if (items.length === 0) {
   console.error('Nenhum material encontrado nas categorias do portal. Nada foi alterado (para evitar apagar o site por uma falha da API).');
@@ -543,6 +614,9 @@ for (const m of items) {
 }
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'index.html'), hubPage(items));
+mkdirSync(join(ROOT, 'comece'), { recursive: true });
+writeFileSync(join(ROOT, 'comece', 'index.html'), comecePage(items));
+if (!items.some((i) => i.slug === CAPTACAO.material)) console.warn(`config/captacao.json: nenhum material com o endereço "${CAPTACAO.material}".`);
 if (items.some((i) => i.formacao)) {
   mkdirSync(join(ROOT, 'formacao-continuada'), { recursive: true });
   writeFileSync(join(ROOT, 'formacao-continuada', 'index.html'), formacaoPage(items));
@@ -576,7 +650,7 @@ for (const { de, para } of FILTROS.enderecosAntigos || []) {
 // Dados para a página inicial e para qualquer filtro no navegador.
 writeFileSync(join(ROOT, 'materiais.json'), JSON.stringify({
   grupos,
-  materiais: items.map((i) => ({ slug: i.slug, titulo: i.title, descricao: i.description, tipo: i.key, imagem: i.image, preco: i.price || undefined, etapa: i.facets.etapa, componente: i.facets.componente, area: i.facets.area, rotulos: i.allLabels, habilidades: i.habilidades.length ? i.habilidades : undefined, formacao: i.formacao || undefined, data: i.date })),
+  materiais: items.map((i) => ({ slug: i.slug, titulo: i.title, descricao: i.description, tipo: i.key, imagem: i.image, preco: i.price || undefined, comprar: i.buy || undefined, etapa: i.facets.etapa, componente: i.facets.componente, area: i.facets.area, rotulos: i.allLabels, habilidades: i.habilidades.length ? i.habilidades : undefined, formacao: i.formacao || undefined, data: i.date })),
 }, null, 1) + '\n');
 
 // Relatório para a autora: o que ficou sem classificação e como cada rótulo do blog foi lido.
@@ -607,6 +681,7 @@ ${[...usoRotulos].filter(([l]) => !rotuloClassificado(l)).sort((a, b) => b[1] - 
 const urls = [
   `<url><loc>${SITE}/</loc></url>`,
   `<url><loc>${SITE}/materiais/</loc></url>`,
+  `<url><loc>${SITE}/comece/</loc></url>`,
   ...(items.some((i) => i.formacao) ? [`<url><loc>${SITE}/formacao-continuada/</loc></url>`] : []),
   ...landings.map((u) => `<url><loc>${esc(u)}</loc></url>`),
   `<url><loc>${SITE}/privacidade.html</loc></url>`,

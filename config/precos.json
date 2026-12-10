@@ -1,0 +1,74 @@
+{
+ "_como_editar": "Um bloco por material pago, pelo endereço do material em /materiais/. 'preco' aparece na página e na Loja; deixe vazio para não mostrar preço. 'link' só é preciso quando o post do blog não tem o link da Kiwify ou da Hotmart. 'inclui' é a lista 'O que vem no pacote'. 'verificado_em' é a data em que o preço foi conferido no checkout. Ao salvar na branch principal, o site se atualiza sozinho.",
+ "materiais": {
+  "brasil-contemporaneo-constituicao-de-1988-estado-brasileiro-e-cidadania": {
+   "preco": "R$ 24,00",
+   "inclui": [
+    "Caderno do Estudante em PDF, com 34 páginas e 12 módulos",
+    "Manual do Professor em PDF, com 24 páginas, gabaritos comentados e rubrica de avaliação"
+   ],
+   "verificado_em": "2026-12-10"
+  },
+  "historia-na-eja-conheca-a-colecao-completa-do-6o-periodo-elaborada-pelo-sistema-isidoro": {
+   "preco": "R$ 49,90",
+   "inclui": [
+    "Apostila do Estudante e Manual do Professor de História para o 6º período da EJA (Educação de Jovens e Adultos)",
+    "31 módulos em 96 páginas, divididos em cinco volumes",
+    "Cada módulo ocupa uma folha A4 frente e verso, para um encontro de 90 minutos"
+   ],
+   "verificado_em": "2026-12-10"
+  },
+  "belle-epoque-material-inclusivo": {
+   "preco": "R$ 14,90",
+   "inclui": [
+    "Caderno temático de 14 páginas",
+    "Fanzine de 8 páginas para montar, em PDF"
+   ],
+   "verificado_em": "2026-12-10"
+  },
+  "historia-regional-e-novas-metodologias-o-potencial-pedagogico-do-ensino-da-baixada-colonial-na-eja": {
+   "preco": "R$ 8,50",
+   "inclui": [
+    "Sequência didática pronta para impressão",
+    "Mapa-Tabuleiro da Resistência",
+    "Introdução ao trabalho com fontes primárias"
+   ],
+   "verificado_em": "2026-12-10"
+  },
+  "o-mundo-como-codigo-integrando-computacao-e-lingua-portuguesa-no-1o-ano": {
+   "preco": "R$ 8,50",
+   "inclui": [
+    "Guia do Professor",
+    "Atividade pronta para impressão",
+    "Sugestões de mediação"
+   ],
+   "verificado_em": "2026-12-10"
+  },
+  "cidadania-no-brasil-kit-de-avaliacao-diagnostica-e-atividades-adaptadas": {
+   "preco": "R$ 35,00",
+   "inclui": [
+    "20 páginas de atividades e manuais",
+    "Avaliação diagnóstica",
+    "Módulo de inclusão baseado em ABA (Análise do Comportamento Aplicada)"
+   ],
+   "verificado_em": "2026-12-10"
+  },
+  "a-invencao-da-escrita-uma-proposta-pedagogica-baseada-no-dua": {
+   "preco": "R$ 12,00",
+   "inclui": [
+    "Versão adaptada do material",
+    "Manual pedagógico com gabaritos comentados",
+    "Atividade “A Jornada do Mensageiro”"
+   ],
+   "verificado_em": "2026-12-10"
+  },
+  "historia-da-africa-e-cultura-afro-brasileira": {
+   "preco": "",
+   "_pendente": "O checkout da Hotmart mostrou R$ 10,50 em 10/12/2026, mas o post do blog cita outros valores. O preço fica oculto até a autora confirmar qual vale.",
+   "inclui": [
+    "Duas apresentações, com 40 slides no total"
+   ],
+   "verificado_em": "2026-12-10"
+  }
+ }
+}
