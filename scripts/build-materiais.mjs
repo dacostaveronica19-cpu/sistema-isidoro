@@ -161,6 +161,10 @@ function classifyFacets(item) {
       .filter((v) => v.aliases.some((a) => { const t = norm(a); return hay.some((h) => hasWord(h, t)) || hasWord(title, t); }))
       .map((v) => v.slug);
   }
+  // Um grupo pode implicar um valor de outro: todo material com período histórico é de História.
+  for (const g of FILTROS.grupos) {
+    if (g.implica && facets[g.id].length && !facets[g.implica.grupo].includes(g.implica.valor)) facets[g.implica.grupo].push(g.implica.valor);
+  }
   return facets;
 }
 const grupoPorId = (id) => FILTROS.grupos.find((g) => g.id === id);
@@ -427,7 +431,7 @@ ${items.map((i) => itemCard(i)).join('\n')}
 </main>`;
   return pageShell({
     title: 'Todos os materiais | Sistema Isidoro',
-    description: 'Planos de aula, materiais gratuitos e recursos especiais de História do Sistema Isidoro, com filtros por etapa, área e tipo.',
+    description: 'Planos de aula, materiais gratuitos e recursos especiais do Sistema Isidoro, com filtros por etapa, componente curricular, período histórico e tipo.',
     canonical: SITE + '/materiais/',
     ogType: 'website',
     ogImage: DEFAULT_IMAGE,
@@ -520,10 +524,24 @@ for (const g of FILTROS.grupos) {
   }
 }
 
+// Endereços antigos dos filtros (ex.: /materiais/area/geografia/) levam ao endereço novo.
+for (const { de, para } of FILTROS.enderecosAntigos || []) {
+  const [g, v] = para.split('/');
+  if (!items.some((i) => (i.facets[g] || []).includes(v))) continue;
+  const destino = `${SITE}/materiais/${para}/`;
+  mkdirSync(join(outDir, de), { recursive: true });
+  writeFileSync(join(outDir, de, 'index.html'), `<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Página transferida | Sistema Isidoro</title>
+<link rel="canonical" href="${esc(destino)}"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${esc(destino)}"></head>
+<body><p>Esta página mudou de endereço: <a href="${esc(destino)}">${esc(destino)}</a></p></body></html>
+`);
+}
+
 // Dados para a página inicial e para qualquer filtro no navegador.
 writeFileSync(join(ROOT, 'materiais.json'), JSON.stringify({
   grupos,
-  materiais: items.map((i) => ({ slug: i.slug, titulo: i.title, descricao: i.description, tipo: i.key, imagem: i.image, preco: i.price || undefined, etapa: i.facets.etapa, area: i.facets.area, rotulos: i.allLabels, habilidades: i.habilidades.length ? i.habilidades : undefined, data: i.date })),
+  materiais: items.map((i) => ({ slug: i.slug, titulo: i.title, descricao: i.description, tipo: i.key, imagem: i.image, preco: i.price || undefined, etapa: i.facets.etapa, componente: i.facets.componente, area: i.facets.area, rotulos: i.allLabels, habilidades: i.habilidades.length ? i.habilidades : undefined, data: i.date })),
 }, null, 1) + '\n');
 
 // Relatório para a autora: o que ficou sem classificação e como cada rótulo do blog foi lido.
@@ -542,8 +560,8 @@ ${grupos.map((g) => `**${g.titulo}**: ${g.valores.map((v) => `${v.nome} (${v.tot
 ## Sem etapa ou modalidade (${items.filter((i) => !i.facets.etapa.length).length})
 ${sem('etapa')}
 
-## Sem área ou período (${items.filter((i) => !i.facets.area.length).length})
-${sem('area')}
+## Sem componente curricular (${items.filter((i) => !i.facets.componente.length).length})
+${sem('componente')}
 
 ## Rótulos do blog que ainda não viraram filtro
 Rótulos (categorias e tags) usados nos posts do portal que não correspondem a nenhum valor de \`config/filtros.json\`.
