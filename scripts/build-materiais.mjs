@@ -22,7 +22,11 @@ const TYPES = {
   recursos: { label: 'Recurso especial', paid: true },
   planos: { label: 'Plano de aula', paid: false },
   downloads: { label: 'Material gratuito', paid: false },
+  formacao: { label: 'Formação continuada', paid: false },
 };
+// Textos para professores. Um post nessas categorias aparece em /formacao-continuada/ e no I-BNCC;
+// se também estiver numa das categorias acima, mantém aquele tipo (o preço da loja, por exemplo).
+const FORMACAO_CATS = ['formacao-continuada', 'inteligencia-artificial'];
 const DEFAULT_IMAGE = 'https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png';
 const AUTHOR = 'Verônica Silveira';
 const FILTROS = JSON.parse(readFileSync(join(ROOT, 'config', 'filtros.json'), 'utf8'));
@@ -105,7 +109,11 @@ async function loadPosts() {
 
 function classify(post) {
   const slugs = Object.values(post.categories || {}).flatMap((c) => ancestorsOf(c.slug));
-  return ['recursos', 'planos', 'downloads'].find((k) => slugs.includes(CATEGORIES[k])) || null;
+  return ['recursos', 'planos', 'downloads'].find((k) => slugs.includes(CATEGORIES[k])) || (isFormacao(post) ? 'formacao' : null);
+}
+function isFormacao(post) {
+  const slugs = Object.values(post.categories || {}).flatMap((c) => ancestorsOf(c.slug));
+  return FORMACAO_CATS.some((s) => slugs.includes(s));
 }
 const priceTag = (post) => {
   const tag = Object.values(post.tags || {}).find((t) => /^R\$\s?\d/.test(decode(t.name)));
@@ -305,7 +313,7 @@ ${buy ? `<a href="${esc(buy)}" target="_blank" rel="noopener noreferrer" class="
 <div class="max-w-3xl mx-auto">
 <nav aria-label="Navegação" class="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
 <a href="/" class="inline-flex items-center gap-2 text-sage hover:underline">← Voltar ao portal</a>
-<a href="/materiais/" class="text-sage hover:underline">Todos os materiais</a>
+<a href="/materiais/" class="text-sage hover:underline">Todos os materiais</a>${m.formacao ? '\n<a href="/formacao-continuada/" class="text-sage hover:underline">Formação continuada</a>' : ''}
 </nav>
 <article>
 <header class="mb-8 border-b border-black/10 pb-6">
@@ -331,12 +339,12 @@ ${body}
   });
 }
 
-const TIPO_ORDEM = ['planos', 'downloads', 'recursos'];
+const TIPO_ORDEM = ['planos', 'downloads', 'recursos', 'formacao'];
 const chipBase = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm transition-colors';
 
 function itemCard(i, { showChips = true } = {}) {
-  const tags = [TYPES[i.key].label, ...FILTROS.grupos.flatMap((g) => (i.facets[g.id] || []).map((v) => valorPorSlug(g.id, v).nome))];
-  return `<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="${i.key}"${FILTROS.grupos.map((g) => ` data-${g.id}="${(i.facets[g.id] || []).join(' ')}"`).join('')}>
+  const tags = [TYPES[i.key].label, ...(i.formacao && i.key !== 'formacao' ? [TYPES.formacao.label] : []), ...FILTROS.grupos.flatMap((g) => (i.facets[g.id] || []).map((v) => valorPorSlug(g.id, v).nome))];
+  return `<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="${i.key}${i.formacao && i.key !== 'formacao' ? ' formacao' : ''}"${FILTROS.grupos.map((g) => ` data-${g.id}="${(i.facets[g.id] || []).join(' ')}"`).join('')}>
 ${showChips ? `<p class="text-xs text-[#6b6a66]">${tags.map(esc).join(' · ')}</p>` : ''}
 <a href="/materiais/${encodeURIComponent(i.slug)}/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">${esc(i.title)}</a>
 <p class="mt-1 text-sm text-[#5e5e5b]">${esc(i.description)}</p>
@@ -349,7 +357,7 @@ function facetas(items) {
     id: g.id, titulo: g.titulo,
     valores: g.valores.map((v) => ({ slug: v.slug, nome: v.nome, total: items.filter((i) => (i.facets[g.id] || []).includes(v.slug)).length })).filter((v) => v.total > 0),
   }));
-  grupos.push({ id: TIPO_GRUPO.id, titulo: TIPO_GRUPO.titulo, valores: TIPO_ORDEM.map((k) => ({ slug: k, nome: TYPES[k].label, total: items.filter((i) => i.key === k).length })).filter((v) => v.total > 0) });
+  grupos.push({ id: TIPO_GRUPO.id, titulo: TIPO_GRUPO.titulo, valores: TIPO_ORDEM.map((k) => ({ slug: k, nome: TYPES[k].label, total: items.filter((i) => i.key === k || (k === 'formacao' && i.formacao)).length })).filter((v) => v.total > 0) });
   return grupos.filter((g) => g.valores.length);
 }
 
@@ -439,6 +447,28 @@ ${items.map((i) => itemCard(i)).join('\n')}
   }).replace('</body>', HUB_SCRIPT + '\n</body>');
 }
 
+function formacaoPage(items) {
+  const lista = items.filter((i) => i.formacao);
+  const main = `<main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<div class="max-w-3xl mx-auto">
+<nav aria-label="Navegação" class="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium"><a href="/" class="text-sage hover:underline">← Voltar ao portal</a><a href="/materiais/" class="text-sage hover:underline">Todos os materiais</a></nav>
+<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#34322d]">Formação continuada</h1>
+<p class="mt-4 text-base text-[#5e5e5b]">Textos para professores: estudos sobre a EJA, inclusão, educação para as relações étnico-raciais e inteligência artificial na escola. ${lista.length} ${lista.length === 1 ? 'texto' : 'textos'}.</p>
+<ul class="mt-8 space-y-4">
+${lista.map((i) => itemCard(i)).join('\n')}
+</ul>
+</div>
+</main>`;
+  return pageShell({
+    title: 'Formação continuada | Sistema Isidoro',
+    description: 'Textos de formação continuada para professores da educação básica e da EJA: inclusão, relações étnico-raciais e inteligência artificial na escola.',
+    canonical: SITE + '/formacao-continuada/',
+    ogType: 'website',
+    ogImage: DEFAULT_IMAGE,
+    main,
+  });
+}
+
 function landingPage(grupo, valor, items, grupos) {
   const lista = items.filter((i) => (i.facets[grupo.id] || []).includes(valor.slug));
   const prefixo = grupo.id === 'etapa' ? 'Materiais para' : 'Materiais de';
@@ -492,6 +522,7 @@ for (const post of rawPosts) {
     modified: modified && !isNaN(modified) ? modified.toISOString() : '',
     date: post.date ? new Date(post.date).toISOString() : '',
     habilidades: habilidadesOf(post),
+    formacao: isFormacao(post),
   };
   item.facets = classifyFacets(item);
   items.push(item);
@@ -512,6 +543,10 @@ for (const m of items) {
 }
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'index.html'), hubPage(items));
+if (items.some((i) => i.formacao)) {
+  mkdirSync(join(ROOT, 'formacao-continuada'), { recursive: true });
+  writeFileSync(join(ROOT, 'formacao-continuada', 'index.html'), formacaoPage(items));
+}
 
 const landings = [];
 for (const g of FILTROS.grupos) {
@@ -541,7 +576,7 @@ for (const { de, para } of FILTROS.enderecosAntigos || []) {
 // Dados para a página inicial e para qualquer filtro no navegador.
 writeFileSync(join(ROOT, 'materiais.json'), JSON.stringify({
   grupos,
-  materiais: items.map((i) => ({ slug: i.slug, titulo: i.title, descricao: i.description, tipo: i.key, imagem: i.image, preco: i.price || undefined, etapa: i.facets.etapa, componente: i.facets.componente, area: i.facets.area, rotulos: i.allLabels, habilidades: i.habilidades.length ? i.habilidades : undefined, data: i.date })),
+  materiais: items.map((i) => ({ slug: i.slug, titulo: i.title, descricao: i.description, tipo: i.key, imagem: i.image, preco: i.price || undefined, etapa: i.facets.etapa, componente: i.facets.componente, area: i.facets.area, rotulos: i.allLabels, habilidades: i.habilidades.length ? i.habilidades : undefined, formacao: i.formacao || undefined, data: i.date })),
 }, null, 1) + '\n');
 
 // Relatório para a autora: o que ficou sem classificação e como cada rótulo do blog foi lido.
@@ -572,6 +607,7 @@ ${[...usoRotulos].filter(([l]) => !rotuloClassificado(l)).sort((a, b) => b[1] - 
 const urls = [
   `<url><loc>${SITE}/</loc></url>`,
   `<url><loc>${SITE}/materiais/</loc></url>`,
+  ...(items.some((i) => i.formacao) ? [`<url><loc>${SITE}/formacao-continuada/</loc></url>`] : []),
   ...landings.map((u) => `<url><loc>${esc(u)}</loc></url>`),
   `<url><loc>${SITE}/privacidade.html</loc></url>`,
   ...items.map((m) => `<url><loc>${esc(m.url)}</loc>${m.modified ? `<lastmod>${m.modified.slice(0, 10)}</lastmod>` : ''}</url>`),
@@ -579,4 +615,4 @@ const urls = [
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
-console.log(`${items.length} materiais gerados (${items.filter((i) => i.key === 'planos').length} planos, ${items.filter((i) => i.key === 'downloads').length} gratuitos, ${items.filter((i) => i.key === 'recursos').length} da loja) e ${landings.length} páginas de filtro.`);
+console.log(`${items.length} materiais gerados (${items.filter((i) => i.key === 'planos').length} planos, ${items.filter((i) => i.key === 'downloads').length} gratuitos, ${items.filter((i) => i.key === 'recursos').length} da loja, ${items.filter((i) => i.formacao).length} de formação continuada) e ${landings.length} páginas de filtro.`);

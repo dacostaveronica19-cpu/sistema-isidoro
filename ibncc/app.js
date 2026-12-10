@@ -70,6 +70,8 @@
   const SITE = 'https://sistemaisidoro.com.br';
   const ACAO_PORTAL = { downloads: 'Baixar no Sistema Isidoro', planos: 'Ver o plano de aula no Sistema Isidoro', recursos: 'Ver o material no Sistema Isidoro' };
   let MAT_PORTAL = ler('ibncc:materiais-portal', []);
+  // Textos de formação continuada para professores (posts marcados como formação no blog).
+  let FORMACAO = ler('ibncc:formacao', []);
   const chaveLink = (u) => String(u || '').toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
   function juntarMateriaisPortal() {
     (Array.isArray(MAT_PORTAL) ? MAT_PORTAL : []).forEach((m) => (m.habilidades || []).forEach((c) => {
@@ -81,6 +83,15 @@
     if (!/^https?:$/.test(location.protocol)) return;
     fetch('../materiais.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (!d || !Array.isArray(d.materiais)) return;
+      const form = d.materiais.filter((m) => m && m.slug && m.formacao).map((m) => ({
+        titulo: String(m.titulo || ''), descricao: String(m.descricao || ''), data: String(m.data || ''),
+        pago: m.tipo === 'recursos', pagina: SITE + '/materiais/' + encodeURIComponent(m.slug) + '/',
+      }));
+      if (JSON.stringify(form) !== JSON.stringify(FORMACAO)) {
+        FORMACAO = form; gravar('ibncc:formacao', form);
+        const h = location.hash;
+        if ($('#painel').hidden && (/^#\/(formacao|inicio)/.test(h) || (!ANO && !h.replace(/^#\/?/, '')))) render();
+      }
       const lista = d.materiais.filter((m) => m && m.slug && Array.isArray(m.habilidades) && m.habilidades.length).map((m) => ({
         titulo: String(m.titulo || ''), acesso: m.tipo === 'recursos' ? 'pago' : 'gratuito', acao: ACAO_PORTAL[m.tipo] || ACAO_PORTAL.recursos,
         pagina: SITE + '/materiais/' + encodeURIComponent(m.slug) + '/', habilidades: m.habilidades.map((c) => String(c).toUpperCase()),
@@ -294,7 +305,18 @@
       <p class="descricao">As habilidades de cada ano, organizadas por bimestre, com explicações, Computação integrada e pontes entre as disciplinas. A escolha começa pela etapa de ensino.</p>
       ${continuar}
       <h2>Etapas</h2>
-      ${cards}`;
+      ${cards}
+      <h2>Para professores</h2>
+      <a class="cartao cartao-link" href="#/formacao"><div><b class="serif">Formação continuada</b><div class="fonte">Textos de estudo para a prática docente, publicados no Sistema Isidoro${FORMACAO.length ? ` · ${FORMACAO.length} ${FORMACAO.length === 1 ? 'texto' : 'textos'}` : ''}</div></div><span class="seta">→</span></a>`;
+  }
+  function telaFormacao() {
+    const dataBR = (d) => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }); };
+    const itens = FORMACAO.map((m) => `<a class="cartao cartao-link" href="${esc(m.pagina)}" target="_blank" rel="noopener"><div><b class="serif">${esc(m.titulo)}</b><div class="fonte">${esc(m.descricao)}</div><div class="fonte" style="margin-top:4px">${esc(dataBR(m.data))}${m.pago ? ' · material pago' : ''}</div></div><span class="seta">→</span></a>`).join('');
+    tela.innerHTML = `
+      <p class="rotulo"><a href="#/inicio">← Início</a></p>
+      <h1>Formação continuada</h1>
+      <p class="descricao">Textos para professores sobre EJA, inclusão, relações étnico-raciais e inteligência artificial na escola. Cada texto abre no Sistema Isidoro, em nova aba, e a lista se atualiza quando um novo texto é publicado.</p>
+      ${itens || `<p class="fonte">A lista ainda não foi carregada neste aparelho. Com conexão à internet, ela aparece aqui; os textos também estão em <a href="${SITE}/formacao-continuada/" target="_blank" rel="noopener">sistemaisidoro.com.br/formacao-continuada</a>.</p>`}`;
   }
   function telaEscolher(etapaId) {
     const e = CAT.etapas.find((x) => x.id === etapaId) || (ANO && etapaDoAno(ANO.id));
@@ -890,7 +912,7 @@
       return;
     }
     if (aba === 'etapa') aba = 'escolher';
-    if (!ANO && !['escolher', 'inicio'].includes(aba)) aba = 'inicio';
+    if (!ANO && !['escolher', 'inicio', 'formacao'].includes(aba)) aba = 'inicio';
     if (aba === 'h') {
       const c = partes[1];
       if (HAB[c] || CO[c]) { if ($('#painel').hidden) { renderAba(ultimaAba); abrir(c); } return; }
@@ -908,7 +930,7 @@
     renderAba(aba, partes[1]);
   }
   function renderAba(aba, arg) {
-    const telas = { inicio: telaInicio, escolher: () => telaEscolher(arg), bimestres: () => telaBimestres(arg), trilha: telaTrilha, computacao: telaComputacao, buscar: telaBuscar, sobre: telaSobre,
+    const telas = { inicio: telaInicio, formacao: telaFormacao, escolher: () => telaEscolher(arg), bimestres: () => telaBimestres(arg), trilha: telaTrilha, computacao: telaComputacao, buscar: telaBuscar, sobre: telaSobre,
       planejar: telaPlanejar, plano: () => telaPlano(arg), relatorio: () => telaRelatorio(arg) };
     if (!telas[aba]) aba = 'bimestres';
     if (aba !== ultimaAba) window.scrollTo(0, 0);
