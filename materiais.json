@@ -7,7 +7,7 @@
     {
      "slug": "eja",
      "nome": "EJA",
-     "total": 6
+     "total": 7
     },
     {
      "slug": "anos-iniciais",
@@ -17,27 +17,27 @@
     {
      "slug": "6-ano",
      "nome": "6º ano",
-     "total": 2
+     "total": 6
     },
     {
      "slug": "7-ano",
      "nome": "7º ano",
-     "total": 2
+     "total": 4
     },
     {
      "slug": "8-ano",
      "nome": "8º ano",
-     "total": 1
+     "total": 5
     },
     {
      "slug": "9-ano",
      "nome": "9º ano",
-     "total": 3
+     "total": 6
     },
     {
      "slug": "ensino-medio",
      "nome": "Ensino Médio",
-     "total": 9
+     "total": 10
     },
     {
      "slug": "educacao-inclusiva",
@@ -73,6 +73,11 @@
     {
      "slug": "sociologia",
      "nome": "Sociologia",
+     "total": 1
+    },
+    {
+     "slug": "arte",
+     "nome": "Arte",
      "total": 1
     },
     {
@@ -279,7 +284,9 @@
    "descricao": "A maioria dos currículos falha ao ensinar escala cartográfica porque exige que o aluno aprenda o conceito e sua aplicação complexa ao mesmo tempo. Isso…",
    "tipo": "planos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/06/chatgpt-image-jun-24-2026-10_28_57-am.png",
-   "etapa": [],
+   "etapa": [
+    "6-ano"
+   ],
    "componente": [
     "geografia"
    ],
@@ -287,6 +294,7 @@
    "rotulos": [
     "Geografia",
     "Recursos Digitais",
+    "6º ano",
     "cartografia",
     "escala",
     "Singapura"
@@ -300,6 +308,7 @@
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/06/pexels-photo-15447299.jpeg",
    "etapa": [
+    "9-ano",
     "educacao-inclusiva"
    ],
    "componente": [
@@ -310,6 +319,7 @@
    ],
    "rotulos": [
     "História Contemporânea",
+    "9º ano",
     "educação inclusiva",
     "historia contemporânea",
     "primeira guerra mundial"
@@ -323,6 +333,7 @@
    "tipo": "recursos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/06/hotbelleepoque.png",
    "etapa": [
+    "9-ano",
     "educacao-inclusiva"
    ],
    "componente": [
@@ -333,6 +344,7 @@
    ],
    "rotulos": [
     "História Contemporânea",
+    "9º ano",
     "Belle Époque",
     "DUA",
     "educação inclusiva",
@@ -347,7 +359,9 @@
    "descricao": "ACESSE O PLANO DE AULA DIGITAL O estudo da história indígena, tanto no período pré-colonial quanto durante a colonização, esbarra em barreiras…",
    "tipo": "planos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/06/debret_-_carga_de_cavalaria_guaicuru.jpg",
-   "etapa": [],
+   "etapa": [
+    "7-ano"
+   ],
    "componente": [
     "historia"
    ],
@@ -357,6 +371,7 @@
    "rotulos": [
     "Fontes Históricas",
     "Recursos Digitais",
+    "7º ano",
     "HISTÓRIA DO BRASIL",
     "INDÍGENAS",
     "PLANO DE AULA"
@@ -474,7 +489,9 @@
    "descricao": "Baixe grátis nosso kit pedagógico completo sobre Tempo e História! Inclui apostila exclusiva com a visão linear ocidental e o ciclo Bantu-Kongo…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/03/tempo.png",
-   "etapa": [],
+   "etapa": [
+    "eja"
+   ],
    "componente": [
     "historia"
    ],
@@ -483,6 +500,7 @@
    ],
    "rotulos": [
     "Conceitos",
+    "EJA",
     "Ensino de História",
     "História da África",
     "Material Didático",
@@ -496,7 +514,9 @@
    "descricao": "Em 1876 um caso provocou grande repercussão em São Luís do Maranhão. Anna Rosa Vianna Ribeiro, membro da elite política da região, tentou ocultar as…",
    "tipo": "planos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/03/inocencio2.png",
-   "etapa": [],
+   "etapa": [
+    "8-ano"
+   ],
    "componente": [
     "historia"
    ],
@@ -506,6 +526,7 @@
    "rotulos": [
     "Fontes Históricas",
     "História do Brasil",
+    "8º ano",
     "escravidão",
     "Material Didático"
    ],
@@ -518,6 +539,7 @@
    "tipo": "recursos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
    "etapa": [
+    "6-ano",
     "ensino-medio",
     "educacao-inclusiva"
    ],
@@ -529,6 +551,7 @@
    ],
    "rotulos": [
     "Antiguidade",
+    "6º ano",
     "educação inclusiva",
     "Ensino Médio",
     "História Antiga",
@@ -592,7 +615,9 @@
    "descricao": "Descubra as verdadeiras transformações do Brasil em um material que vai além da cronologia! Nosso guia de estudos compara as Constituições do Império e…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
-   "etapa": [],
+   "etapa": [
+    "9-ano"
+   ],
    "componente": [
     "historia"
    ],
@@ -601,6 +626,7 @@
    ],
    "rotulos": [
     "História do Brasil",
+    "9º ano",
     "Brasil Republicano",
     "Conceitos",
     "Material Didático"
@@ -647,7 +673,9 @@
    "descricao": "Explore um material resumido sobre a Revolução Francesa!",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
-   "etapa": [],
+   "etapa": [
+    "8-ano"
+   ],
    "componente": [
     "historia"
    ],
@@ -655,7 +683,8 @@
     "historia-moderna"
    ],
    "rotulos": [
-    "História moderna"
+    "História moderna",
+    "8º ano"
    ],
    "data": "2025-06-05T19:28:40.000Z"
   },
@@ -705,7 +734,9 @@
    "descricao": "Descubra como uma jihad na África Ocidental impactou diretamente a história do Brasil! A Revolta dos Malês, em 1835, não foi um evento isolado, mas parte…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2025/03/califadosokotocapa-1.png",
-   "etapa": [],
+   "etapa": [
+    "8-ano"
+   ],
    "componente": [
     "historia"
    ],
@@ -718,7 +749,8 @@
     "História do Brasil",
     "#EducaçãoHistórica",
     "#HistóriaDaÁfrica",
-    "#RevoltaDosMalês"
+    "#RevoltaDosMalês",
+    "8º ano"
    ],
    "data": "2025-03-21T18:55:17.000Z"
   },
@@ -728,7 +760,9 @@
    "descricao": "A Lei 11.645/2008 tornou obrigatório o ensino da história e cultura indígena nas escolas, ampliando a visibilidade do tema em vestibulares e concursos…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
-   "etapa": [],
+   "etapa": [
+    "ensino-medio"
+   ],
    "componente": [
     "historia"
    ],
@@ -738,6 +772,7 @@
    "rotulos": [
     "História do Brasil",
     "Concursos",
+    "Ensino Médio",
     "povos indígenas",
     "vestibulares"
    ],
@@ -783,9 +818,12 @@
    "descricao": "Johann Moritz Rugendas foi um artista alemão que, entre 1822 e 1825, participou de uma expedição científica ao Brasil, onde documentou, através de suas…",
    "tipo": "planos",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2024/08/rugendas-memorias-da-escravidao-post-para-instagram.png",
-   "etapa": [],
+   "etapa": [
+    "8-ano"
+   ],
    "componente": [
-    "historia"
+    "historia",
+    "arte"
    ],
    "area": [
     "historia-do-brasil"
@@ -795,6 +833,8 @@
     "#ArteHistórica",
     "#ExpediçãoLangsdorff",
     "#Rugendas",
+    "8º ano",
+    "artes",
     "História do Brasil"
    ],
    "data": "2024-08-30T00:13:56.000Z"
@@ -805,7 +845,9 @@
    "descricao": "Ensinar a pré-história pode ser um grande desafio para professores, especialmente porque se trata de um período tão distante e abstrato para os alunos…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
-   "etapa": [],
+   "etapa": [
+    "6-ano"
+   ],
    "componente": [
     "historia"
    ],
@@ -813,6 +855,7 @@
     "historia-antiga"
    ],
    "rotulos": [
+    "6º ano",
     "linha do tempo",
     "metodologias ativas ensino de história",
     "pré-história"
@@ -843,7 +886,9 @@
    "descricao": "A história é fundamental para o desenvolvimento. Conhecer a própria história desperta o senso de pertencimento e a vontade de contribuir e defender a…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
-   "etapa": [],
+   "etapa": [
+    "7-ano"
+   ],
    "componente": [
     "historia"
    ],
@@ -853,6 +898,7 @@
    ],
    "rotulos": [
     "História moderna",
+    "7º ano",
     "África",
     "CulturaAfro",
     "História da África",
@@ -891,7 +937,9 @@
    "descricao": "O currículo de História na educação básica brasileira, muitas vezes centrado na cronologia, pode ser desafiador, especialmente ao abordar temas complexos…",
    "tipo": "downloads",
    "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2024/08/1.png",
-   "etapa": [],
+   "etapa": [
+    "6-ano"
+   ],
    "componente": [
     "historia"
    ],
@@ -900,6 +948,7 @@
    ],
    "rotulos": [
     "Antiguidade",
+    "6º ano",
     "BNCC História",
     "Caça-Palavras Educativo",
     "Ensino de História",

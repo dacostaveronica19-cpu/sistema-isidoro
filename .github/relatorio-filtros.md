@@ -3,27 +3,16 @@
 Gerado pela rotina de atualização. Mostra como os materiais do blog foram classificados em `config/filtros.json`.
 
 ## Materiais por filtro
-**Etapa ou modalidade**: EJA (6), Anos Iniciais (3), 6º ano (2), 7º ano (2), 8º ano (1), 9º ano (3), Ensino Médio (9), Educação Inclusiva (8)
+**Etapa ou modalidade**: EJA (7), Anos Iniciais (3), 6º ano (6), 7º ano (4), 8º ano (5), 9º ano (6), Ensino Médio (10), Educação Inclusiva (8)
 
-**Componente curricular**: História (27), Geografia (2), Matemática (2), Língua Portuguesa (1), Sociologia (1), Computação (1)
+**Componente curricular**: História (27), Geografia (2), Matemática (2), Língua Portuguesa (1), Sociologia (1), Arte (1), Computação (1)
 
 **Período ou tema histórico**: História Antiga (7), História Moderna (5), História Contemporânea (4), História do Brasil (11), História da África (4)
 
 **Tipo de material**: Plano de aula (5), Material gratuito (21), Recurso especial (8)
 
-## Sem etapa ou modalidade (12)
-- Por que ensinamos a escala cartográfica do jeito errado — e como consertar isso (plano de aula)
-- Uma Proposta Pedagógica sobre os Guaicurus (plano de aula)
-- O tempo para os povos Bantu-Kongo (material gratuito)
-- O Crime da Baronesa de Grajaú (plano de aula)
-- Compreendendo as Transformações do Estado Brasileiro a partir da Proclamação da República (material gratuito)
-- A Revolução Francesa (material gratuito)
-- A Influência da Jihad na África Ocidental e a Revolta dos Malês (material gratuito)
-- Questões sobre os povos indígenas (material gratuito)
-- Rugendas – Memórias da Escravidão (plano de aula)
-- Ensinando a Pré-História: Desafios e Estratégias Eficazes (material gratuito)
-- A história da rainha Njinga a Mbande em quadrinhos (material gratuito)
-- Material Didático de História Antiga para Jovens: Estratégias e Recursos (material gratuito)
+## Sem etapa ou modalidade (0)
+- (nenhum)
 
 ## Sem componente curricular (3)
 - Materiais didáticos para EJA: estratégias contra a evasão (plano de aula)
