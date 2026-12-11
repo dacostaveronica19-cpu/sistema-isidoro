@@ -1,7 +1,8 @@
 name: Atualizar páginas dos materiais
 
 # Lê os posts do blog Academia Isidoro e gera uma página para cada material
-# em /materiais/, além de sitemap.xml e robots.txt.
+# em /materiais/, além de sitemap.xml e robots.txt. Também escreve no index.html
+# as listas da página inicial, para que o Google leia os materiais sem JavaScript.
 on:
   schedule:
     - cron: '*/30 * * * *'
@@ -49,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          CAMINHOS="materiais comece formacao-continuada materiais.json sitemap.xml robots.txt .github/relatorio-filtros.md"
+          CAMINHOS="index.html materiais comece formacao-continuada materiais.json sitemap.xml robots.txt .github/relatorio-filtros.md"
           git add -A $CAMINHOS
           if git diff --cached --quiet; then
             echo "Nada mudou."

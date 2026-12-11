@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O enigma do Homem de Gelo: jogo investigativo sobre Ötzi | Sistema Isidoro</title>
+<meta name="description" content="Jogo gratuito no navegador: investigue o caso de Ötzi, o Homem de Gelo, escavando, analisando evidências, publicando hipóteses e defendendo conclusões, como na ciência.">
+<link rel="canonical" href="https://sistemaisidoro.com.br/jogos/otzi/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a7c6f'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EI%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Sistema Isidoro">
+<meta property="og:title" content="O enigma do Homem de Gelo">
+<meta property="og:description" content="Jogo gratuito no navegador: investigue o caso de Ötzi, o Homem de Gelo, escavando, analisando evidências, publicando hipóteses e defendendo conclusões, como na ciência.">
+<meta property="og:url" content="https://sistemaisidoro.com.br/jogos/otzi/">
+<meta property="og:image" content="https://academiaisidoro.wordpress.com/wp-content/uploads/2026/09/gemini_generated_image_vckfgwvckfgwvckf.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "LearningResource"], "name": "O enigma do Homem de Gelo", "description": "Jogo gratuito no navegador: investigue o caso de Ötzi, o Homem de Gelo, escavando, analisando evidências, publicando hipóteses e defendendo conclusões, como na ciência.", "url": "https://sistemaisidoro.com.br/jogos/otzi/", "inLanguage": "pt-BR", "image": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/09/gemini_generated_image_vckfgwvckfgwvckf.jpg", "isAccessibleForFree": true, "learningResourceType": "Jogo investigativo", "genre": "Jogo educativo", "gamePlatform": "Navegador", "about": "Ötzi, o Homem de Gelo, e o método científico", "author": {"@type": "Person", "name": "Verônica Silveira"}, "publisher": {"@type": "Organization", "name": "Sistema Isidoro", "url": "https://sistemaisidoro.com.br/"}, "subjectOf": {"@type": "WebPage", "url": "https://sistemaisidoro.com.br/materiais/o-enigma-do-homem-de-gelo-um-jogo-para-aprender-como-a-ciencia-chega-a-uma-conclusao/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#EAF2F5;--sup:#F7FAFB;--texto:#26323A;--texto-2:#4A5A63;--glaciar:#7FA7B5;--glaciar-e:#3E6E80;
+  --cobre:#A5602A;--liquen:#5E6E36;--linha:rgba(38,50,58,.18);--erro:#B3261E;--aviso:#8A5A12;--aviso-bg:#F6EBD6;
+  --ok:#2F6B3A;--ok-bg:#E1EFDD;--mid:#8A5A12;--mid-bg:#F6EBD6;--no:#9A2A22;--no-bg:#F8E1DE;
+  --antigo-bg:#3B2A1C;--antigo-tx:#F1E3CC;--antigo-2:#C9AE88;
+  --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --fundo:#141B20;--sup:#1C252B;--texto:#E4ECEF;--texto-2:#A9B8BF;--linha:rgba(228,236,239,.16);--glaciar-e:#9CC3D1;--cobre:#D9955C;--liquen:#A9B97A;
+  --erro:#F2B8B5;--aviso:#E7C27F;--aviso-bg:#3A2E18;--ok:#A6D6A0;--ok-bg:#1F3321;--mid:#E7C27F;--mid-bg:#3A2E18;--no:#F2B8B5;--no-bg:#3E1E1B;}}
+:root[data-theme="dark"]{--fundo:#141B20;--sup:#1C252B;--texto:#E4ECEF;--texto-2:#A9B8BF;--linha:rgba(228,236,239,.16);--glaciar-e:#9CC3D1;--cobre:#D9955C;--liquen:#A9B97A;
+  --erro:#F2B8B5;--aviso:#E7C27F;--aviso-bg:#3A2E18;--ok:#A6D6A0;--ok-bg:#1F3321;--mid:#E7C27F;--mid-bg:#3A2E18;--no:#F2B8B5;--no-bg:#3E1E1B;}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:1.0625rem;line-height:1.55;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--glaciar-e);outline-offset:2px}
+.barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--fundo);border-bottom:1px solid var(--linha)}
+.barra-in{max-width:1000px;margin:0 auto;padding:.5rem 1rem;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.barra-in .tit{font-family:var(--serif);font-weight:600;margin-right:auto}
+.chip{border:1px solid var(--linha);background:var(--sup);border-radius:10px;padding:.3rem .6rem;font-size:.9rem;min-height:40px;white-space:nowrap}
+.chip b{color:var(--cobre)} .chip.pulso{animation:pulso .6s}
+@keyframes pulso{50%{transform:scale(1.1)}}
+.medcred{display:inline-block;width:46px;height:8px;border-radius:4px;background:var(--linha);vertical-align:middle;margin-left:.3rem;overflow:hidden}
+.medcred span{display:block;height:100%;background:var(--liquen)}
+main{max-width:1000px;margin:0 auto;padding:1rem 1rem 3rem}
+.tela{display:none}.tela.ativa{display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:.2rem 0 .5rem}
+h1{font-size:clamp(1.9rem,5vw,2.7rem)}h2{font-size:clamp(1.35rem,3.4vw,1.8rem)}h3{font-size:1.1rem}
+p{margin:0 0 .7rem;max-width:64ch}
+.sub{color:var(--texto-2);font-size:.95rem}
+.btn{border:1.5px solid var(--texto);background:transparent;border-radius:10px;padding:.6rem 1rem;min-height:46px;font-weight:700}
+.btn.principal{background:var(--texto);color:var(--fundo)}
+.acoes{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.cab-tela{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;flex-wrap:wrap;margin-bottom:.6rem}
+.oculto{display:none!important}
+.painel{border:1px solid var(--linha);border-radius:14px;background:var(--sup);padding:.9rem 1rem;margin:.7rem 0}
+.duas{display:grid;gap:1rem}
+@media (min-width:820px){.duas{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.cena{background:var(--sup);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.cena svg{display:block;width:100%;height:auto}
+.rodape{font-size:.9rem;color:var(--texto-2);padding:.5rem .8rem;border-top:1px solid var(--linha);display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+/* base */
+.mapa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+@media (min-width:700px){.mapa{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.est{border:1.5px solid var(--linha);background:var(--sup);border-radius:14px;padding:.6rem;text-align:left;display:flex;flex-direction:column;gap:.3rem;min-height:150px}
+.est svg{width:100%;height:70px}
+.est strong{font-size:1rem}.est small{color:var(--texto-2);font-size:.82rem;line-height:1.3}
+.est.destaque{border-color:var(--cobre)}
+/* geleira */
+.ferr{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}
+.ferr button{border:1.5px solid var(--linha);background:var(--sup);border-radius:10px;padding:.45rem .7rem;min-height:46px;text-align:left;line-height:1.2}
+.ferr button small{display:block;font-size:.78rem;color:var(--texto-2)}
+.ferr button[aria-pressed="true"]{border-color:var(--cobre);box-shadow:inset 0 0 0 1.5px var(--cobre)}
+.grade-gelo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px;background:#9FB6BF}
+.tile{aspect-ratio:1;border:0;border-radius:6px;padding:0;position:relative;overflow:hidden}
+.tile.c2{background:#F4F8FA}.tile.c1{background:#BFD8E2}.tile.c0{background:#7E9AA5}
+.tile.sombra.c1::after{content:"";position:absolute;inset:25%;border-radius:40%;background:rgba(40,55,62,.45)}
+.tile svg{width:100%;height:100%}
+.tile.dano{outline:3px solid #C0392B;outline-offset:-3px}
+.relogio{font-family:var(--serif);font-size:1.6rem;color:var(--cobre);font-weight:600}
+/* bancada */
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+@media (min-width:640px){.tools{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tools button{border:1.5px solid var(--linha);background:var(--sup);border-radius:10px;padding:.5rem;min-height:58px;text-align:left;line-height:1.2}
+.tools button small{display:block;font-size:.78rem;color:var(--texto-2)}
+.tools button[aria-pressed="true"]{border-color:var(--cobre);box-shadow:inset 0 0 0 1.5px var(--cobre)}
+.objs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin-top:.7rem}
+@media (min-width:640px){.objs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ob{border:1px solid var(--linha);background:var(--sup);border-radius:12px;padding:.4rem;text-align:center;font-size:.85rem;line-height:1.2;position:relative;min-height:96px}
+.ob svg{width:100%;height:46px}
+.ob .pt{position:absolute;top:4px;right:6px;font-size:.7rem;font-weight:700;color:var(--liquen)}
+.ob.dano{opacity:.5}
+.laudo{border-left:4px solid var(--glaciar-e);padding:.5rem .8rem;background:var(--sup);border-radius:0 10px 10px 0;margin:.7rem 0;min-height:2.5rem}
+/* micro */
+.lamina{position:relative;aspect-ratio:1;background:radial-gradient(circle,#2A3A42 0,#1E2A30 70%);border-radius:50%;margin:10px}
+.lamina button{position:absolute;border:0;background:transparent;padding:0;width:12%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.lamina button svg{width:100%;height:100%}
+.lamina button.id::after{content:attr(data-r);position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:.65rem;color:#F1E3CC;white-space:nowrap}
+.chave{display:grid;gap:.4rem}
+.chave div{display:flex;gap:.6rem;align-items:center;font-size:.9rem}
+.chave svg{width:42px;height:42px;flex:none;background:#1E2A30;border-radius:8px}
+.contagem{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.95rem}
+.contagem b{font-size:1.3rem;color:var(--cobre)}
+/* datação */
+.atomos svg{width:100%;max-width:340px;display:block;margin:0 auto}
+.num{font-family:var(--serif);font-size:2.3rem;color:var(--cobre);line-height:1}
+.op{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.op button{border:1.5px solid var(--linha);background:var(--sup);border-radius:10px;padding:.5rem .9rem;min-height:46px;font-weight:700}
+.op button[aria-pressed="true"]{background:var(--texto);color:var(--fundo);border-color:var(--texto)}
+.amos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+@media (min-width:640px){.amos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.am{border:1.5px solid var(--linha);background:var(--sup);border-radius:12px;padding:.45rem;text-align:left;font-size:.88rem;line-height:1.25}
+.am svg{width:100%;height:auto;display:block;margin-bottom:.3rem}
+.am small{display:block;color:var(--texto-2)}
+.am b.res{display:block;color:var(--cobre)}
+/* raio */
+.scan input{width:100%;accent-color:#7FA7B5}
+/* revista */
+.passo-rev{border:1px solid var(--linha);border-radius:12px;padding:.8rem;margin:.6rem 0;background:var(--sup)}
+.passo-rev h3{font-size:1rem;margin:0 0 .4rem}
+.escolhas{display:grid;gap:.4rem}
+@media (min-width:640px){.escolhas.temas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.escolhas button{border:1.5px solid var(--linha);background:var(--fundo);border-radius:10px;padding:.55rem .75rem;text-align:left;min-height:46px}
+.escolhas button[aria-pressed="true"]{border-color:var(--cobre);box-shadow:inset 0 0 0 1.5px var(--cobre);background:var(--sup)}
+.evs label{display:flex;gap:.55rem;align-items:flex-start;border:1px solid var(--linha);border-radius:10px;padding:.5rem .7rem;margin-bottom:.35rem;background:var(--fundo);cursor:pointer;font-size:.95rem}
+.evs input{width:20px;height:20px;margin-top:.15rem;flex:none;accent-color:var(--cobre)}
+.selo{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:.05rem .45rem;margin-left:.3rem}
+.selo.ok{color:var(--ok);background:var(--ok-bg)}.selo.mid{color:var(--mid);background:var(--mid-bg)}.selo.no{color:var(--no);background:var(--no-bg)}
+.selo.cont{color:var(--aviso);background:var(--aviso-bg)}.selo.ret{color:var(--texto-2);background:var(--linha)}
+.parecer{border:1px solid var(--linha);border-radius:12px;padding:.7rem .85rem;margin:.5rem 0;background:var(--sup)}
+.parecer .quem{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-weight:700}
+.parecer p{margin:.35rem 0 0;font-family:var(--serif);font-size:1.02rem}
+.artigo{border:1px solid var(--linha);border-radius:10px;padding:.6rem .8rem;margin:.45rem 0;display:flex;justify-content:space-between;gap:.6rem;align-items:center;flex-wrap:wrap}
+.artigo .btn{min-height:40px;padding:.3rem .7rem}
+/* descoberta e biblioteca */
+.livros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+@media (min-width:700px){.livros{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.livro{border:1.5px solid var(--linha);border-left:6px solid var(--glaciar-e);background:var(--sup);border-radius:8px;padding:.6rem .7rem;text-align:left;min-height:96px;line-height:1.3}
+.livro small{display:block;color:var(--texto-2);font-size:.8rem;margin-top:.25rem}
+.livro.lido{border-left-color:var(--liquen)}
+.livro.bloq{opacity:.5}
+.livro.real{border-left-color:var(--cobre)}
+#leitura h3{font-size:1.3rem}
+#leitura p{font-family:var(--serif);font-size:1.05rem;line-height:1.7}
+.ref{font-size:.92rem;border-top:1px solid var(--linha);padding-top:.5rem;margin-top:.5rem}
+.ref p{font-family:var(--sans)!important;font-size:.95rem!important;margin:.2rem 0 0}
+/* datação v7 */
+.corpo-wrap{display:grid;gap:.6rem;grid-template-columns:1fr}
+@media (min-width:520px){.corpo-wrap{grid-template-columns:120px minmax(0,1fr)}}
+.corpo{width:100%;max-width:140px;margin:0 auto;display:block}
+.corpo-wrap .amos{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:1000px){.corpo-wrap .amos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tab{width:100%;border-collapse:collapse;font-size:.92rem;margin:.4rem 0}
+.tab th,.tab td{text-align:left;padding:.4rem .3rem;border-bottom:1px solid var(--linha)}
+.tab tr.sel td{background:var(--fundo)}
+.btn.mini{min-height:36px;padding:.2rem .6rem;font-size:.85rem}
+.amp-linha{display:flex;gap:1rem;align-items:center;margin:.6rem 0}
+.amp{width:110px;flex:none}
+.linha-svg{min-width:560px;width:100%;color:var(--texto)}
+details.painel summary::marker{color:var(--cobre)}
+.sugestao{margin-top:.5rem;padding:.5rem .7rem;border-radius:8px;background:var(--fundo);font-size:.93rem}
+.sugestao ul{margin:.25rem 0 0;padding-left:1.1rem}
+.sugestao li{margin:.15rem 0}
+/* livro */
+.cap summary{cursor:pointer;display:flex;flex-direction:column;gap:.15rem}
+.pct-grande{font-family:var(--serif);font-size:clamp(3rem,10vw,4.5rem);font-weight:600;line-height:1;color:var(--cobre);margin-top:.3rem}
+.votos{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:420px;margin:.8rem 0 .3rem}
+.voto{aspect-ratio:1;border-radius:50%;display:block}
+.voto.sim{background:var(--liquen)}.voto.nao{background:var(--linha)}
+.faixas{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:.8rem;font-size:.85rem;text-align:center}
+.faixas span{border:1px solid var(--linha);border-radius:8px;padding:.35rem .2rem;line-height:1.2}
+.faixas span.atual{border-color:var(--cobre);box-shadow:inset 0 0 0 1.5px var(--cobre);font-weight:700}
+.faixas small{color:var(--texto-2);font-weight:400}
+.cap-nota{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 2.2rem;gap:.6rem;align-items:center;margin:.35rem 0;font-size:.95rem}
+.barra-n{height:10px;border-radius:5px;background:var(--linha);overflow:hidden}
+.barra-n span{display:block;height:100%;background:var(--glaciar-e)}
+/* estado da arte */
+.estado{max-width:720px}
+.estado h3{font-size:1.3rem;margin:1.6rem 0 .5rem;padding-top:.6rem;border-top:1px solid var(--linha)}
+.estado p,.estado li{font-family:var(--serif);font-size:1.08rem;line-height:1.75}
+.estado .abertura{font-size:1.22rem;line-height:1.7}
+.estado .fecho{font-style:italic}
+.abertos{padding-left:1.2rem}
+.linha-pesq{list-style:none;padding:0;border-left:3px solid var(--glaciar);margin:.5rem 0 0 .4rem}
+.linha-pesq li{padding:.25rem 0 .55rem 1rem;position:relative;font-size:1rem!important;line-height:1.55!important}
+.linha-pesq li::before{content:"";position:absolute;left:-8px;top:.7rem;width:13px;height:13px;border-radius:50%;background:var(--cobre)}
+.linha-pesq b{font-family:var(--sans);color:var(--cobre);margin-right:.4rem}
+.rota-fig svg{width:100%;height:auto;display:block;border-radius:12px;margin:.4rem 0 .8rem}
+/* créditos */
+.chip.inicio{font-weight:700}
+.creditos{border-top:1px solid var(--linha);background:var(--sup);padding-bottom:env(safe-area-inset-bottom,0px)}
+.creditos-in{max-width:1000px;margin:0 auto;padding:.9rem 1rem;display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.95rem}
+.link-sis{text-decoration:none;display:inline-flex;align-items:center;color:var(--texto)}
+.autoria{margin-top:1rem}
+.convite{color:var(--glaciar-e);font-size:.9rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.autoria a{color:var(--glaciar-e)}
+/* diálogos */
+dialog{border:0;border-radius:16px;padding:0;width:min(620px,94vw);max-height:88vh;background:var(--sup);color:var(--texto)}
+dialog::backdrop{background:rgba(20,27,32,.6)}
+.dc{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.8rem 1rem;border-bottom:1px solid var(--linha);position:sticky;top:0;background:inherit;z-index:1}
+.dcorpo{padding:1rem;overflow:auto}
+.item{border:1px solid var(--linha);border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;font-size:.95rem}
+.item small{display:block;color:var(--texto-2)}
+dialog.antigo{background:var(--antigo-bg);color:var(--antigo-tx)}
+dialog.antigo .btn{border-color:var(--antigo-tx);color:var(--antigo-tx)}
+.flash-ano{font-size:.9rem;color:var(--antigo-2);margin:0}
+.flash-txt{font-family:var(--serif);font-size:1.3rem;line-height:1.6;margin:.4rem 0 1rem}
+.mem .item{border-color:rgba(241,227,204,.25)}.mem .item small{color:var(--antigo-2)}.mem .bloq{opacity:.45;font-style:italic}
+.fundo-f{display:flex;justify-content:space-between;align-items:center;gap:.7rem;border:1px solid var(--linha);border-radius:10px;padding:.6rem .8rem;margin:.45rem 0}
+.fundo-f small{display:block;color:var(--texto-2);font-size:.85rem}.fundo-f.usado{opacity:.5}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--texto);color:var(--fundo);padding:.6rem 1rem;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;z-index:30;font-size:.95rem}
+.toast.visivel{opacity:1;transform:translate(-50%,0)}
+.veredito-final{font-family:var(--serif);font-size:1.5rem;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-machado" viewBox="0 0 100 60"><rect x="18" y="8" width="7" height="48" rx="3" fill="#8A5A34"/><path d="M25 14 L58 10 L66 22 L58 34 L25 30Z" fill="#B87333"/><path d="M22 18 L30 18 M22 26 L30 26" stroke="#5A3A22" stroke-width="2.5"/></symbol>
+  <symbol id="i-aljava" viewBox="0 0 100 60"><rect x="12" y="20" width="76" height="16" rx="8" fill="#7A5230"/><path d="M84 24 L96 18 M84 32 L96 30 M84 28 L97 25" stroke="#C9AE88" stroke-width="2"/></symbol>
+  <symbol id="i-arco" viewBox="0 0 100 60"><path d="M8 50 Q50 -10 92 50" stroke="#8A5A34" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-recipiente" viewBox="0 0 100 60"><ellipse cx="50" cy="16" rx="20" ry="6" fill="#E3CFA6"/><path d="M30 16 L30 48 Q50 56 70 48 L70 16" fill="#D5BB88"/><path d="M34 26 L66 26 M34 38 L66 38" stroke="#A88A57" stroke-width="1.5"/></symbol>
+  <symbol id="i-roupa" viewBox="0 0 100 60"><path d="M30 8 L42 14 L58 14 L70 8 L84 22 L74 30 L70 26 L70 54 L30 54 L30 26 L26 30 L16 22Z" fill="#8C6A48"/></symbol>
+  <symbol id="i-amostra" viewBox="0 0 100 60"><rect x="28" y="10" width="44" height="42" rx="6" fill="#CFE0E7" stroke="#7FA7B5" stroke-width="2"/><circle cx="42" cy="30" r="5" fill="#9C7B52"/><circle cx="56" cy="36" r="4" fill="#B69866"/></symbol>
+  <symbol id="i-pele" viewBox="0 0 100 60"><path d="M20 30 Q50 6 80 30 Q50 54 20 30Z" fill="#C9A98A"/><path d="M40 24 L40 36 M46 24 L46 36 M52 24 L52 36" stroke="#4A4A55" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-dente" viewBox="0 0 100 60"><path d="M36 10 Q50 4 64 10 Q70 30 62 52 L56 52 L50 36 L44 52 L38 52 Q30 30 36 10Z" fill="#EDE6D6" stroke="#B8AE98" stroke-width="2"/></symbol>
+  <symbol id="i-mao" viewBox="0 0 100 60"><path d="M30 54 L30 26 Q30 20 36 20 L36 10 Q36 6 40 6 Q44 6 44 10 L44 20 L48 8 Q52 4 55 9 L52 22 L60 12 Q64 9 66 14 L58 30 Q68 26 70 32 L58 50 L56 54Z" fill="#C9A98A"/><path d="M38 34 L54 30" stroke="#8A3A2A" stroke-width="2.5"/></symbol>
+</svg>
+
+<header class="barra"><div class="barra-in">
+  <button class="chip inicio" id="btnInicio" aria-label="Voltar ao início">⌂ Início</button>
+  <span class="tit">Homem de Gelo</span>
+  <button class="chip" id="chipVerba">Verba <b id="verba">8</b></button>
+  <button class="chip" id="chipCred">Credibilidade <b id="cred">50</b><span class="medcred"><span id="medCred"></span></span></button>
+  <button class="chip" id="chipCad">Caderno <b id="nCad">0</b></button>
+  <button class="chip" id="chipMem">5.300 anos <b id="nMem">0</b></button>
+</div></header>
+
+<main>
+
+<section class="tela" data-t="intro">
+  <div class="duas">
+    <div class="cena"><svg viewBox="0 0 400 280" role="img" aria-label="Geleira nos Alpes">
+      <rect width="400" height="280" fill="#DCEAF0"/>
+      <path d="M0 200 L70 110 L120 155 L190 50 L250 130 L300 85 L400 180 L400 280 L0 280Z" fill="#5E717B"/>
+      <path d="M190 50 L215 82 L200 78 L185 90 L172 74Z" fill="#F4F8FA"/>
+      <path d="M120 155 L190 140 L250 150 L250 280 L120 280Z" fill="#BFD8E2"/>
+      <path d="M120 180 L250 176 M120 205 L250 202 M120 230 L250 228" stroke="#9FC2D0" stroke-width="2"/>
+      <path d="M0 240 Q100 228 200 242 T400 235 L400 280 L0 280Z" fill="#3E4D55"/>
+      <circle cx="186" cy="190" r="4" fill="#A5602A"/><circle cx="186" cy="190" r="11" fill="none" stroke="#A5602A" stroke-width="1.5" stroke-dasharray="3 3"/>
+    </svg></div>
+    <div>
+      <h1>O enigma do Homem de Gelo</h1>
+      <p style="font-family:var(--serif);font-size:1.12rem">19 de setembro de 1991. Um corpo aparece no gelo dos Alpes, a 3.210 metros. Você chefia a investigação.</p>
+      <div class="painel">
+        <p><strong>Escave</strong> a geleira antes que o inverno feche o local.</p>
+        <p><strong>Analise</strong> no laboratório. Cada exame custa verba.</p>
+        <p><strong>Publique</strong> suas hipóteses. Três cientistas vão avaliar cada artigo.</p>
+        <p style="margin:0"><strong>Defenda</strong> sua explicação no congresso final. Hipóteses erradas podem passar pelos pareceres e cair no congresso.</p>
+      </div>
+      <div class="acoes"><button class="btn principal" id="comecar">Começar</button><button class="btn" id="novoJogo">Novo jogo</button></div>
+      <p class="sub autoria">Desenvolvido por <strong>Verônica Silveira</strong> · <a href="/">Sistema Isidoro</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="tela" data-t="base">
+  <div class="cab-tela"><div><h2>Base de pesquisa</h2><p class="sub" id="resumoBase"></p></div></div>
+  <div class="mapa" id="mapa"></div>
+</section>
+
+
+<section class="tela" data-t="descoberta">
+  <div class="duas">
+    <div class="cena"><div id="cenaDesc"></div><div class="rodape"><span id="dataDesc"></span><span id="pagDesc"></span></div></div>
+    <div>
+      <p class="sub" style="margin:0">Relatório da descoberta</p>
+      <h2 id="titDesc"></h2>
+      <div id="txtDesc" style="font-family:var(--serif);font-size:1.1rem;line-height:1.7"></div>
+      <div class="painel oculto" id="pergDesc"></div>
+      <div class="acoes"><button class="btn" id="antDesc">Anterior</button><button class="btn principal" id="proxDesc">Próximo</button><button class="btn" id="pularDesc">Pular</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="tela" data-t="biblioteca">
+  <div class="cab-tela"><div><h2>Biblioteca</h2><p class="sub">Leia antes de decidir. Os textos explicam os métodos e o que cada um consegue ou não consegue mostrar.</p></div><button class="btn" data-ir="base">Voltar à base</button></div>
+  <div class="livros" id="livros"></div>
+  <article class="painel oculto" id="leitura"></article>
+</section>
+
+<section class="tela" data-t="geleira">
+  <div class="cab-tela"><div><h2>A geleira</h2><p class="sub">Encontre os objetos antes que o inverno chegue. A picareta é rápida, mas pode quebrar o que estiver embaixo.</p></div><button class="btn" data-ir="base">Voltar à base</button></div>
+  <div class="duas">
+    <div class="cena"><div class="grade-gelo" id="gradeGelo"></div>
+      <div class="rodape"><span>Toque num bloco para escavar.</span><span>Objetos: <b id="nObj">0</b>/5</span></div></div>
+    <div>
+      <div class="painel"><span class="sub">Horas de trabalho até o inverno</span><div class="relogio" id="horas">30</div></div>
+      <div class="ferr" id="ferrGelo">
+        <button data-f="pincel" aria-pressed="true">Pincel e espátula<small>tira 1 camada · 1 hora</small></button>
+        <button data-f="picareta" aria-pressed="false">Picareta<small>tira tudo · 1 hora · risco</small></button>
+      </div>
+      <p class="sub">Cada bloco tem duas camadas: neve e gelo. Sob a neve, às vezes aparece uma sombra escura.</p>
+      <div class="laudo" id="laudoGelo" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tela" data-t="bancada">
+  <div class="cab-tela"><div><h2>Bancada de análise</h2><p class="sub">Escolha um exame e toque no material. Exame errado gasta a verba e não revela nada.</p></div><button class="btn" data-ir="base">Voltar à base</button></div>
+  <div class="tools" id="tools"></div>
+  <div class="objs" id="objs"></div>
+  <div class="laudo" id="laudo" aria-live="polite">Nenhum exame feito ainda.</div>
+</section>
+
+<section class="tela" data-t="micro">
+  <div class="cab-tela"><div><h2>Microscópio</h2><p class="sub">Amostra do intestino, ampliada 400 vezes. Toque nas partículas e compare com a chave de identificação.</p></div><button class="btn" data-ir="base">Voltar à base</button></div>
+  <div class="duas">
+    <div class="cena"><div class="lamina" id="lamina"></div></div>
+    <div>
+      <div class="painel chave" id="chave"></div>
+      <div class="painel"><div class="contagem" id="contagem"></div><div class="acoes"><button class="btn principal" id="registrarPolen">Registrar a contagem no caderno</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tela" data-t="datacao">
+  <div class="cab-tela"><div><h2>Laboratório de datação</h2><p class="sub">Envie amostras, receba as medições e calcule você mesmo quando Ötzi viveu e morreu.</p></div><button class="btn" data-ir="base">Voltar à base</button></div>
+
+  <details class="painel" id="comoFunciona">
+    <summary style="cursor:pointer;font-weight:700">Como funciona o relógio do carbono-14</summary>
+    <div class="duas" style="margin-top:.7rem">
+      <div class="atomos"><svg viewBox="0 0 300 300" id="gradeDemo" role="img" aria-label="Cem átomos de carbono-14"></svg></div>
+      <div>
+        <p>Todo ser vivo tem carbono-14. Depois da morte, ele some aos poucos. A cada 5.730 anos, some metade do que resta.</p>
+        <div style="display:flex;gap:1.2rem;margin:.5rem 0"><div><div class="num" id="nDemo">100</div><small class="sub">átomos</small></div><div><div class="num" id="tDemo">0</div><small class="sub">anos depois da morte</small></div></div>
+        <div class="acoes"><button class="btn principal" id="avancarDemo">Avançar 5.730 anos</button><button class="btn" id="zerarDemo">Recomeçar</button></div>
+      </div>
+    </div>
+  </details>
+
+  <div class="duas">
+    <div class="painel">
+      <h3>1. Escolha as amostras</h3>
+      <p class="sub">Cada medição custa 2 de verba. Examine bem cada material.</p>
+      <div class="corpo-wrap">
+        <svg viewBox="0 0 200 300" class="corpo" role="img" aria-label="Silhueta esquemática com pontos de coleta">
+          <rect width="200" height="300" rx="12" fill="#DCEAF0"/>
+          <g fill="#A9B8BF"><circle cx="100" cy="40" r="22"/><rect x="72" y="66" width="56" height="96" rx="20"/><rect x="48" y="70" width="22" height="92" rx="10"/><rect x="130" y="70" width="22" height="92" rx="10"/><rect x="76" y="158" width="22" height="120" rx="10"/><rect x="102" y="158" width="22" height="120" rx="10"/></g>
+          <g id="pontosCorpo"></g>
+        </svg>
+        <div class="amos" id="amos"></div>
+      </div>
+      <div id="processando" class="laudo oculto" aria-live="polite"></div>
+    </div>
+
+    <div class="painel">
+      <h3>2. Converta as medições em anos</h3>
+      <p class="sub">Toque em "converter" numa medição. Depois arraste o tempo até a ampulheta mostrar a mesma quantidade e anote.</p>
+      <div id="tabelaMed"><p class="sub">Nenhuma amostra medida.</p></div>
+      <div class="conversor oculto" id="conversor">
+        <div class="amp-linha">
+          <svg viewBox="0 0 120 170" class="amp" aria-hidden="true">
+            <defs><clipPath id="cCima"><path d="M14 12 L106 12 L64 82 L56 82Z"/></clipPath><clipPath id="cBaixo"><path d="M56 88 L64 88 L106 158 L14 158Z"/></clipPath></defs>
+            <path d="M10 8 L110 8 L66 85 L110 162 L10 162 L54 85Z" fill="#F4F8FA" stroke="#7FA7B5" stroke-width="3"/>
+            <rect id="aCima" x="10" y="12" width="100" height="70" fill="#C9A15A" clip-path="url(#cCima)"/>
+            <rect id="aBaixo" x="10" y="158" width="100" height="0" fill="#C9A15A" clip-path="url(#cBaixo)"/>
+          </svg>
+          <div>
+            <p class="sub" style="margin:0">Medição a converter</p><div class="num" id="alvo">—</div>
+            <p class="sub" style="margin:.5rem 0 0">A ampulheta mostra</p><div class="num" id="agora" style="color:var(--glaciar-e)">100</div>
+          </div>
+        </div>
+        <label for="regua" class="sub">Anos desde a morte: <b id="rAnos">0</b></label>
+        <input type="range" id="regua" min="0" max="20000" step="50" value="0" style="width:100%;accent-color:#A5602A">
+        <div class="acoes"><button class="btn principal" id="anotar">Anotar esta leitura</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="painel">
+    <h3>3. Monte sua estimativa</h3>
+    <div class="duas">
+      <div>
+        <p><strong>Quando ele morreu?</strong> Escolha quais leituras entram no cálculo. Leituras que destoam das outras merecem desconfiança.</p>
+        <div id="escolhaLeituras"><p class="sub">Anote ao menos uma leitura.</p></div>
+        <p>Média das leituras escolhidas: <b id="media">—</b></p>
+      </div>
+      <div>
+        <p><strong>Com que idade ele morreu?</strong> O carbono-14 diz quando ele morreu, não quanto tempo viveu. Para isso, é preciso examinar o esqueleto.</p>
+        <div class="acoes" style="margin-top:0"><button class="btn" id="btnOsteo">Exame do esqueleto e dos dentes · custa 1</button></div>
+        <p class="sub" id="resOsteo"></p>
+      </div>
+    </div>
+    <div class="acoes"><button class="btn principal" id="registrarEst">Registrar minha estimativa no caderno</button></div>
+    <div id="linhaVida"></div>
+  </div>
+</section>
+
+<section class="tela" data-t="raio">
+  <div class="cab-tela"><div><h2>Raio-x</h2><p class="sub">Passe o aparelho pelo corpo, de um lado ao outro.</p></div><button class="btn" data-ir="base">Voltar à base</button></div>
+  <div class="duas">
+    <div class="cena scan">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Silhueta esquemática vista de costas">
+        <defs><clipPath id="faixa"><rect id="faixaRect" x="0" y="0" width="60" height="300"/></clipPath></defs>
+        <rect width="400" height="300" fill="#1E2A30"/>
+        <g fill="#3E4D55"><circle cx="200" cy="55" r="26"/><rect x="150" y="86" width="100" height="120" rx="30"/><rect x="110" y="92" width="36" height="110" rx="16"/><rect x="254" y="92" width="36" height="110" rx="16"/><rect x="160" y="200" width="34" height="90" rx="14"/><rect x="206" y="200" width="34" height="90" rx="14"/></g>
+        <g clip-path="url(#faixa)"><rect width="400" height="300" fill="#2B4A57" opacity=".6"/>
+          <g stroke="#DDEFF5" stroke-width="3" fill="none" stroke-linecap="round"><circle cx="200" cy="55" r="20"/><path d="M200 86 L200 200"/><path d="M160 100 L240 100 M168 120 Q200 132 232 120 M168 140 Q200 152 232 140 M170 160 Q200 172 230 160"/><path d="M150 98 L128 150 L128 196 M250 98 L272 150 L272 196 M177 206 L177 285 M223 206 L223 285"/></g>
+          <path d="M163 108 L178 101 L175 116Z" fill="#FFD27A"/></g>
+        <rect id="faixaBorda" x="0" y="0" width="60" height="300" fill="none" stroke="#7FA7B5" stroke-width="2"/>
+      </svg>
+      <div class="rodape" style="display:block"><input type="range" id="scan" min="0" max="340" value="0" step="1" aria-label="Posição do raio-x"></div>
+    </div>
+    <div><div class="laudo" id="laudoRaio" aria-live="polite">Nada de diferente até agora.</div>
+      <div class="acoes"><button class="btn principal oculto" id="regRaio">Registrar no caderno</button></div></div>
+  </div>
+</section>
+
+<section class="tela" data-t="revista">
+  <div class="cab-tela"><div><h2>Revista científica</h2><p class="sub">Escreva um artigo. Três pareceristas vão avaliar. Artigo aceito aumenta a credibilidade e rende uma bolsa de pesquisa.</p></div><button class="btn" data-ir="base">Voltar à base</button></div>
+  <div class="passo-rev oculto" id="pResp"></div>
+  <div class="passo-rev" id="pTema"><h3>1. Sobre o que é o artigo?</h3><div class="escolhas temas" id="temas"></div></div>
+  <div class="passo-rev oculto" id="pTese"><h3>2. Qual é a sua tese?</h3><div class="escolhas" id="teses"></div></div>
+  <div class="passo-rev oculto" id="pEvs"><h3>3. Quais evidências do caderno sustentam a tese?</h3><div class="evs" id="evs"></div>
+    <div class="acoes"><button class="btn principal" id="submeter">Submeter à revista</button></div><p class="sub" id="erroRev" style="color:var(--erro)"></p></div>
+  <div id="pareceres" aria-live="polite"></div>
+  <h3 style="margin-top:1.4rem">Seus artigos</h3>
+  <div id="listaArtigos"><p class="sub">Nenhum artigo publicado.</p></div>
+</section>
+
+<section class="tela" data-t="livro">
+  <div class="cab-tela"><div><h2>Livro científico</h2><p class="sub">O estudo completo sobre Ötzi, em quatro capítulos. A comunidade científica internacional vai avaliar o livro inteiro, com todas as provas conhecidas.</p></div><button class="btn" data-ir="base">Voltar à base</button></div>
+  <div id="edicoes"></div>
+  <div id="capitulos"></div>
+  <div class="painel">
+    <p><strong>Antes de publicar:</strong> capítulos vazios contam como argumentos ausentes. Cada capítulo pode aproveitar um artigo seu já publicado sobre o tema.</p>
+    <div class="acoes"><button class="btn principal" id="publicarLivro">Publicar o estudo completo</button></div>
+  </div>
+  <div id="resLivro" aria-live="polite"></div>
+</section>
+
+<section class="tela" data-t="estado">
+  <div class="cab-tela"><div><p class="sub" style="margin:0">Estado da arte · o que a ciência sabe hoje</p><h2 style="font-size:clamp(1.7rem,4.5vw,2.4rem)">Ötzi, 5.300 anos depois</h2></div><button class="btn" data-ir="base">Voltar à base</button></div>
+
+  <article class="estado">
+    <p class="abertura">Mais de trinta anos de pesquisa, centenas de estudos e dezenas de laboratórios em vários países transformaram um corpo no gelo na pessoa pré-histórica mais estudada do mundo. Este é o retrato que a ciência conseguiu montar até agora, com o que está bem estabelecido e o que continua em aberto.</p>
+
+    <h3>Quem ele era</h3>
+    <p>Um homem de cerca de 45 anos, com mais ou menos 1,60 metro e 50 quilos. Viveu entre 3350 e 3100 antes de Cristo, na Idade do Cobre, séculos antes das pirâmides do Egito. Para a época, 45 anos era uma idade avançada.</p>
+    <p>A análise completa do seu DNA, concluída em 2023, corrigiu a imagem que os museus tinham feito dele. Ötzi tinha a pele mais escura do que se imaginava, olhos castanhos e provavelmente era calvo ou tinha pouco cabelo. A maior parte da sua ancestralidade vem de agricultores que migraram da Anatólia, atual Turquia, para a Europa milhares de anos antes. Entre as populações de hoje, os mais parecidos geneticamente com ele são os habitantes da Sardenha.</p>
+
+    <h3>Um corpo que conta a própria saúde</h3>
+    <p>Os exames mostram um homem que vivia com dor. As articulações dos joelhos, dos tornozelos e da coluna estavam desgastadas, e é justamente sobre elas que ficam quase todas as 61 tatuagens: linhas e cruzes feitas com carvão esfregado em pequenos cortes. A hipótese mais aceita é que eram um tratamento para dor. As artérias já tinham depósitos de cálcio, e os dentes tinham cáries e inflamação na gengiva. No intestino havia ovos de vermes parasitas. O DNA indica ainda que ele não digeria bem o leite na vida adulta.</p>
+
+    <h3>De onde vinha</h3>
+    <p>A marca química no esmalte dos dentes indica que ele passou a infância no vale do Eisack, ou Isarco, ao sul da geleira, no atual norte da Itália. Os ossos, que se renovam ao longo da vida, apontam os anos de adulto no baixo Vinschgau, ou Val Venosta, um vale um pouco mais a oeste. Ele viveu a vida inteira num raio de algumas dezenas de quilômetros, mas usava objetos vindos de muito mais longe.</p>
+
+    <h3>O que ele carregava</h3>
+    <p>O equipamento revela uma tecnologia sofisticada. O machado tem lâmina de cobre quase puro, vindo de minas do sul da Toscana, a centenas de quilômetros: sinal de uma rede de trocas entre regiões distantes e de um objeto de prestígio. Ele levava também um punhal de sílex, um arco de teixo com 1,80 metro ainda sem acabamento, uma aljava com 14 hastes de flecha, das quais só duas estavam prontas, e dois recipientes de casca de bétula, um deles com brasas envoltas em folhas, para carregar fogo.</p>
+    <p>As roupas eram feitas de couro e pele de pelo menos cinco animais: ovelha, cabra, boi, urso-pardo e cervo. O gorro era de pele de urso. Os sapatos tinham sola de pele de urso, parte de cima de couro de cervo e enchimento de capim para proteger do frio. Ele carregava ainda dois pedaços de um fungo de árvore que talvez servisse como remédio.</p>
+
+    <h3>Os últimos dias</h3>
+    <div class="rota-fig">
+      <svg viewBox="0 0 520 220" role="img" aria-label="Perfil esquemático: descida ao vale e subida final até o passo de montanha">
+        <rect width="520" height="220" rx="12" fill="#DCEAF0"/>
+        <path d="M0 200 L0 60 Q60 40 120 90 Q180 170 250 185 Q330 190 380 120 Q430 50 470 38 L520 34 L520 200Z" fill="#8FA3AC"/>
+        <path d="M40 58 Q90 60 130 100 Q190 170 250 180 Q330 184 380 118 Q425 58 468 42" stroke="#A5602A" stroke-width="3" stroke-dasharray="7 5" fill="none"/>
+        <circle cx="40" cy="58" r="7" fill="#3E6E80"/><circle cx="250" cy="180" r="7" fill="#3E6E80"/><circle cx="468" cy="42" r="8" fill="#A5602A"/>
+        <text x="40" y="36" text-anchor="middle" font-size="13" font-family="Atkinson Hyperlegible,sans-serif" fill="#26323A">em altitude</text>
+        <text x="250" y="160" text-anchor="middle" font-size="13" font-family="Atkinson Hyperlegible,sans-serif" fill="#26323A">vale com árvores em flor</text>
+        <text x="468" y="22" text-anchor="middle" font-size="13" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" fill="#26323A">passo, 3.210 m</text>
+      </svg>
+    </div>
+    <p>O pólen preso no intestino, camada por camada, permitiu reconstituir os últimos dias. Ele estava em altitude, desceu a um vale arborizado, onde as árvores estavam em flor, e depois subiu de novo, rápido, até o passo de montanha onde morreu. O tipo de pólen indica o fim da primavera ou o começo do verão.</p>
+    <p>Alguns dias antes de morrer, ele se feriu: um corte profundo na palma da mão direita, do tipo que aparece quando alguém tenta se defender de uma lâmina. O ferimento já começava a cicatrizar. As armas inacabadas sugerem que ele tinha perdido ou quebrado as suas pouco antes.</p>
+    <p>Entre meia hora e duas horas antes da morte, já no alto da montanha, ele fez uma refeição farta: carne e gordura de cabra-montês, carne de cervo e trigo einkorn, um cereal cultivado. Quem come assim não se sente perseguido naquele momento.</p>
+
+    <h3>A morte</h3>
+    <p>Uma ponta de flecha de pedra entrou pelas costas e ficou alojada no ombro esquerdo, rompendo uma artéria importante. Ele morreu de hemorragia, provavelmente em poucos minutos. A haste da flecha foi retirada, talvez por quem o atingiu. Há também sinais de um golpe ou de uma queda na cabeça, mas os pesquisadores discordam sobre a origem.</p>
+    <p>O machado de cobre, o objeto mais valioso que ele tinha, ficou ao seu lado. Por isso, a maioria dos pesquisadores descarta um roubo e pensa num conflito pessoal ou entre grupos. A afirmação, feita em 2003, de que havia sangue de outras quatro pessoas nas armas nunca foi confirmada.</p>
+
+    <h3>Por que o corpo se conservou</h3>
+    <p>Ele caiu numa depressão entre rochas. Neve e gelo o cobriram logo depois, e a própria rocha o protegeu do movimento da geleira, que teria esmagado o corpo. O frio seco desidratou os tecidos devagar, num processo parecido com o de congelar e secar ao mesmo tempo. O corpo ficou preso ali por mais de cinco mil anos, até o verão excepcionalmente quente de 1991.</p>
+
+    <h3>O que ainda não se sabe</h3>
+    <ul class="abertos">
+      <li>Quem o matou, e por quê.</li>
+      <li>Qual era o seu papel no grupo. O machado de cobre sugere prestígio, mas ele pode ter sido pastor, caçador, comerciante ou líder.</li>
+      <li>Se ele morreu exatamente onde foi encontrado. Uma hipótese minoritária propõe que o local seria uma sepultura. A maioria dos pesquisadores discorda.</li>
+      <li>O sentido exato das tatuagens: tratamento, ritual, ou as duas coisas.</li>
+    </ul>
+
+    <h3>Como a ciência chegou até aqui</h3>
+    <ol class="linha-pesq">
+      <li><b>1991</b> Um dia depois da retirada, o arqueólogo Konrad Spindler reconhece o machado e estima pelo menos 4.000 anos.</li>
+      <li><b>1994</b> Laboratórios diferentes datam pele, osso e grama e chegam a cerca de 5.300 anos.</li>
+      <li><b>2001</b> Uma nova tomografia encontra a ponta de flecha. A hipótese da morte pelo frio cai depois de dez anos.</li>
+      <li><b>2003</b> Isótopos de dentes e ossos revelam onde ele cresceu e viveu. O corte na mão é descrito.</li>
+      <li><b>2007</b> O pólen reconstitui o percurso dos últimos dias.</li>
+      <li><b>2015</b> Fotografias com luz especial contam 61 tatuagens.</li>
+      <li><b>2017</b> A origem toscana do cobre é identificada.</li>
+      <li><b>2018</b> O conteúdo do estômago revela a última refeição.</li>
+      <li><b>2023</b> O genoma completo muda a imagem da sua aparência e da sua ancestralidade.</li>
+    </ol>
+
+    <h3>Hoje</h3>
+    <p>Ötzi está no Museu de Arqueologia do Tirol do Sul, em Bolzano, na Itália, numa câmara mantida a cerca de 6 graus abaixo de zero e com umidade muito alta, que reproduz as condições da geleira. Os visitantes o veem por uma pequena janela.</p>
+    <p class="fecho">O que se sabe sobre ele foi construído aos poucos, com erros, revisões e discussões entre pesquisadores. A explicação de 1991 caiu em 2001, e novas técnicas ainda podem mudar o que se sabe hoje. É assim que o conhecimento científico funciona.</p>
+    <div class="acoes"><button class="btn principal" id="estadoMem">Rever os últimos dias de Ötzi</button><button class="btn" data-ir="biblioteca">Ver os estudos na biblioteca</button></div>
+  </article>
+</section>
+
+<section class="tela" data-t="congresso">
+  <div class="cab-tela"><div><h2>Congresso internacional</h2><p class="sub">Aqui, outras equipes apresentam tudo o que encontraram. Suas publicações serão confrontadas com todas as provas.</p></div><button class="btn" data-ir="base">Voltar à base</button></div>
+  <div class="painel" id="preCongresso"></div>
+  <div class="acoes"><button class="btn principal" id="apresentar">Apresentar no congresso</button></div>
+  <div id="resCongresso" aria-live="polite"></div>
+</section>
+</main>
+<footer class="creditos">
+  <div class="creditos-in">
+    <span>Jogo desenvolvido por <strong>Verônica Silveira</strong></span>
+    <a class="convite" href="https://academiaisidoro.wordpress.com/amostra-eja/" target="_blank" rel="noopener">Receber materiais gratuitos por e-mail<span class="sr"> (abre em nova aba)</span></a>
+    <a class="btn link-sis" href="/">Acessar o Sistema Isidoro</a>
+  </div>
+</footer>
+
+<dialog id="dlgCad"><div class="dc"><strong>Caderno de campo</strong><button class="btn" data-fechar>Fechar</button></div><div class="dcorpo" id="cadCorpo"></div></dialog>
+<dialog id="dlgFundos"><div class="dc"><strong>Buscar financiamento</strong><button class="btn" data-fechar>Fechar</button></div><div class="dcorpo"><p class="sub">Cada fonte só pode ser usada uma vez. Algumas exigem resultados. Outras cobram um preço.</p><div id="fundos"></div></div></dialog>
+<dialog id="dlgMem" class="antigo"><div class="dc"><strong>5.300 anos atrás</strong><button class="btn" data-fechar>Fechar</button></div><div class="dcorpo mem" id="memLista"></div></dialog>
+<dialog id="dlgFlash" class="antigo"><div class="dcorpo"><p class="flash-ano" id="flashAno"></p><p class="flash-txt" id="flashTxt"></p><button class="btn" data-fechar>Voltar a 1991</button></div></dialog>
+<dialog id="dlgConf"><div class="dcorpo"><p id="confMsg" style="font-size:1.1rem"></p><div class="acoes"><button class="btn principal" id="confSim">Confirmar</button><button class="btn" id="confNao">Cancelar</button></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString("pt-BR");
+const reduz=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- FATOS ---------- */
+const F={
+  f_local:{n:"Local do achado",d:"Corpo de bruços num passo de montanha a 3.210 m, sujeito a tempestades de neve."},
+  obj_machado:{n:"Machado de lâmina de cobre",d:"Lâmina de metal avermelhado presa por tiras de couro."},
+  obj_aljava:{n:"Aljava com flechas",d:"Estojo de couro com hastes de flecha."},
+  obj_arco:{n:"Arco de madeira",d:"Arco longo de teixo, com quase 1,80 m."},
+  obj_recipiente:{n:"Recipiente de casca de bétula",d:"Costurado à mão."},
+  obj_roupas:{n:"Roupas e gorro de pele",d:"Couro de cabra e ovelha, gorro de pele de urso, sapatos com enchimento de capim."},
+  f_flechas:{n:"Flechas inacabadas",d:"14 hastes, só 2 com ponta e penas."},
+  f_arco:{n:"Arco inacabado",d:"Sem os encaixes para prender a corda."},
+  f_brasas:{n:"Brasas guardadas",d:"Carvão envolto em folhas dentro do recipiente: um jeito de carregar fogo."},
+  f_cobre:{n:"Origem do cobre",d:"A composição do metal bate com minas do sul da Toscana, a centenas de km."},
+  f_tatuagens:{n:"61 tatuagens",d:"Linhas de carvão sobre pequenos cortes, quase todas sobre joelhos, tornozelos e coluna, onde as articulações estavam desgastadas."},
+  f_refeicao:{n:"Última refeição",d:"Estômago cheio: carne de cabra-montês e trigo einkorn. Comeu entre 30 min e 2 h antes de morrer, já no alto."},
+  f_isotopos:{n:"Isótopos de dentes e ossos",d:"Dentes: infância no vale do Eisack/Isarco. Ossos: vida adulta no baixo Vinschgau. Ambos ao sul da geleira."},
+  f_mao:{n:"Corte na mão direita",d:"Ferida profunda na palma, já cicatrizando: feita alguns dias antes da morte."},
+  f_polen:{n:"Contagem de pólen",d:""},
+  f_c14_capa:{n:"Carbono-14: grama da capa",d:"Restam 53 de 100 átomos."},
+  f_c14_osso:{n:"Carbono-14: costela",d:"Restam 52 de 100 átomos."},
+  f_c14_cabo:{n:"Carbono-14: cabo do machado",d:"Restam 54 de 100 átomos."},
+  f_c14_raiz:{n:"Carbono-14: grama do fundo do gelo",d:"Restam 73 de 100 átomos. A amostra tinha raízes verdes presas."},
+  f_c14_pele:{n:"Carbono-14: pele do braço",d:"Restam 53 de 100 átomos."},
+  f_c14_musculo:{n:"Carbono-14: músculo da coxa",d:"Restam 53 de 100 átomos."},
+  f_osteo:{n:"Idade ao morrer",d:"Desgaste dos dentes, das articulações e sinais nas artérias indicam que ele tinha cerca de 45 anos, idade avançada para a época."},
+  f_estimativa:{n:"Minha estimativa de datação",d:""},
+  f_flecha:{n:"Ponta de flecha no ombro",d:"Raio-x: ponta de pedra no ombro esquerdo, junto a uma artéria importante."},
+  f_dna:{n:"Sangue de outras pessoas",d:"Um laboratório afirma ter achado sangue de 4 pessoas nas armas. Nenhuma outra equipe repetiu o resultado.",cont:true}
+};
+
+/* ---------- TEMAS E TESES ---------- */
+const C14=["f_c14_capa","f_c14_osso","f_c14_cabo","f_c14_pele","f_c14_musculo"];
+const OBJS=["obj_machado","obj_aljava","obj_arco","obj_roupas","obj_recipiente"];
+const TEMAS=[
+ {id:"idade",n:"Idade do achado",teses:[
+  {id:"dec",t:"Ele morreu há poucas décadas",certa:false,apoio:[],contra:["obj_machado","obj_roupas","obj_arco",...C14,"f_c14_raiz"],precisa:1,
+   verdade:"O machado de cobre, as roupas de pele e três medições de carbono-14 mostram um achado com milhares de anos."},
+  {id:"t2600",t:"Ele morreu há cerca de 2.600 anos",certa:false,apoio:["f_c14_raiz"],contra:C14,precisa:2,
+   verdade:"A amostra de 73 estava contaminada por raízes atuais. Capa, costela e cabo do machado indicam cerca de 5.300 anos."},
+  {id:"t5300",t:"Ele morreu há cerca de 5.300 anos",certa:true,apoio:[...C14],contra:[],precisa:2,
+   verdade:"Diferentes materiais, medidos por laboratórios diferentes, apontam para cerca de 5.300 anos."},
+  {id:"t11000",t:"Ele morreu há mais de 10.000 anos",certa:false,apoio:[],contra:[...C14,"f_c14_raiz","obj_machado"],precisa:1,
+   verdade:"Em 10.000 anos restariam menos de 30 átomos em 100. As medições ficaram perto de 53. E o trabalho com cobre é bem mais recente."}]},
+ {id:"causa",n:"Causa da morte",teses:[
+  {id:"frio",t:"Ele morreu de frio, numa tempestade",certa:false,apoio:["f_local"],contra:["f_flecha","f_mao"],precisa:1,
+   verdade:"Uma ponta de flecha atingiu uma artéria no ombro. O frio não é a causa principal."},
+  {id:"queda",t:"Ele morreu depois de uma queda",certa:false,apoio:["f_local"],contra:["f_flecha"],precisa:1,
+   verdade:"Não há fraturas de queda. A ponta de flecha no ombro explica a morte."},
+  {id:"flecha",t:"Ele morreu atingido por uma flecha, depois de um conflito",certa:true,apoio:["f_flecha","f_mao","f_flechas","f_arco","f_dna"],contra:[],precisa:2,
+   verdade:"A flecha no ombro e o corte de defesa na mão, dias antes, sustentam um conflito."},
+  {id:"ladroes",t:"Ele foi morto por ladrões atrás de seus bens",certa:false,apoio:["f_flecha","f_mao"],contra:["obj_machado","f_cobre"],precisa:2,
+   verdade:"O machado de cobre, um objeto raro e valioso, ficou ao lado do corpo. Roubo é pouco provável."}]},
+ {id:"territorio",n:"De onde ele vinha",teses:[
+  {id:"sul",t:"Cresceu nos vales ao sul e subiu à geleira na primavera",certa:true,apoio:["f_isotopos","f_polen"],contra:[],precisa:2,
+   verdade:"Dentes e ossos apontam os vales ao sul. O pólen de ostria mostra uma subida na primavera."},
+  {id:"norte",t:"Veio do norte, da atual Áustria, no inverno",certa:false,apoio:[],contra:["f_isotopos","f_polen"],precisa:1,
+   verdade:"Os isótopos indicam os vales ao sul, e o pólen indica primavera, não inverno."},
+  {id:"alto",t:"Vivia no alto da montanha, perto da geleira",certa:false,apoio:["f_local"],contra:["f_isotopos","f_polen","f_refeicao"],precisa:1,
+   verdade:"Ele passou a vida nos vales. Estava no alto só de passagem."}]},
+ {id:"vida",n:"Modo de vida",teses:[
+  {id:"cura",t:"As tatuagens eram tratamento para dores nas articulações",certa:true,apoio:["f_tatuagens"],contra:[],precisa:1,
+   verdade:"As marcas ficam sobre as articulações desgastadas."},
+  {id:"enfeite",t:"As tatuagens eram enfeites para ser vistos",certa:false,apoio:[],contra:["f_tatuagens"],precisa:1,
+   verdade:"As marcas ficam em lugares cobertos pela roupa e coincidem com articulações doentes."},
+  {id:"trocas",t:"Ele fazia parte de uma rede de trocas entre regiões distantes",certa:true,apoio:["f_cobre"],contra:[],precisa:1,
+   verdade:"O cobre veio da Toscana, a centenas de km."},
+  {id:"isolado",t:"Ele vivia isolado, sem contato com outros povos",certa:false,apoio:[],contra:["f_cobre"],precisa:1,
+   verdade:"O cobre da Toscana mostra contato com povos distantes."},
+  {id:"caca",t:"Ele vivia só da caça, sem agricultura",certa:false,apoio:["f_flechas","f_arco"],contra:["f_refeicao"],precisa:1,
+   verdade:"A última refeição tinha trigo einkorn, um cereal cultivado."}]}
+];
+const tese=(tm,ts)=>TEMAS.find(x=>x.id===tm).teses.find(x=>x.id===ts);
+
+/* ---------- MEMÓRIAS ---------- */
+const MEM=[
+ {ev:"f_isotopos",q:"Infância",t:"Um vale ao sul das montanhas. A água que ele bebe vem de rochas diferentes das do norte."},
+ {ev:"f_cobre",q:"Anos antes",t:"Um machado de cobre chega de muito longe, trocado de mão em mão."},
+ {ev:"f_tatuagens",q:"Anos antes",t:"Alguém faz pequenos cortes nos joelhos dele e esfrega carvão. É para a dor."},
+ {ev:"f_polen",q:"Poucos dias antes",t:"Primavera. Ele caminha num vale baixo, entre árvores em flor."},
+ {ev:"f_mao",q:"Alguns dias antes",t:"Uma luta. Uma lâmina corta a palma da mão direita. Ele escapa."},
+ {ev:"f_refeicao",q:"Poucas horas antes",t:"Já no alto, ele para e come com calma: carne de cabra-montês e pão de trigo."},
+ {ev:"f_flecha",q:"O fim",t:"Uma flecha vem de trás e atinge o ombro esquerdo. A neve cobre o passo da montanha."},
+ {ev:"f_c14_capa",evs:["f_c14_capa","f_c14_osso","f_c14_pele","f_c14_musculo","f_c14_cabo"],q:"Tudo isso",t:"aconteceu há cerca de 5.300 anos. O gelo guardou o segredo até 1991."}
+];
+
+/* ---------- ESTADO ---------- */
+function novoEstado(){
+  const pos=[...Array(20).keys()].sort(()=>Math.random()-.5).slice(0,5);
+  const nomes=["obj_machado","obj_aljava","obj_arco","obj_roupas","obj_recipiente"];
+  const gelo=[...Array(20)].map(()=>({c:2,o:null,dano:false}));
+  pos.forEach((p,i)=>gelo[p].o=nomes[i]);
+  return {tela:"intro",verba:8,cred:50,horas:30,ferr:"pincel",gelo,fatos:["f_local"],danos:[],
+    exames:[],micro:{id:[]},medidas:[],leituras:{},usar:[],osteo:false,estimativa:null,raio:false,
+    artigos:[],fundos:[],mem:[],congresso:0,refutados:[],dnaNoticia:false};
+}
+let S=novoEstado();
+try{const s=localStorage.getItem("otzi-v8");if(s)S=Object.assign(novoEstado(),JSON.parse(s));}catch(e){}
+const salvar=()=>{try{localStorage.setItem("otzi-v8",JSON.stringify(S));}catch(e){}};
+
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("visivel");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("visivel"),3200);}
+function pulso(id){const c=$(id);c.classList.remove("pulso");void c.offsetWidth;c.classList.add("pulso");}
+function hud(){$("verba").textContent=S.verba;$("cred").textContent=S.cred;$("medCred").style.width=S.cred+"%";$("nCad").textContent=S.fatos.length;$("nMem").textContent=S.mem.length;}
+function gastar(n){if(n===0)return true;if(S.verba<n){toast(`Verba insuficiente: custa ${n}, restam ${S.verba}. Busque financiamento.`);setTimeout(abrirFundos,700);return false;}S.verba-=n;salvar();hud();pulso("chipVerba");return true;}
+function mudarCred(d){S.cred=Math.max(0,Math.min(100,S.cred+d));salvar();hud();pulso("chipCred");}
+function registrar(id){
+  if(S.fatos.includes(id))return false;
+  S.fatos.push(id);salvar();hud();pulso("chipCad");
+  const m=MEM.find(x=>x.ev===id||(x.evs&&x.evs.includes(id)));
+  if(m&&!S.mem.includes(m.ev)){S.mem.push(m.ev);salvar();hud();setTimeout(()=>{$("flashAno").textContent="5.300 anos atrás · "+m.q;$("flashTxt").textContent=m.t;abrir("dlgFlash");},600);}
+  if(id==="f_flecha"&&!S.dnaNoticia){S.dnaNoticia=true;salvar();setTimeout(()=>{registrar("f_dna");toast("Notícia: um laboratório diz ter achado sangue de outras pessoas nas armas. Registrado no caderno como resultado não confirmado.");},4500);}
+  return true;
+}
+function abrir(id){const d=$(id);if(d.open)return;try{d.showModal();}catch(e){d.setAttribute("open","");}}
+document.querySelectorAll("[data-fechar]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+
+
+/* ---------- CONFIRMAÇÃO PRÓPRIA ---------- */
+let _cb=null;
+function perguntar(msg,rotulo,cb){$("confMsg").textContent=msg;$("confSim").textContent=rotulo;_cb=cb;abrir("dlgConf");}
+$("confSim").addEventListener("click",()=>{$("dlgConf").close();const c=_cb;_cb=null;if(c)c();});
+$("confNao").addEventListener("click",()=>{$("dlgConf").close();_cb=null;});
+
+/* ---------- NAVEGAÇÃO ---------- */
+$("btnInicio").addEventListener("click",()=>{if(S.tela==="intro"){toast("Você já está na tela inicial.");return;}
+  perguntar("Voltar ao início do jogo? Seu progresso fica salvo e você pode continuar depois.","Voltar ao início",()=>ir("intro"));});
+const MONT={};
+function ir(t){S.tela=t;salvar();document.querySelectorAll(".tela").forEach(s=>s.classList.toggle("ativa",s.dataset.t===t));if(MONT[t])MONT[t]();window.scrollTo(0,0);}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ir]");if(b)ir(b.dataset.ir);});
+$("novoJogo").addEventListener("click",()=>perguntar("Começar um novo jogo? Todo o progresso será apagado.","Apagar e recomeçar",()=>{S=novoEstado();salvar();hud();ir("intro");}));
+
+
+/* ---------- DESCOBERTA ---------- */
+const SVGC=(conteudo)=>`<svg viewBox="0 0 400 260" role="img"><rect width="400" height="260" fill="#DCEAF0"/>${conteudo}</svg>`;
+const MONTANHA=`<path d="M0 170 L70 90 L120 130 L190 30 L250 110 L300 70 L400 150 L400 260 L0 260Z" fill="#5E717B"/><path d="M190 30 L214 62 L199 58 L184 70 L171 54Z" fill="#F4F8FA"/><path d="M0 200 Q200 180 400 200 L400 260 L0 260Z" fill="#CFE3EA"/>`;
+const PESSOA=(x,y,c)=>`<g><circle cx="${x}" cy="${y}" r="6" fill="${c}"/><rect x="${x-5}" y="${y+7}" width="10" height="20" rx="4" fill="${c}"/><path d="M${x-3} ${y+27} L${x-5} ${y+40} M${x+3} ${y+27} L${x+5} ${y+40}" stroke="${c}" stroke-width="3"/></g>`;
+const DESC=[
+ {tit:"Um atalho na descida",data:"19 de setembro de 1991, início da tarde",
+  svg:SVGC(MONTANHA+PESSOA(150,150,"#A5602A")+PESSOA(172,154,"#3E6E80")+`<path d="M120 196 Q160 186 200 198" stroke="#9FC2D0" stroke-width="3" fill="none"/>`),
+  txt:["Erika e Helmut Simon, um casal de Nuremberg, na Alemanha, descem de uma caminhada nos Alpes de Ötztal, na fronteira entre Áustria e Itália.","Para encurtar o caminho, saem da trilha marcada, perto de um passo de montanha a 3.210 metros de altitude."]},
+ {tit:"Algo saindo do gelo",data:"19 de setembro de 1991",
+  svg:SVGC(`<rect y="120" width="400" height="140" fill="#BFD8E2"/><path d="M60 170 Q200 140 340 175 L340 260 L60 260Z" fill="#9FB6BF"/><ellipse cx="200" cy="180" rx="70" ry="18" fill="#8AA6B0"/><path d="M170 176 Q200 168 232 178" stroke="#6B5A48" stroke-width="10" stroke-linecap="round" fill="none"/><text x="200" y="110" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-size="14" fill="#26323A">uma depressão rochosa com água de degelo</text>`),
+  txt:["Numa depressão entre as rochas, meio submersa em água de degelo, aparecem a cabeça e os ombros de uma pessoa.","O verão de 1991 foi quente, e a geleira recuou mais que o normal. Os Simon tiram uma fotografia e avisam o refúgio mais próximo."],
+  perg:{p:"O que você pensaria nesse momento?",op:[["Um alpinista que morreu há pouco tempo","Foi o que todos pensaram. Todo ano o gelo recuado revela corpos de montanhistas desaparecidos."],["Um corpo muito antigo","Seria uma aposta ousada: ainda não havia nenhum objeto à vista para sustentá-la."]]}},
+ {tit:"Uma retirada desastrada",data:"20 a 22 de setembro de 1991",
+  svg:SVGC(`<rect y="130" width="400" height="130" fill="#BFD8E2"/><ellipse cx="200" cy="190" rx="80" ry="20" fill="#8AA6B0"/>`+PESSOA(120,138,"#26323A")+`<path d="M128 160 L165 185" stroke="#4A5A63" stroke-width="5"/><path d="M160 180 L175 192" stroke="#A5602A" stroke-width="3"/><text x="260" y="120" font-family="Atkinson Hyperlegible,sans-serif" font-size="14" fill="#26323A">britadeira</text><path d="M258 124 L175 186" stroke="#26323A" stroke-dasharray="3 4"/>`),
+  txt:["A polícia austríaca tenta soltar o corpo do gelo como faria com qualquer vítima de acidente: com uma britadeira e picaretas.","O quadril é danificado. Objetos espalhados em volta são recolhidos sem nenhum registro de onde estavam. O alpinista Reinhold Messner, que passa pelo local, arrisca que o corpo pode ter uns 500 anos."]},
+ {tit:"Um machado que muda tudo",data:"23 e 24 de setembro de 1991",
+  svg:SVGC(`<rect width="400" height="260" fill="#E8EEF1"/><rect x="60" y="160" width="280" height="14" fill="#6B4E33"/><use href="#i-machado" x="140" y="70" width="120" height="80"/><text x="200" y="215" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-size="14" fill="#26323A">Instituto de Medicina Legal, Innsbruck</text>`),
+  txt:["O corpo chega ao Instituto de Medicina Legal de Innsbruck, na Áustria. No dia seguinte, o arqueólogo Konrad Spindler examina o machado encontrado ao lado dele.","A lâmina de metal e a forma do cabo não existem em nenhum equipamento moderno. Spindler estima que o achado tenha pelo menos 4.000 anos. O caso deixa de ser policial e passa a ser científico."],
+  perg:{p:"Spindler estimou a idade só olhando o machado. Isso basta para uma conclusão científica?",op:[["Sim: um especialista reconhece o tipo de objeto","O reconhecimento de um especialista é um bom ponto de partida, mas ainda é uma estimativa. Precisa ser testada com outros métodos."],["Não: é uma hipótese que precisa ser testada","Isso. A comparação com outros objetos dá uma pista, e métodos de laboratório vão confirmá-la ou não."]]}},
+ {tit:"De quem é o Homem de Gelo?",data:"Outubro de 1991",
+  svg:SVGC(MONTANHA+`<path d="M200 0 L200 260" stroke="#A5602A" stroke-width="3" stroke-dasharray="8 6"/><text x="110" y="24" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-size="15" font-weight="700" fill="#26323A">ÁUSTRIA</text><text x="290" y="24" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-size="15" font-weight="700" fill="#26323A">ITÁLIA</text><circle cx="212" cy="182" r="6" fill="#A5602A"/>`),
+  txt:["Uma nova medição da fronteira mostra que o local do achado fica cerca de 92 metros dentro do território italiano.","A Itália reivindica o corpo. Ele fica em Innsbruck para os estudos e, em 1998, é levado ao Museu de Arqueologia do Tirol do Sul, em Bolzano, onde está até hoje. A imprensa o apelida de Ötzi, por causa dos Alpes de Ötztal."]},
+ {tit:"Agora é com você",data:"Setembro de 1991",
+  svg:SVGC(MONTANHA+`<circle cx="186" cy="190" r="5" fill="#A5602A"/><circle cx="186" cy="190" r="14" fill="none" stroke="#A5602A" stroke-width="2" stroke-dasharray="3 3"/>`),
+  txt:["Parte do local ainda está coberta de gelo, e ninguém escavou com método arqueológico. O inverno se aproxima.","Você vai coordenar a investigação: escavar, analisar, publicar e defender suas conclusões. A biblioteca da base tem textos sobre cada método. Consulte-a sempre que precisar."]}
+];
+let pDesc=0;
+MONT.descoberta=()=>{
+  const c=DESC[pDesc];
+  $("cenaDesc").innerHTML=c.svg;$("dataDesc").textContent=c.data;$("pagDesc").textContent=`${pDesc+1} de ${DESC.length}`;
+  $("titDesc").textContent=c.tit;$("txtDesc").innerHTML=c.txt.map(t=>`<p>${t}</p>`).join("");
+  const pg=$("pergDesc");
+  if(c.perg){pg.classList.remove("oculto");pg.innerHTML=`<p><strong>${c.perg.p}</strong></p><div class="escolhas">${c.perg.op.map((o,i)=>`<button data-o="${i}">${o[0]}</button>`).join("")}</div><p class="sub" id="fbDesc" style="margin-top:.5rem"></p>`;}
+  else pg.classList.add("oculto");
+  $("antDesc").style.visibility=pDesc?"visible":"hidden";
+  $("proxDesc").textContent=pDesc===DESC.length-1?"Ir para a base":"Próximo";
+  $("pularDesc").style.display=pDesc===DESC.length-1?"none":"";
+};
+$("pergDesc").addEventListener("click",e=>{const b=e.target.closest("button[data-o]");if(!b)return;
+  $("pergDesc").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  $("fbDesc").textContent=DESC[pDesc].perg.op[+b.dataset.o][1];});
+$("antDesc").addEventListener("click",()=>{if(pDesc>0){pDesc--;MONT.descoberta();}});
+$("proxDesc").addEventListener("click",()=>{if(pDesc<DESC.length-1){pDesc++;MONT.descoberta();window.scrollTo(0,0);}else{S.viuDesc=true;salvar();ir("base");}});
+$("pularDesc").addEventListener("click",()=>{S.viuDesc=true;salvar();ir("base");});
+$("comecar").addEventListener("click",()=>{if(S.viuDesc)ir("base");else{pDesc=0;ir("descoberta");}});
+
+/* ---------- BIBLIOTECA ---------- */
+const LIVROS=[
+ {id:"desc",t:"Relatório da descoberta",s:"Como o corpo foi encontrado e retirado, em 1991",acao:"desc"},
+ {id:"c14",t:"O relógio do carbono-14",s:"Método de datação",txt:[
+  "Todo ser vivo absorve carbono do ambiente: as plantas pelo ar, os animais pela comida. Uma pequena parte desse carbono é um tipo instável, o carbono-14.",
+  "O carbono-14 se desfaz sozinho. Enquanto o ser está vivo, ele é reposto o tempo todo, e a quantidade fica estável. Na morte, a reposição para.",
+  "A partir daí, a cada 5.730 anos some metade do que resta. Esse intervalo se chama meia-vida. Medindo quanto sobrou, dá para estimar há quanto tempo o ser morreu.",
+  "O método só funciona em material que foi vivo: osso, pele, madeira, fibras, sementes. Pedra e metal não podem ser datados assim."]},
+ {id:"contam",t:"Amostras contaminadas",s:"Erros comuns em laboratório",txt:[
+  "Uma amostra antiga que entra em contato com material recente, como raízes, fungos, cola ou até a gordura das mãos, recebe carbono-14 novo.",
+  "Com mais carbono-14, a amostra parece ter perdido menos. O resultado indica uma idade mais nova do que a real.",
+  "Por isso, laboratórios limpam as amostras, descartam as que têm sinais visíveis de contaminação e comparam medições de materiais diferentes. Quando resultados independentes concordam, a confiança na data aumenta."]},
+ {id:"iso",t:"Isótopos: a água deixa marca",s:"Como descobrir onde alguém viveu",txt:[
+  "A água e os alimentos de cada região carregam uma assinatura química própria, que depende das rochas e do clima do lugar.",
+  "Essa assinatura fica registrada no corpo. O esmalte dos dentes se forma na infância e não muda mais: guarda a marca do lugar onde a pessoa cresceu.",
+  "Os ossos se renovam aos poucos ao longo da vida: guardam a marca dos últimos anos. Comparando dentes e ossos com amostras de solo e água de várias regiões, dá para reconstituir por onde alguém passou."]},
+ {id:"polen",t:"O pólen como calendário",s:"Palinologia: o estudo do pólen",txt:[
+  "Cada planta produz grãos de pólen com formato próprio, visível ao microscópio. Os grãos resistem por milhares de anos.",
+  "Cada planta vive numa faixa de altitude e floresce numa época do ano. Árvores de vale florescem na primavera, e gramíneas de altitude, no verão.",
+  "Pólen engolido com água ou comida fica no intestino. Contar os tipos encontrados indica a estação do ano e os ambientes por onde a pessoa passou nos últimos dias. Um tipo muito abundante pesa mais do que um grão isolado."]},
+ {id:"metal",t:"A impressão digital dos metais",s:"Como descobrir de onde veio um metal",txt:[
+  "Cada mina produz minério com uma combinação própria de elementos químicos, em proporções que variam de lugar para lugar.",
+  "Analisando a composição de um objeto de metal e comparando com amostras de minas conhecidas, é possível apontar a região de origem do minério.",
+  "Um objeto feito com metal de longe indica contato com outros povos: trocas, comércio ou viagens."]},
+ {id:"cobre",t:"A Idade do Cobre na Europa",s:"Contexto histórico",txt:[
+  "Entre cerca de 5.500 e 4.200 anos atrás, povos da Europa passaram a trabalhar o cobre, o primeiro metal usado para fabricar ferramentas.",
+  "Eram grupos que já praticavam a agricultura, criavam animais e ainda caçavam. Objetos de cobre eram raros e valiosos, sinal de prestígio.",
+  "Nessa época ainda não havia escrita na região. Tudo o que se sabe sobre esses povos vem de objetos, restos humanos e vestígios de moradias."]},
+ {id:"pares",t:"Como a ciência avalia um artigo",s:"Revisão por pares e retratação",txt:[
+  "Antes de ser publicado, um artigo científico é lido por outros especialistas, os pareceristas. Eles verificam se as evidências sustentam a conclusão.",
+  "Pareceristas só conseguem avaliar o que se sabe no momento. Uma conclusão pode ser aceita e, anos depois, cair diante de provas novas.",
+  "Quando um autor descobre que seu artigo estava errado, o correto é retratá-lo: admitir publicamente o erro. Retratar custa reputação, mas insistir num erro custa muito mais."]},
+ {id:"estado",t:"O estado da arte sobre Ötzi",s:"Disponível no fim da investigação",acao:"estado"},
+ {id:"real",t:"Estudos reais sobre Ötzi",s:"Disponível depois do congresso ou do livro",real:true}
+];
+const REAIS=[
+ ["Konrad Spindler (1993)","O homem no gelo","Primeiro livro do arqueólogo que identificou a antiguidade do achado."],
+ ["Georges Bonani e colaboradores (1994)","Datação por carbono-14 de tecido, osso e grama","Laboratórios diferentes dataram materiais diferentes e chegaram a cerca de 5.300 anos."],
+ ["Paul Gostner e Eduard Egarter Vigl (2002)","Achados radiológicos e forenses","Identificaram no raio-x a ponta de flecha no ombro esquerdo."],
+ ["Andreas Nerlich e colaboradores (2003)","Um ferimento na mão direita","Descreveram o corte na palma, feito dias antes da morte."],
+ ["Wolfgang Müller e colaboradores (2003)","Origem e migração do Homem de Gelo","Isótopos de dentes e ossos indicaram os vales ao sul da geleira."],
+ ["Klaus Oeggl e colaboradores (2007)","O último percurso de Ötzi","O pólen reconstituiu a subida final, na primavera."],
+ ["Marco Samadelli e colaboradores (2015)","Mapeamento completo das tatuagens","Com luz especial, contaram 61 tatuagens."],
+ ["Gilberto Artioli e colaboradores (2017)","O cobre do machado","A composição do metal apontou minas do sul da Toscana."],
+ ["Frank Maixner e colaboradores (2018)","A última refeição","Carne de cabra-montês, gordura e trigo einkorn, pouco antes da morte."],
+ ["Ke Wang e colaboradores (2023)","O genoma de Ötzi","Ancestralidade principal de agricultores vindos da Anatólia, próxima à dos atuais sardos."]
+];
+MONT.biblioteca=()=>{
+  if(!S.lidos)S.lidos=[];
+  $("livros").innerHTML=LIVROS.map(l=>{const bloq=(l.real&&!S.congresso&&!(S.livro&&S.livro.edicoes.length))||(l.acao==="estado"&&!S.fim&&!S.encerrado);
+    return `<button class="livro${S.lidos.includes(l.id)?" lido":""}${l.real?" real":""}${bloq?" bloq":""}" data-l="${l.id}"><strong>${l.t}</strong><small>${l.s}</small>${S.lidos.includes(l.id)?"<small>lido</small>":""}</button>`;}).join("");
+  $("leitura").classList.add("oculto");
+};
+$("livros").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const l=LIVROS.find(x=>x.id===b.dataset.l);
+  if(l.acao==="desc"){pDesc=0;ir("descoberta");return;}
+  if(l.acao==="estado"){if(S.fim||S.encerrado)ir("estado");else toast("O estado da arte fica disponível ao final, depois da publicação do livro.");return;}
+  if(l.real&&!S.congresso&&!(S.livro&&S.livro.edicoes.length)){toast("Estes estudos ficam disponíveis depois do congresso ou da publicação do livro. Antes disso, eles revelariam as respostaso.");return;}
+  if(!S.lidos.includes(l.id)){S.lidos.push(l.id);salvar();}
+  const art=$("leitura");
+  art.innerHTML=`<h3>${l.t}</h3>`+(l.real?`<p class="sub" style="font-family:var(--sans)">As pesquisas que resolveram, ao longo de três décadas, as perguntas deste jogo.</p>`+REAIS.map(r=>`<div class="ref"><strong>${r[0]}</strong> · ${r[1]}<p>${r[2]}</p></div>`).join(""):l.txt.map(t=>`<p>${t}</p>`).join(""))+`<div class="acoes"><button class="btn" id="fecharLeitura">Fechar texto</button></div>`;
+  art.classList.remove("oculto");MONT.biblioteca2();art.scrollIntoView({behavior:reduz()?"auto":"smooth"});
+  $("fecharLeitura").addEventListener("click",()=>{art.classList.add("oculto");window.scrollTo(0,0);});
+});
+MONT.biblioteca2=()=>{$("livros").querySelectorAll("button").forEach(b=>{const id=b.dataset.l;if(S.lidos.includes(id)&&!b.classList.contains("lido")){b.classList.add("lido");}});};
+
+/* ---------- BASE ---------- */
+const ICON={
+ geleira:`<svg viewBox="0 0 100 60"><path d="M0 50 L25 18 L42 34 L60 8 L80 30 L100 20 L100 60 L0 60Z" fill="#6D808A"/><path d="M0 44 Q50 36 100 44 L100 60 L0 60Z" fill="#CFE3EA"/></svg>`,
+ bancada:`<svg viewBox="0 0 100 60"><rect x="8" y="38" width="84" height="8" fill="#6B4E33"/><use href="#i-machado" x="10" y="6" width="40" height="30"/><use href="#i-pele" x="52" y="10" width="40" height="26"/></svg>`,
+ micro:`<svg viewBox="0 0 100 60"><circle cx="50" cy="30" r="26" fill="#1E2A30"/><circle cx="42" cy="26" r="6" fill="#D9B45A"/><circle cx="60" cy="36" r="4" fill="#8FA1A8"/></svg>`,
+ datacao:`<svg viewBox="0 0 100 60"><path d="M36 6 L64 6 L52 30 L64 54 L36 54 L48 30Z" fill="#F4F8FA" stroke="#7FA7B5" stroke-width="2"/><path d="M40 10 L60 10 L51 26 L49 26Z" fill="#C9A15A"/><path d="M42 54 L50 42 L58 54Z" fill="#C9A15A"/></svg>`,
+ raio:`<svg viewBox="0 0 100 60"><rect width="100" height="60" rx="6" fill="#1E2A30"/><circle cx="50" cy="16" r="8" fill="none" stroke="#DDEFF5" stroke-width="2"/><path d="M50 24 L50 52 M38 30 L62 30 M40 38 L60 38" stroke="#DDEFF5" stroke-width="2"/></svg>`,
+ revista:`<svg viewBox="0 0 100 60"><rect x="28" y="4" width="44" height="52" rx="3" fill="#F4F8FA" stroke="#7FA7B5" stroke-width="2"/><path d="M34 14 L66 14 M34 22 L66 22 M34 30 L58 30 M34 38 L66 38" stroke="#7FA7B5" stroke-width="2"/></svg>`,
+ biblioteca:`<svg viewBox="0 0 100 60"><rect x="20" y="10" width="12" height="44" fill="#3E6E80"/><rect x="34" y="14" width="10" height="40" fill="#A5602A"/><rect x="46" y="8" width="14" height="46" fill="#6E7D45"/><rect x="62" y="16" width="10" height="38" fill="#7FA7B5"/><rect x="14" y="54" width="72" height="4" fill="#6B4E33"/></svg>`,
+ livro:`<svg viewBox="0 0 100 60"><path d="M50 14 Q34 6 16 10 L16 50 Q34 46 50 54 Q66 46 84 50 L84 10 Q66 6 50 14Z" fill="#F4F8FA" stroke="#A5602A" stroke-width="2.5"/><path d="M50 14 L50 54" stroke="#A5602A" stroke-width="2"/></svg>`,
+ congresso:`<svg viewBox="0 0 100 60"><rect x="20" y="30" width="60" height="24" fill="#6B4E33"/><circle cx="30" cy="20" r="6" fill="#7FA7B5"/><circle cx="50" cy="18" r="6" fill="#A5602A"/><circle cx="70" cy="20" r="6" fill="#7FA7B5"/></svg>`
+};
+MONT.base=()=>{
+  const nObj=S.gelo.filter(g=>g.o&&g.c===0).length, acc=S.artigos.filter(a=>a.res==="aceito"&&!a.ret).length;
+  const it=[
+    ["geleira","A geleira",S.horas>0?`${nObj}/5 objetos · ${S.horas} horas até o inverno`:`Local fechado pelo inverno · ${nObj}/5 objetos`],
+    ["bancada","Bancada de análise",`${S.exames.length} exames feitos`],
+    ["micro","Microscópio",S.fatos.includes("f_polen")?"Contagem registrada":`${S.micro.id.length} partículas identificadas`],
+    ["datacao","Datação por carbono-14",S.estimativa?"Estimativa registrada":`${S.medidas.length} amostras medidas`],
+    ["raio","Raio-x",S.raio?"Exame registrado":"Não examinado"],
+    ["revista","Revista científica",`${S.artigos.length} artigos · ${acc} aceitos · ${S.artigos.filter(a=>a.res==="revisoes"&&!a.ret&&!a.ref).length} com revisões pendentes`],
+    ["biblioteca","Biblioteca",`${(S.lidos||[]).length} de ${LIVROS.length-2} textos lidos`],
+    ["livro","Livro científico",S.fim?"Alta validade: investigação concluída":(S.livro&&S.livro.edicoes.length)?`${S.livro.edicoes.length}ª edição: ${S.livro.edicoes.at(-1).pct}% favoráveis`:"O estudo completo, para encerrar o caso"],
+    ["congresso","Congresso internacional",S.congresso?`Apresentado ${S.congresso} vez${S.congresso>1?"es":""}`:"Quando achar que está pronto"]
+  ];
+  $("mapa").innerHTML=it.map(([id,n,s])=>`<button class="est${id==="revista"||id==="livro"?" destaque":""}" data-ir="${id}">${ICON[id]}<strong>${n}</strong><small>${s}</small></button>`).join("");
+  $("resumoBase").textContent="Vá aonde quiser, na ordem que quiser. Publique quando achar que tem provas.";
+};
+
+/* ---------- GELEIRA ---------- */
+MONT.geleira=()=>{
+  $("gradeGelo").innerHTML=S.gelo.map((g,i)=>{
+    const vis=g.c===0&&g.o;
+    return `<button class="tile c${g.c}${g.c===1&&g.o?" sombra":""}${g.dano?" dano":""}" data-i="${i}" aria-label="Bloco ${i+1}, ${g.c===2?"com neve":g.c===1?"com gelo":g.o?F[g.o].n:"vazio"}">${vis?`<svg viewBox="0 0 100 60"><use href="#i-${g.o.replace("obj_","")}"/></svg>`:""}</button>`;}).join("");
+  $("horas").textContent=S.horas;$("nObj").textContent=S.gelo.filter(g=>g.o&&g.c===0).length;
+  $("ferrGelo").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===S.ferr));
+  if(S.horas<=0)$("laudoGelo").textContent="O inverno chegou e a neve fechou o local. O que não foi encontrado ficou para trás.";
+};
+$("ferrGelo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.ferr=b.dataset.f;salvar();MONT.geleira();});
+$("gradeGelo").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(S.horas<=0){toast("O local está fechado pelo inverno.");return;}
+  const g=S.gelo[+b.dataset.i];if(g.c===0){toast("Este bloco já foi escavado.");return;}
+  S.horas--;let msg="";
+  if(S.ferr==="picareta"){
+    g.c=0;
+    if(g.o&&Math.random()<.6){g.dano=true;S.danos.push(g.o);msg=`A picareta atingiu algo: ${F[g.o].n.toLowerCase()} danificado.`;}
+    else msg=g.o?`Encontrado: ${F[g.o].n.toLowerCase()}.`:"Só gelo.";
+  } else {
+    g.c--; if(g.c===1)msg=g.o?"Há uma sombra escura sob o gelo.":"Neve retirada. Nenhuma sombra.";
+    else msg=g.o?`Encontrado: ${F[g.o].n.toLowerCase()}.`:"Só gelo.";
+  }
+  if(g.c===0&&g.o&&!g.dano)registrar(g.o);
+  if(g.c===0&&g.o&&g.dano)registrar(g.o);
+  if(S.horas===0)msg+=" O inverno chegou: o local foi fechado.";
+  $("laudoGelo").textContent=msg;salvar();MONT.geleira();
+});
+
+/* ---------- BANCADA ---------- */
+const TOOLS=[
+ {id:"lupa",n:"Lupa",c:0,s:"observar forma e marcas"},
+ {id:"luz",n:"Luz invisível",c:2,s:"infravermelho e ultravioleta"},
+ {id:"quimica",n:"Química do metal",c:2,s:"composição de metais"},
+ {id:"digest",n:"Conteúdo digestivo",c:3,s:"DNA e restos de alimento"},
+ {id:"isotopo",n:"Isótopos",c:3,s:"marca química da água bebida"}
+];
+const MATS=[
+ {id:"machado",n:"Machado",i:"machado",precisa:"obj_machado"},
+ {id:"aljava",n:"Aljava",i:"aljava",precisa:"obj_aljava"},
+ {id:"arco",n:"Arco",i:"arco",precisa:"obj_arco"},
+ {id:"recipiente",n:"Recipiente",i:"recipiente",precisa:"obj_recipiente"},
+ {id:"roupas",n:"Roupas",i:"roupa",precisa:"obj_roupas"},
+ {id:"pele",n:"Pele das costas",i:"pele"},
+ {id:"mao",n:"Mão direita",i:"mao"},
+ {id:"estomago",n:"Estômago",i:"amostra"},
+ {id:"dente",n:"Dente e osso",i:"dente"}
+];
+const COMBO={
+ "machado:quimica":"f_cobre","aljava:lupa":"f_flechas","arco:lupa":"f_arco","recipiente:lupa":"f_brasas",
+ "pele:luz":"f_tatuagens","estomago:digest":"f_refeicao","dente:isotopo":"f_isotopos","mao:lupa":"f_mao"
+};
+const LUPA={machado:"Lâmina avermelhada, cabo de teixo. A lupa não diz de onde veio o metal.",roupas:"Couro costurado com tendões. Nada de tecido industrial.",pele:"Linhas escuras, difíceis de ver: a pele escureceu.",estomago:"Uma massa escura. A lupa não basta.",dente:"Um dente desgastado. Nada visível sobre a origem."};
+const FALHA={
+ luz:"A luz invisível revela marcas na superfície. Aqui não havia nada a revelar.",
+ quimica:"Este material não é metal. A análise não diz nada útil.",
+ digest:"Não há conteúdo digestivo aqui.",
+ isotopo:"Isótopos só contam a origem em dentes e ossos."
+};
+let ferr="lupa";
+MONT.bancada=()=>{
+  $("tools").innerHTML=TOOLS.map(t=>`<button data-t="${t.id}" aria-pressed="${ferr===t.id}"><strong>${t.n}</strong><small>${t.s}</small><small>${t.c?`custa ${t.c}`:"grátis"}</small></button>`).join("");
+  $("objs").innerHTML=MATS.map(m=>{
+    if(m.precisa&&!S.fatos.includes(m.precisa))return `<div class="ob" style="opacity:.35"><svg viewBox="0 0 100 60"><use href="#i-${m.i}"/></svg>${m.n}<br><small>não encontrado</small></div>`;
+    const dano=m.precisa&&S.danos.includes(m.precisa);
+    const n=S.exames.filter(x=>x.startsWith(m.id+":")).length;
+    return `<button class="ob${dano?" dano":""}" data-m="${m.id}"><svg viewBox="0 0 100 60"><use href="#i-${m.i}"/></svg>${m.n}${dano?"<br><small>danificado</small>":""}${n?`<span class="pt">${n}</span>`:""}</button>`;}).join("");
+};
+$("tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ferr=b.dataset.t;MONT.bancada();});
+$("objs").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const m=MATS.find(x=>x.id===b.dataset.m),t=TOOLS.find(x=>x.id===ferr),k=m.id+":"+ferr,res=COMBO[k];
+  if(S.exames.includes(k)){$("laudo").innerHTML=res?`<strong>${F[res].n}.</strong> ${F[res].d}`:"Este exame já foi feito.";return;}
+  const dano=m.precisa&&S.danos.includes(m.precisa);
+  if(!gastar(t.c))return;
+  S.exames.push(k);salvar();
+  if(res&&dano&&(m.id==="aljava"||m.id==="arco")){$("laudo").innerHTML=`<strong>Inconclusivo.</strong> O objeto foi quebrado na escavação e não dá para saber se estava pronto para uso.`;MONT.bancada();return;}
+  if(res){registrar(res);$("laudo").innerHTML=`<strong>${F[res].n}.</strong> ${F[res].d}`;}
+  else $("laudo").innerHTML=`<strong>${t.n} em ${m.n.toLowerCase()}:</strong> `+(ferr==="lupa"?(LUPA[m.id]||"Nada de especial."):(FALHA[ferr]||"Nada útil.")+(t.c?` Verba gasta: ${t.c}.`:""));
+  MONT.bancada();
+});
+
+/* ---------- MICROSCÓPIO ---------- */
+const POLEN={
+ ostria:{n:"Ostria",s:"árvore de vales baixos, floresce na primavera",svg:`<circle cx="50" cy="50" r="26" fill="#D9B45A"/><circle cx="50" cy="50" r="34" fill="none" stroke="#D9B45A" stroke-width="5" stroke-dasharray="3 6"/>`},
+ pinheiro:{n:"Pinheiro",s:"encostas médias, pólen no ar quase o ano todo",svg:`<ellipse cx="50" cy="50" rx="18" ry="14" fill="#C9A15A"/><circle cx="28" cy="46" r="14" fill="none" stroke="#C9A15A" stroke-width="5"/><circle cx="72" cy="46" r="14" fill="none" stroke="#C9A15A" stroke-width="5"/>`},
+ grama:{n:"Gramínea alpina",s:"prados de altitude, floresce no verão",svg:`<circle cx="50" cy="50" r="22" fill="#B8A06A"/><circle cx="50" cy="50" r="6" fill="#6B5A2E"/>`},
+ areia:{n:"Grão de areia",svg:`<path d="M22 60 L40 24 L72 30 L80 64 L50 80Z" fill="#8FA1A8"/>`},
+ fibra:{n:"Fibra de roupa",svg:`<path d="M10 70 Q40 20 90 40" stroke="#6E8791" stroke-width="7" fill="none" stroke-linecap="round"/>`},
+ poeira:{n:"Poeira",svg:`<circle cx="40" cy="50" r="12" fill="#5B6E76"/><circle cx="62" cy="40" r="8" fill="#5B6E76"/>`}
+};
+const PART=[["ostria",22,30],["ostria",60,20],["ostria",75,55],["ostria",40,70],["ostria",55,45],["ostria",30,50],
+ ["pinheiro",68,78],["pinheiro",20,70],["grama",82,35],
+ ["areia",45,25],["fibra",35,35],["poeira",60,62],["areia",78,70],["fibra",50,85],["poeira",15,45],["areia",88,52],["fibra",28,18],["poeira",48,56]];
+MONT.micro=()=>{
+  $("lamina").innerHTML=PART.map(([t,x,y],i)=>`<button data-i="${i}" style="left:${x}%;top:${y}%" class="${S.micro.id.includes(i)?"id":""}" data-r="${S.micro.id.includes(i)?POLEN[t].n:""}" aria-label="Partícula ${i+1}"><svg viewBox="0 0 100 100">${POLEN[t].svg}</svg></button>`).join("");
+  $("chave").innerHTML="<h3>Chave de identificação</h3>"+["ostria","pinheiro","grama"].map(k=>`<div><svg viewBox="0 0 100 100">${POLEN[k].svg}</svg><span><strong>${POLEN[k].n}</strong><br>${POLEN[k].s}</span></div>`).join("");
+  const c={ostria:0,pinheiro:0,grama:0};S.micro.id.forEach(i=>{const t=PART[i][0];if(c[t]!==undefined)c[t]++;});
+  $("contagem").innerHTML=`<span>Ostria <b>${c.ostria}</b></span><span>Pinheiro <b>${c.pinheiro}</b></span><span>Gramínea <b>${c.grama}</b></span><span class="sub">identificadas: ${S.micro.id.length} de ${PART.length}</span>`;
+};
+$("lamina").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;
+  if(!S.micro.id.includes(i)){S.micro.id.push(i);salvar();}toast(POLEN[PART[i][0]].n+".");MONT.micro();});
+$("registrarPolen").addEventListener("click",()=>{
+  const c={ostria:0,pinheiro:0,grama:0};S.micro.id.forEach(i=>{const t=PART[i][0];if(c[t]!==undefined)c[t]++;});
+  const tot=c.ostria+c.pinheiro+c.grama;
+  if(tot<3){toast("Identifique mais grãos de pólen antes de registrar.");return;}
+  F.f_polen.d=`Ostria ${c.ostria}, pinheiro ${c.pinheiro}, gramínea alpina ${c.grama} (grãos identificados).`;
+  S.polenTxt=F.f_polen.d;
+  if(!registrar("f_polen")){salvar();toast("Contagem atualizada no caderno.");}
+});
+
+/* ---------- DATAÇÃO ---------- */
+function posA(i){return [30+(i%10)*27,30+Math.floor(i/10)*27];}
+function grade(svg,vivos){let h=`<rect width="300" height="300" rx="14" fill="#1E2A30"/>`;
+  for(let i=0;i<100;i++){const [x,y]=posA(i),v=vivos.includes(i);h+=`<circle cx="${x}" cy="${y}" r="${v?9:4.5}" fill="${v?"#E7B04A":"#4A5A63"}"/>`;}svg.innerHTML=h;}
+function embaralha(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let demo={n:0,vivos:[...Array(100).keys()]};
+function desenharDemo(){grade($("gradeDemo"),demo.vivos);$("nDemo").textContent=demo.vivos.length;$("tDemo").textContent=fmt(demo.n*5730);}
+$("avancarDemo").addEventListener("click",()=>{if(demo.vivos.length<=1){toast("Quase nada resta. Recomece a demonstração.");return;}
+  demo.vivos=embaralha(demo.vivos).slice(0,Math.floor(demo.vivos.length/2));demo.n++;desenharDemo();});
+$("zerarDemo").addEventListener("click",()=>{demo={n:0,vivos:[...Array(100).keys()]};desenharDemo();});
+
+const AMOS=[
+ {id:"pele",n:"Pele do braço",f:"f_c14_pele",c:53,desc:"tecido do próprio corpo",corpo:[58,110]},
+ {id:"osso",n:"Fragmento de costela",f:"f_c14_osso",c:52,desc:"osso do próprio corpo",corpo:[100,105]},
+ {id:"musculo",n:"Músculo da coxa",f:"f_c14_musculo",c:53,desc:"tecido do próprio corpo",corpo:[87,200]},
+ {id:"capa",n:"Grama da capa",f:"f_c14_capa",c:53,desc:"fios secos e limpos",precisa:"obj_roupas"},
+ {id:"cabo",n:"Cabo do machado",f:"f_c14_cabo",c:54,desc:"madeira de teixo",precisa:"obj_machado"},
+ {id:"raiz",n:"Grama do fundo do gelo",f:"f_c14_raiz",c:73,desc:"com raízes verdes presas"}
+];
+function miniAm(a){
+  let h=`<svg viewBox="0 0 100 60"><rect width="100" height="60" rx="8" fill="#E8DFC8"/>`;
+  if(a.id==="osso")h+=`<path d="M20 36 Q50 16 80 32" stroke="#EDE6D6" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M20 36 Q50 16 80 32" stroke="#B8AE98" stroke-width="2" fill="none"/>`;
+  else if(a.id==="pele")h+=`<path d="M20 30 Q50 10 80 30 Q50 50 20 30Z" fill="#B89878"/>`;
+  else if(a.id==="musculo")h+=`<ellipse cx="50" cy="30" rx="30" ry="14" fill="#8C5A48"/><path d="M26 30 L74 30 M30 24 L70 24 M30 36 L70 36" stroke="#6E4436" stroke-width="1.5"/>`;
+  else if(a.id==="cabo")h+=`<rect x="14" y="25" width="72" height="10" rx="4" fill="#8A5A34"/>`;
+  else{for(let i=0;i<9;i++)h+=`<path d="M${14+i*8} 54 Q${20+i*8} 28 ${16+i*8} 8" stroke="#B89A5A" stroke-width="2.5" fill="none"/>`;
+    if(a.id==="raiz")h+=`<path d="M30 54 Q34 40 28 26 M52 54 Q60 42 54 30 M70 56 Q66 44 74 34" stroke="#4E8A3A" stroke-width="3.5" fill="none"/>`;}
+  return h+"</svg>";
+}
+let alvoSel=null;
+function montarAmos(){
+  $("pontosCorpo").innerHTML=AMOS.filter(a=>a.corpo).map(a=>`<g><circle cx="${a.corpo[0]}" cy="${a.corpo[1]}" r="9" fill="${S.medidas.includes(a.id)?"#6E7D45":"#A5602A"}" stroke="#fff" stroke-width="2"/></g>`).join("");
+  $("amos").innerHTML=AMOS.map(a=>{
+    if(a.precisa&&!S.fatos.includes(a.precisa))return `<div class="am" style="opacity:.4">${miniAm(a)}<strong>${a.n}</strong><small>objeto ainda não encontrado na geleira</small></div>`;
+    const med=S.medidas.includes(a.id);
+    return `<button class="am" data-a="${a.id}">${miniAm(a)}<strong>${a.n}</strong><small>${a.desc}</small>${med?`<b class="res">medida</b>`:`<small>medir: 2 de verba</small>`}</button>`;}).join("");
+  const med=AMOS.filter(a=>S.medidas.includes(a.id));
+  $("tabelaMed").innerHTML=med.length?`<table class="tab"><thead><tr><th>Amostra</th><th>Restam</th><th>Sua leitura</th><th></th></tr></thead><tbody>${med.map(a=>`<tr${alvoSel===a.id?' class="sel"':""}><td>${a.n}</td><td><b>${a.c}</b> de 100</td><td>${S.leituras[a.id]!=null?fmt(S.leituras[a.id])+" anos":"—"}</td><td><button class="btn mini" data-conv="${a.id}">${S.leituras[a.id]!=null?"refazer":"converter"}</button></td></tr>`).join("")}</tbody></table>`:'<p class="sub">Nenhuma amostra medida.</p>';
+  montarEstimativa();
+}
+$("amos").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=AMOS.find(x=>x.id===b.dataset.a);
+  if(S.medidas.includes(a.id)){toast(`${a.n}: restam ${a.c} de 100 átomos.`);return;}
+  if(!gastar(2))return;
+  const pr=$("processando");pr.classList.remove("oculto");let v=100;
+  const tick=()=>{pr.innerHTML=`<strong>Medindo ${a.n.toLowerCase()}...</strong> contando átomos: ${v}`;if(v>a.c){v-=reduz()?100:1;if(v<a.c)v=a.c;setTimeout(tick,reduz()?0:25);}
+    else{pr.innerHTML=`<strong>${a.n}:</strong> de cada 100 átomos de carbono-14 que havia em vida, restam <b>${a.c}</b>.`;S.medidas.push(a.id);salvar();registrar(a.f);alvoSel=a.id;montarAmos();abrirConversor();}};
+  tick();});
+$("tabelaMed").addEventListener("click",e=>{const b=e.target.closest("[data-conv]");if(!b)return;alvoSel=b.dataset.conv;montarAmos();abrirConversor();});
+function abrirConversor(){const a=AMOS.find(x=>x.id===alvoSel);if(!a)return;$("conversor").classList.remove("oculto");$("alvo").textContent=a.c;atualRegua();}
+function atualRegua(){const t=+$("regua").value,f=Math.pow(.5,t/5730),pct=Math.round(f*100);
+  $("rAnos").textContent=fmt(t);$("agora").textContent=pct;
+  const hc=70*f,hb=70*(1-f);$("aCima").setAttribute("y",82-hc);$("aCima").setAttribute("height",hc);$("aBaixo").setAttribute("y",158-hb);$("aBaixo").setAttribute("height",hb);
+  const a=AMOS.find(x=>x.id===alvoSel);$("agora").style.color=a&&pct===a.c?"var(--liquen)":"var(--glaciar-e)";}
+$("regua").addEventListener("input",atualRegua);
+$("anotar").addEventListener("click",()=>{if(!alvoSel)return;const a=AMOS.find(x=>x.id===alvoSel);S.leituras[a.id]=+$("regua").value;
+  if(!S.usar.includes(a.id))S.usar.push(a.id);salvar();toast(`Anotado: ${a.n.toLowerCase()}, ${fmt(S.leituras[a.id])} anos.`);montarAmos();});
+function mediaLeituras(){const l=S.usar.filter(id=>S.leituras[id]!=null).map(id=>S.leituras[id]);return l.length?l.reduce((x,y)=>x+y,0)/l.length:null;}
+function montarEstimativa(){
+  const an=AMOS.filter(a=>S.leituras[a.id]!=null);
+  $("escolhaLeituras").innerHTML=an.length?`<div class="evs">${an.map(a=>`<label><input type="checkbox" data-u="${a.id}" ${S.usar.includes(a.id)?"checked":""}><span>${a.n}: <b>${fmt(S.leituras[a.id])} anos</b></span></label>`).join("")}</div>`:'<p class="sub">Anote ao menos uma leitura.</p>';
+  const m=mediaLeituras();$("media").textContent=m==null?"—":`cerca de ${fmt(Math.round(m/50)*50)} anos`;
+  $("btnOsteo").style.display=S.osteo?"none":"";
+  $("resOsteo").textContent=S.osteo?F.f_osteo.d:"";
+  desenharVida();
+}
+$("escolhaLeituras").addEventListener("change",e=>{const c=e.target.closest("[data-u]");if(!c)return;const id=c.dataset.u;
+  S.usar=c.checked?[...new Set([...S.usar,id])]:S.usar.filter(x=>x!==id);salvar();montarEstimativa();});
+$("btnOsteo").addEventListener("click",()=>{if(!gastar(1))return;S.osteo=true;salvar();registrar("f_osteo");montarEstimativa();});
+const ANO=2026;
+const anoTxt=a=>a<=0?`${fmt(1-a)} a.C.`:`${fmt(a)} d.C.`;
+$("registrarEst").addEventListener("click",()=>{
+  const m=mediaLeituras();if(m==null){toast("Anote e selecione ao menos uma leitura.");return;}
+  const anos=Math.round(m/50)*50;S.estimativa={anos,idade:S.osteo?45:null};
+  F.f_estimativa.d=`Minha estimativa: morreu há cerca de ${fmt(anos)} anos, por volta de ${anoTxt(ANO-anos)}${S.osteo?`; tinha cerca de 45 anos, então nasceu por volta de ${anoTxt(ANO-anos-45)}`:""}.`;
+  S.estTxt=F.f_estimativa.d;
+  if(!registrar("f_estimativa")){salvar();toast("Estimativa atualizada no caderno.");}else toast("Estimativa registrada no caderno. Ela pode ser usada em artigos.");
+  montarEstimativa();
+});
+const MARCOS=[[-3200,"Primeira escrita, na Mesopotâmia"],[-2560,"Pirâmide de Quéops, no Egito"],[-753,"Fundação de Roma"],[1,"Início da era cristã"],[1500,"Chegada dos portugueses ao Brasil"],[1991,"Descoberta de Ötzi"]];
+function desenharVida(){
+  if(!S.estimativa){$("linhaVida").innerHTML="";return;}
+  const {anos,idade}=S.estimativa,morte=ANO-anos,nasc=idade?morte-idade:null;
+  const min=Math.min(-6000,morte-500),max=2100,X=a=>20+(a-min)/(max-min)*560;
+  let s=`<svg viewBox="0 0 600 170" class="linha-svg" role="img" aria-label="Linha do tempo com a estimativa"><line x1="20" y1="90" x2="580" y2="90" stroke="#7FA7B5" stroke-width="3"/>`;
+  MARCOS.forEach(([a,t],i)=>{const x=X(a),up=i%2===0;s+=`<line x1="${x}" y1="84" x2="${x}" y2="96" stroke="#4A5A63" stroke-width="2"/><text x="${x}" y="${up?68:120}" text-anchor="middle" font-size="11" font-family="Atkinson Hyperlegible,sans-serif" fill="currentColor">${t}</text><text x="${x}" y="${up?54:134}" text-anchor="middle" font-size="10" font-family="Atkinson Hyperlegible,sans-serif" fill="#7A8A92">${anoTxt(a)}</text>`;});
+  const xm=X(morte);s+=`<circle cx="${xm}" cy="90" r="9" fill="#A5602A"/><text x="${xm}" y="160" text-anchor="middle" font-size="12" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" fill="#A5602A">Ötzi: ${anoTxt(morte)}</text></svg>`;
+  $("linhaVida").innerHTML=`<p style="margin-top:1rem"><strong>Sua conclusão:</strong> ${idade?`Ötzi nasceu por volta de ${anoTxt(nasc)} e morreu por volta de ${anoTxt(morte)}, com cerca de ${idade} anos.`:`Ötzi morreu por volta de ${anoTxt(morte)}. A idade ao morrer ainda não foi examinada.`}</p><div style="overflow-x:auto">${s}</div>`;
+}
+MONT.datacao=()=>{desenharDemo();montarAmos();if(alvoSel)abrirConversor();};
+
+/* ---------- RAIO-X ---------- */
+$("scan").addEventListener("input",()=>{
+  const x=+$("scan").value;$("faixaRect").setAttribute("x",x);$("faixaBorda").setAttribute("x",x);
+  const achou=x>105&&x<175;
+  $("laudoRaio").textContent=achou?"Há algo denso e pontudo no ombro esquerdo, junto a uma artéria.":S.raio?"Ponta de flecha registrada.":"Ossos e costelas. Nada de diferente aqui.";
+  $("regRaio").classList.toggle("oculto",!achou||S.raio);
+});
+$("regRaio").addEventListener("click",()=>{S.raio=true;salvar();registrar("f_flecha");$("regRaio").classList.add("oculto");});
+MONT.raio=()=>{$("regRaio").classList.add("oculto");};
+
+/* ---------- REVISTA ---------- */
+let rev={tema:null,tese:null,resp:null};
+const REV=[{n:"Profa. Helga Brandt",e:"arqueóloga"},{n:"Dr. Marco Rossi",e:"químico de datação"},{n:"Dra. Ana Lindqvist",e:"editora da revista"}];
+const COMO={
+ f_c14_capa:"Laboratório de datação: meça outra amostra.",f_c14_osso:"Laboratório de datação: meça uma amostra do corpo, como a costela.",
+ f_c14_pele:"Laboratório de datação: meça uma amostra do corpo, como a pele.",f_c14_musculo:"Laboratório de datação: meça uma amostra do corpo, como o músculo.",
+ f_c14_cabo:"Laboratório de datação: meça a madeira de um objeto.",
+ f_estimativa:"Laboratório de datação: converta as medições em anos e registre sua estimativa.",
+ f_osteo:"Laboratório de datação: faça o exame do esqueleto e dos dentes.",
+ f_flecha:"Raio-x: examine o corpo inteiro, de um lado ao outro.",
+ f_mao:"Bancada: observe as mãos de perto.",
+ f_flechas:"Bancada: examine as armas com atenção. Antes, é preciso encontrá-las na geleira.",
+ f_arco:"Bancada: examine as armas com atenção. Antes, é preciso encontrá-las na geleira.",
+ f_isotopos:"Bancada: dentes e ossos guardam a marca química do lugar onde a pessoa viveu. Leia a biblioteca sobre isótopos.",
+ f_polen:"Microscópio: identifique os grãos de pólen do intestino e registre a contagem.",
+ f_tatuagens:"Bancada: as marcas da pele precisam de um exame que revele o que o olho não vê.",
+ f_cobre:"Bancada: descubra de onde veio o metal do machado.",
+ f_refeicao:"Bancada: analise o que havia no estômago.",
+ f_local:"Já está no caderno."
+};
+const SC={aceito:10,revisoes:3,rejeitado:-8};
+const nomes=l=>l.map(id=>F[id].n.toLowerCase()).join("; ");
+function descF(id){return id==="f_polen"?(S.polenTxt||F.f_polen.d):id==="f_estimativa"?(S.estTxt||F[id].d):F[id].d;}
+function comoObter(T,sel){
+  const falt=[...new Set(T.apoio.filter(x=>!F[x].cont&&!sel.includes(x)))];
+  const noCad=falt.filter(x=>S.fatos.includes(x)),fora=falt.filter(x=>!S.fatos.includes(x));
+  const s=[];
+  if(noCad.length)s.push(`Você já tem no caderno algo que pode ajudar: ${nomes(noCad)}. Inclua no artigo.`);
+  [...new Set(fora.map(x=>COMO[x]))].slice(0,2).forEach(c=>s.push(c));
+  if(!s.length)s.push("Nenhum exame conhecido sustenta esta tese. Talvez seja hora de revê-la.");
+  return s;
+}
+function avaliar(tm,ts,sel){
+  const T0=tese(tm,ts),found=S.fatos,T={...T0,apoio:[...T0.apoio],contra:[...T0.contra]};
+  if(tm==="idade"&&S.estimativa&&found.includes("f_estimativa")){const a=S.estimativa.anos;
+    const sup=a<200?"dec":a<4000?"t2600":a<9000?"t5300":"t11000";
+    if(ts===sup){T.apoio.push("f_estimativa");T.contra=T.contra.filter(x=>!(sup==="t2600"&&x==="f_c14_raiz"));}else T.contra.push("f_estimativa");}
+  if(tm==="idade"&&ts==="t5300"&&S.estimativa&&S.estimativa.idade)T.apoio.push("f_osteo");
+  const contraSel=sel.filter(x=>T.contra.includes(x)),contraOmit=found.filter(x=>T.contra.includes(x)&&!sel.includes(x));
+  const apoio=sel.filter(x=>T.apoio.includes(x)&&!F[x].cont),contest=sel.filter(x=>F[x].cont),irrel=sel.filter(x=>!T.apoio.includes(x)&&!T.contra.includes(x));
+  const medida=l=>l.some(x=>x.startsWith("f_c14")||x==="f_estimativa");
+  const p=[];
+  if(contraSel.length||contraOmit.length){
+    const c=contraSel.length?contraSel:contraOmit;
+    const s=[contraSel.length?`Retire do artigo, ou reveja a tese: ${nomes(c)} aponta em outra direção.`:`Uma prova contrária não pode ser deixada de fora. Reveja a tese, ou mostre que essa prova tem algum problema.`];
+    if(c.includes("f_estimativa"))s.push("Laboratório de datação: confira suas conversões e quais leituras entraram na média.");
+    if(medida(c)&&!c.includes("f_estimativa"))s.push("Se a divergência vem de uma medição, verifique se alguma amostra pode estar contaminada. Biblioteca: Amostras contaminadas.");
+    p.push({v:"no",t:contraSel.length?`O próprio artigo cita ${nomes(c)}, e isso contradiz a tese.`:`O autor já registrou ${nomes(c)} e deixou isso de fora. Essa evidência contradiz a tese.`,s});
+  } else p.push({v:"ok",t:"Nenhuma evidência conhecida contradiz a tese até o momento."});
+  if(apoio.length===0)p.push({v:"no",t:"Nenhuma das evidências apresentadas sustenta diretamente a tese. É uma opinião, não um resultado.",s:comoObter(T,sel)});
+  else if(apoio.length<T.precisa)p.push({v:"mid",t:`Há um indício (${nomes(apoio)}), mas um resultado isolado pode ser erro. Falta${T.precisa-apoio.length>1?"m":""} ${T.precisa-apoio.length} evidência${T.precisa-apoio.length>1?"s":""} independente${T.precisa-apoio.length>1?"s":""} que aponte${T.precisa-apoio.length>1?"m":""} na mesma direção.`,s:comoObter(T,sel)});
+  else p.push({v:"ok",t:`As evidências se confirmam entre si: ${nomes(apoio)}.`});
+  if(contest.length)p.push({v:"mid",t:"O artigo usa um resultado que nenhuma outra equipe conseguiu repetir. Ele não pode ter o mesmo peso dos demais.",s:["Retire o resultado não confirmado. Se a tese depender dele, sustente-a com outras provas."]});
+  else if(irrel.length)p.push({v:"mid",t:`Algumas evidências não têm relação com a tese: ${nomes(irrel)}. Isso enfraquece o texto.`,s:[`Retire do artigo: ${nomes(irrel)}.`]});
+  else p.push({v:"ok",t:"O artigo é objetivo e usa apenas evidências relacionadas à tese."});
+  const n=p.filter(x=>x.v==="no").length,res=p[0].v==="no"||n>=2?"rejeitado":p.every(x=>x.v==="ok")?"aceito":"revisoes";
+  return {p,res};
+}
+const ROT={aceito:["ok","Aceito"],revisoes:["mid","Aceito com revisões"],rejeitado:["no","Rejeitado"]};
+const VROT={ok:"favorável",mid:"com ressalvas",no:"contrário"};
+function htmlPareceres(p){return p.map((x,i)=>`<div class="parecer"><div class="quem"><span>${REV[i].n}, ${REV[i].e}</span><span class="selo ${x.v}">${VROT[x.v]}</span></div><p>${x.t}</p>${x.s?`<div class="sugestao"><strong>O que fazer:</strong><ul>${x.s.map(s=>`<li>${s}</li>`).join("")}</ul></div>`:""}</div>`).join("");}
+
+MONT.revista=()=>{
+  const r=rev.resp!=null?S.artigos[rev.resp]:null;
+  $("pResp").classList.toggle("oculto",!r);
+  $("pTema").classList.toggle("oculto",!!r);
+  if(r){$("pResp").innerHTML=`<h3>Respondendo aos pareceres</h3><p><strong>${tese(r.tema,r.tese).t}</strong> <span class="selo ${ROT[r.res][0]}">${ROT[r.res][1]}</span> <span class="sub">versão ${r.v}</span></p><details><summary style="cursor:pointer">Ver as ressalvas da versão anterior</summary>${htmlPareceres(r.p)}</details><p class="sub" style="margin-top:.6rem">A tese não muda na resposta. Ajuste as evidências: inclua o que você investigou depois e retire o que foi criticado. Para defender outra tese, escreva um artigo novo.</p><div class="acoes"><button class="btn" id="cancelarResp">Desistir da resposta</button></div>`;
+    $("cancelarResp").addEventListener("click",()=>{rev={tema:null,tese:null,resp:null};$("pareceres").innerHTML="";MONT.revista();});}
+  $("temas").innerHTML=TEMAS.map(t=>`<button data-tm="${t.id}" aria-pressed="${rev.tema===t.id}">${t.n}</button>`).join("");
+  $("pTese").classList.toggle("oculto",!rev.tema||!!r);$("pEvs").classList.toggle("oculto",!rev.tese);
+  if(rev.tema)$("teses").innerHTML=TEMAS.find(t=>t.id===rev.tema).teses.map(s=>`<button data-ts="${s.id}" aria-pressed="${rev.tese===s.id}">${s.t}</button>`).join("");
+  const marcados=r?r.evs:[];
+  if(rev.tese)$("evs").innerHTML=S.fatos.map(id=>`<label><input type="checkbox" value="${id}" ${marcados.includes(id)?"checked":""}><span><strong>${F[id].n}</strong>${F[id].cont?'<span class="selo cont">não confirmado</span>':""}${r&&!r.evsAll.includes(id)?'<span class="selo ok">novo no caderno</span>':""}<br><small class="sub">${descF(id)}</small></span></label>`).join("");
+  $("submeter").textContent=r?"Enviar a versão revisada":"Submeter à revista";
+  listaArtigos();
+};
+$("temas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;rev={tema:b.dataset.tm,tese:null,resp:null};$("pareceres").innerHTML="";MONT.revista();});
+$("teses").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;rev.tese=b.dataset.ts;MONT.revista();});
+$("submeter").addEventListener("click",()=>{
+  const sel=[...document.querySelectorAll("#evs input:checked")].map(i=>i.value);
+  if(!sel.length){$("erroRev").textContent="Selecione ao menos uma evidência.";return;}
+  $("erroRev").textContent="";
+  const {p,res}=avaliar(rev.tema,rev.tese,sel);
+  let dc,idx,a;
+  if(rev.resp!=null){
+    idx=rev.resp;a=S.artigos[idx];const antes=a.res;
+    dc=(antes==="rejeitado"&&res==="rejeitado")?-4:SC[res]-SC[antes];
+    a.hist.push({v:a.v,res:antes});a.v++;a.res=res;a.p=p;a.evs=sel;a.evsAll=[...S.fatos];
+  } else {
+    dc=SC[res];a={tema:rev.tema,tese:rev.tese,evs:sel,evsAll:[...S.fatos],res,p,v:1,hist:[],ret:false,ref:false,bolsa:false};S.artigos.push(a);idx=S.artigos.length-1;
+  }
+  let extra="";
+  if(res==="aceito"&&!a.bolsa){a.bolsa=true;S.verba+=3;extra=" · bolsa de pesquisa: +3 de verba";hud();pulso("chipVerba");}
+  mudarCred(dc);salvar();
+  $("pareceres").innerHTML=`<div class="painel"><h3>${a.v>1?`Versão ${a.v} · `:""}Decisão: <span class="selo ${ROT[res][0]}">${ROT[res][1]}</span></h3>
+    <p class="sub">Credibilidade ${dc>0?"+":""}${dc}${extra}</p>${htmlPareceres(p)}
+    ${res!=="aceito"?`<p class="sub">Investigue o que os pareceristas pediram e depois responda com uma versão revisada.</p><div class="acoes"><button class="btn principal" data-responder="${idx}">Responder aos pareceres</button></div>`:""}</div>`;
+  rev={tema:null,tese:null,resp:null};MONT.revista();$("pareceres").scrollIntoView({behavior:reduz()?"auto":"smooth"});
+});
+function responder(i){const a=S.artigos[i];rev={tema:a.tema,tese:a.tese,resp:i};$("pareceres").innerHTML="";if(S.tela!=="revista")ir("revista");else MONT.revista();$("pResp").scrollIntoView({behavior:reduz()?"auto":"smooth"});}
+$("pareceres").addEventListener("click",e=>{const b=e.target.closest("[data-responder]");if(b)responder(+b.dataset.responder);});
+let abertos=new Set();
+function listaArtigos(){
+  if(!S.artigos.length){$("listaArtigos").innerHTML='<p class="sub">Nenhum artigo publicado.</p>';return;}
+  $("listaArtigos").innerHTML=S.artigos.map((a,i)=>{const T=tese(a.tema,a.tese),ativo=!a.ret&&!a.ref;
+    const st=a.ref?'<span class="selo no">refutado no congresso</span>':a.ret?'<span class="selo ret">retratado</span>':`<span class="selo ${ROT[a.res][0]}">${ROT[a.res][1]}</span>`;
+    const bt=[`<button class="btn" data-ver="${i}">${abertos.has(i)?"Ocultar pareceres":"Ver pareceres"}</button>`];
+    if(ativo&&a.res!=="aceito")bt.push(`<button class="btn principal" data-responder="${i}">Responder aos pareceres</button>`);
+    if(ativo&&a.res!=="rejeitado")bt.push(`<button class="btn" data-ret="${i}">Retratar</button>`);
+    return `<div class="artigo"><div style="flex:1;min-width:200px"><span>${T.t} ${st}</span><br><small class="sub">versão ${a.v}${a.hist.length?" · antes: "+a.hist.map(h=>ROT[h.res][1].toLowerCase()).join(" → "):""}</small></div><div class="acoes" style="margin:0">${bt.join("")}</div>${abertos.has(i)?`<div style="flex-basis:100%">${htmlPareceres(a.p)}</div>`:""}</div>`;}).join("")
+   +`<p class="sub" style="margin-top:.6rem">No congresso você defende os artigos aceitos e os aceitos com revisões. A agência europeia de pesquisa só considera os aceitos sem ressalvas.</p>`;
+}
+$("listaArtigos").addEventListener("click",e=>{
+  const v=e.target.closest("[data-ver]");if(v){const i=+v.dataset.ver;abertos.has(i)?abertos.delete(i):abertos.add(i);listaArtigos();return;}
+  const r=e.target.closest("[data-responder]");if(r){responder(+r.dataset.responder);return;}
+  const b=e.target.closest("[data-ret]");if(!b)return;
+  const i=+b.dataset.ret;
+  perguntar("Retratar este artigo? Você admite publicamente que ele não se sustenta. Custa 4 de credibilidade, mas evita que ele seja refutado no congresso.","Retratar",()=>{S.artigos[i].ret=true;mudarCred(-4);listaArtigos();toast("Artigo retratado. Credibilidade −4.");});});
+
+/* ---------- CONGRESSO ---------- */
+MONT.congresso=()=>{
+  const pub=S.artigos.filter(a=>a.res!=="rejeitado"&&!a.ret&&!a.ref);
+  $("preCongresso").innerHTML=pub.length?`<h3>Você vai defender ${pub.length} artigo${pub.length>1?"s":""}</h3>${pub.map(a=>`<div class="item">${tese(a.tema,a.tese).t}</div>`).join("")}<p class="sub" style="margin-top:.6rem">Se ainda tiver dúvidas sobre algum, dá para voltar e investigar mais, ou retratá-lo na revista.</p>`
+    :`<p>Você ainda não tem artigos publicados. Chegar ao congresso sem publicações não convence ninguém.</p>`;
+  $("resCongresso").innerHTML="";
+};
+$("apresentar").addEventListener("click",()=>{
+  const pub=S.artigos.filter(a=>a.res!=="rejeitado"&&!a.ret&&!a.ref);
+  S.congresso++;
+  const certos=[],errados=[];pub.forEach(a=>(tese(a.tema,a.tese).certa?certos:errados).push(a));
+  errados.forEach(a=>a.ref=true);
+  const delta=certos.length*5-errados.length*20-(pub.length?0:10);
+  mudarCred(delta);
+  const temas=new Set(S.artigos.filter(a=>!a.ret&&!a.ref&&a.res!=="rejeitado"&&tese(a.tema,a.tese).certa).map(a=>a.tema));
+  const faltam=TEMAS.filter(t=>!temas.has(t.id)).map(t=>t.n.toLowerCase());
+  let nivel,txt;
+  if(S.cred>=70&&faltam.length===0){nivel="Consagração";txt="Suas conclusões resistiram a todas as provas apresentadas. Seu trabalho vira referência sobre Ötzi.";}
+  else if(S.cred>=40){nivel="Reconhecimento parcial";txt="A comunidade reconhece parte do seu trabalho"+(faltam.length?`, mas ainda faltam conclusões aceitas sobre: ${faltam.join(", ")}.`:".");}
+  else{nivel="Desacreditado";txt="A comunidade científica não confia mais nos seus resultados. Suas próximas publicações serão recebidas com desconfiança.";}
+  let h=`<div class="painel"><p class="sub">Resultado do congresso</p><p class="veredito-final">${nivel}</p><p>${txt}</p><p class="sub">Credibilidade ${delta>=0?"+":""}${delta} · agora ${S.cred}</p></div>`;
+  if(errados.length)h+=`<h3>Artigos refutados por outras equipes</h3>`+errados.map(a=>{const T=tese(a.tema,a.tese);return `<div class="parecer"><div class="quem"><span>${T.t}</span><span class="selo no">refutado</span></div><p>${T.verdade}</p></div>`;}).join("");
+  if(certos.length)h+=`<h3>Artigos confirmados</h3>`+certos.map(a=>`<div class="parecer"><div class="quem"><span>${tese(a.tema,a.tese).t}</span><span class="selo ok">confirmado</span></div></div>`).join("");
+  if(nivel!=="Consagração")h+=`<div class="painel"><p><strong>A investigação pode continuar.</strong> Volte à base, reúna novas provas e publique de novo. ${nivel==="Desacreditado"?"Para recomeçar a reconstruir sua reputação, sua credibilidade volta a 30.":""}</p><div class="acoes"><button class="btn principal" id="retomar">Retomar a investigação</button></div></div>`;
+  else h+=`<div class="acoes"><button class="btn principal" id="verMem2">Ver os últimos dias de Ötzi</button></div>`;
+  $("resCongresso").innerHTML=h;salvar();
+  const r=$("retomar");if(r)r.addEventListener("click",()=>{if(S.cred<30){S.cred=30;hud();}S.verba+=4;salvar();hud();toast("Nova verba de pesquisa: +4.");ir("base");});
+  const m=$("verMem2");if(m)m.addEventListener("click",abrirMem);
+  $("preCongresso").innerHTML="";
+});
+
+/* ---------- LIVRO CIENTÍFICO ---------- */
+const NCOM=40;
+function capVazio(){const c={};TEMAS.forEach(t=>c[t.id]={tese:null,evs:[]});return c;}
+function garantirLivro(){if(!S.livro)S.livro={cap:capVazio(),edicoes:[]};}
+MONT.livro=()=>{
+  garantirLivro();const L=S.livro;
+  $("edicoes").innerHTML=L.edicoes.length?`<div class="painel"><strong>Edições anteriores</strong>${L.edicoes.map((e,i)=>`<div class="item">${i+1}ª edição · ${e.pct}% de pareceres favoráveis · ${e.nivel}</div>`).join("")}</div>`:"";
+  $("capitulos").innerHTML=TEMAS.map((t,k)=>{const c=L.cap[t.id],art=S.artigos.filter(a=>a.tema===t.id&&!a.ret&&!a.ref&&a.res!=="rejeitado");
+    return `<details class="painel cap" ${!c.tese?"open":""}><summary><strong>Capítulo ${k+1}. ${t.n}</strong> <span class="sub">${c.tese?tese(t.id,c.tese).t+` · ${c.evs.length} evidência${c.evs.length!==1?"s":""}`:"vazio"}</span></summary>
+      ${art.length?`<div class="acoes" style="margin-top:.6rem">${art.map(a=>`<button class="btn" data-imp="${t.id}:${S.artigos.indexOf(a)}">Usar o artigo "${tese(a.tema,a.tese).t}"</button>`).join("")}</div>`:""}
+      <p style="margin:.7rem 0 .3rem"><strong>Tese do capítulo</strong></p>
+      <div class="escolhas">${t.teses.map(s=>`<button data-cap="${t.id}" data-ts="${s.id}" aria-pressed="${c.tese===s.id}">${s.t}</button>`).join("")}</div>
+      ${c.tese?`<p style="margin:.7rem 0 .3rem"><strong>Evidências</strong></p><div class="evs">${S.fatos.map(id=>`<label><input type="checkbox" data-capev="${t.id}" value="${id}" ${c.evs.includes(id)?"checked":""}><span><strong>${F[id].n}</strong>${F[id].cont?'<span class="selo cont">não confirmado</span>':""}<br><small class="sub">${descF(id)}</small></span></label>`).join("")}</div>`:""}
+    </details>`;}).join("");
+};
+$("capitulos").addEventListener("click",e=>{
+  const imp=e.target.closest("[data-imp]");
+  if(imp){const [tm,i]=imp.dataset.imp.split(":");const a=S.artigos[+i];S.livro.cap[tm]={tese:a.tese,evs:[...a.evs]};salvar();MONT.livro();toast("Artigo incorporado ao capítulo.");return;}
+  const b=e.target.closest("[data-cap]");if(!b)return;
+  const c=S.livro.cap[b.dataset.cap];if(c.tese!==b.dataset.ts){c.tese=b.dataset.ts;c.evs=[];}salvar();MONT.livro();
+  const d=$("capitulos").querySelectorAll("details")[TEMAS.findIndex(t=>t.id===b.dataset.cap)];if(d)d.open=true;
+});
+$("capitulos").addEventListener("change",e=>{const c=e.target.closest("[data-capev]");if(!c)return;const cap=S.livro.cap[c.dataset.capev];
+  cap.evs=c.checked?[...new Set([...cap.evs,c.value])]:cap.evs.filter(x=>x!==c.value);salvar();
+  const s=c.closest("details").querySelector("summary .sub");const T=TEMAS.find(t=>t.id===c.dataset.capev);s.textContent=`${tese(T.id,cap.tese).t} · ${cap.evs.length} evidência${cap.evs.length!==1?"s":""}`;});
+
+function avaliarCap(tm){
+  const c=S.livro.cap[tm],T0=c.tese?tese(tm,c.tese):null,falhas=[];
+  if(!T0)return {nota:0,falhas:[{g:10,t:`O capítulo "${TEMAS.find(t=>t.id===tm).n}" está vazio. O estudo não responde a essa pergunta.`,s:"Investigue o tema, publique um artigo e incorpore-o ao livro."}]};
+  const T={...T0,apoio:[...T0.apoio],contra:[...T0.contra]};
+  if(tm==="idade"&&S.estimativa&&c.evs.includes("f_estimativa")){const a=S.estimativa.anos,sup=a<200?"dec":a<4000?"t2600":a<9000?"t5300":"t11000";if(sup===c.tese)T.apoio.push("f_estimativa");else T.contra.push("f_estimativa");}
+  if(tm==="idade"&&c.tese==="t5300"&&S.osteo)T.apoio.push("f_osteo");
+  const sel=c.evs,apoio=sel.filter(x=>T.apoio.includes(x)&&!F[x].cont),contest=sel.filter(x=>F[x].cont),irrel=sel.filter(x=>!T.apoio.includes(x)&&!T.contra.includes(x));
+  const contraSel=sel.filter(x=>T.contra.includes(x)),contraOmit=S.fatos.filter(x=>T.contra.includes(x)&&!sel.includes(x)),contraMundo=T0.contra.filter(x=>!S.fatos.includes(x));
+  let nota;
+  if(T0.certa){
+    nota=55+Math.min(1,apoio.length/T0.precisa)*35+(apoio.length>T0.precisa?10:0);
+    if(apoio.length===0)falhas.push({g:8,t:`"${T0.t}": a tese está sem nenhuma evidência que a sustente diretamente.`,s:comoObter(T,sel)[0]});
+    else if(apoio.length<T0.precisa)falhas.push({g:5,t:`"${T0.t}": a tese se apoia numa evidência isolada (${nomes(apoio)}).`,s:comoObter(T,sel)[0]});
+  } else {
+    nota=10+Math.min(apoio.length,1)*10;
+    const onde=contraMundo.length?`Outras equipes a contestam com exames que você não fez: ${[...new Set(contraMundo.map(x=>(COMO[x]||"").split(":")[0]).filter(Boolean))].join(", ").toLowerCase()}.`:`Provas do seu próprio caderno a contradizem: ${nomes([...contraSel,...contraOmit])}.`;
+    falhas.push({g:10,t:`"${T0.t}": a comunidade não aceita esta tese. ${onde}`,s:"Reveja a tese à luz dessas provas."});
+  }
+  if(T0.certa&&(contraSel.length||contraOmit.length)){nota-=15;falhas.push({g:6,t:`"${T0.t}": o capítulo não explica ${nomes([...contraSel,...contraOmit])}, que aponta em outra direção.`,s:"Mostre por que essa prova é problemática ou deixe de considerá-la com justificativa, por exemplo, uma amostra contaminada."});}
+  if(contest.length){nota-=10;falhas.push({g:4,t:`"${T0.t}": o capítulo usa um resultado que nunca foi confirmado.`,s:"Retire o resultado não confirmado."});}
+  if(irrel.length){nota-=Math.min(12,irrel.length*4);falhas.push({g:2,t:`"${T0.t}": evidências sem relação com a tese (${nomes(irrel)}).`,s:"Retire as evidências irrelevantes."});}
+  if(T0.certa&&S.artigos.some(a=>a.tema===tm&&a.tese===c.tese&&a.res==="aceito"&&!a.ret&&!a.ref))nota+=5;
+  return {nota:Math.max(0,Math.min(100,nota)),falhas};
+}
+const NIVEIS=[[90,"Alta validade científica","O estudo resiste a todas as críticas relevantes. Ele se torna a referência sobre Ötzi."],
+ [75,"Boa validade científica","A comunidade reconhece a solidez do estudo. Restam pontos a reforçar."],
+ [50,"Validade parcial","Parte das conclusões convence, mas há lacunas importantes."],
+ [0,"Estudo incompleto","Com menos da metade de pareceres favoráveis, o trabalho não obtém validação científica."]];
+$("publicarLivro").addEventListener("click",()=>{
+  garantirLivro();const vazios=TEMAS.filter(t=>!S.livro.cap[t.id].tese).length;
+  perguntar(vazios?`O livro tem ${vazios} capítulo${vazios>1?"s":""} vazio${vazios>1?"s":""}. Publicar mesmo assim?`:"Publicar o estudo completo? A comunidade científica vai avaliar o livro inteiro.","Publicar",publicarLivro);
+});
+function publicarLivro(){
+  const caps=TEMAS.map(t=>({t,...avaliarCap(t.id)}));
+  const media=caps.reduce((s,c)=>s+c.nota,0)/caps.length;
+  const pct=Math.round(Math.max(0,Math.min(100,media+(S.cred-50)/10)));
+  const fav=Math.round(pct/100*NCOM),nv=NIVEIS.find(n=>pct>=n[0]);
+  S.livro.edicoes.push({pct,nivel:nv[1]});
+  const dc=pct>=90?15:pct>=75?8:pct>=50?0:-10;mudarCred(dc);
+  if(pct>=90)S.fim=true;salvar();
+  const falhas=caps.flatMap(c=>c.falhas).sort((a,b)=>b.g-a.g).slice(0,4);
+  const pontos=[...Array(NCOM)].map((_,i)=>`<i class="voto ${i<fav?"sim":"nao"}"></i>`).join("");
+  let h=`<div class="painel resultado-livro"><p class="sub" style="margin:0">${S.livro.edicoes.length}ª edição · parecer da comunidade científica</p>
+    <div class="pct-grande">${pct}%</div><p class="veredito-final" style="margin:.2rem 0">${nv[1]}</p><p>${nv[2]}</p>
+    <div class="votos" aria-label="${fav} de ${NCOM} pareceres favoráveis">${pontos}</div><p class="sub">${fav} de ${NCOM} especialistas deram parecer favorável.</p>
+    <div class="faixas">${[["0–49%","incompleto"],["50–74%","validade parcial"],["75–89%","boa validade"],["90–100%","alta validade"]].map(([a,b],i)=>`<span class="${nv[1]===NIVEIS[3-i][1]?"atual":""}">${a}<br><small>${b}</small></span>`).join("")}</div></div>`;
+  h+=`<div class="painel"><h3>Avaliação por capítulo</h3>${caps.map((c,k)=>`<div class="cap-nota"><span>${k+1}. ${c.t.n}</span><span class="barra-n"><span style="width:${c.nota}%"></span></span><b>${Math.round(c.nota)}</b></div>`).join("")}</div>`;
+  if(falhas.length)h+=`<div class="painel"><h3>${pct>=90?"Críticas menores":"Os argumentos mais frágeis"}</h3>${falhas.map(f=>`<div class="parecer"><p>${f.t}</p><div class="sugestao"><strong>O que fazer:</strong> ${f.s}</div></div>`).join("")}</div>`;
+  if(pct<90)h+=`<div class="painel"><p><strong>A investigação pode continuar.</strong> Reforce os argumentos frágeis e publique uma nova edição. Também é possível encerrar aqui e conhecer o que a ciência sabe hoje, mas isso revela as respostas do caso.</p><div class="acoes"><button class="btn principal" id="novaEdicao">Voltar à investigação</button><button class="btn" id="encerrar">Encerrar e conhecer o estado da arte</button></div></div>`;
+  else h+=`<div class="painel"><h3>Fim da investigação</h3><p>Seu estudo explica quem foi Ötzi, quando viveu, de onde vinha e como morreu. Agora compare o seu trabalho com tudo o que a ciência descobriu em mais de trinta anos.</p><div class="acoes"><button class="btn principal" data-ir="estado">Conhecer o estado da arte</button><button class="btn" id="verFim">Ver os últimos dias de Ötzi</button></div></div>`;
+  $("resLivro").innerHTML=h;$("resLivro").scrollIntoView({behavior:reduz()?"auto":"smooth"});
+  const n=$("novaEdicao");if(n)n.addEventListener("click",()=>{if(S.verba<4){S.verba+=4;salvar();hud();toast("Verba de continuidade: +4.");}ir("base");});
+  const v=$("verFim");if(v)v.addEventListener("click",abrirMem);
+  const en=$("encerrar");if(en)en.addEventListener("click",()=>perguntar("Encerrar a investigação? O estado da arte revela as respostas de todas as perguntas do caso. Depois disso, novas edições do livro deixam de fazer sentido como desafio.","Encerrar e ver",()=>{S.encerrado=true;salvar();ir("estado");}));
+}
+
+MONT.estado=()=>{S.encerrado=S.encerrado||!!S.fim;salvar();};
+$("estadoMem").addEventListener("click",()=>abrirMem());
+/* ---------- CADERNO, MEMÓRIAS, FUNDOS ---------- */
+$("chipCad").addEventListener("click",()=>{
+  $("cadCorpo").innerHTML=S.fatos.map(id=>`<div class="item"><strong>${F[id].n}</strong>${F[id].cont?'<span class="selo cont">não confirmado</span>':""}${S.danos.includes(id)?'<span class="selo no">danificado</span>':""}<small>${descF(id)}</small></div>`).join("");
+  abrir("dlgCad");});
+function abrirMem(){const tudo=S.fim||S.encerrado;$("memLista").innerHTML=MEM.map(m=>tudo||S.mem.includes(m.ev)?`<div class="item"><small>${m.q}</small>${m.t}</div>`:`<div class="item bloq"><small>${m.q}</small>Trecho ainda não revelado.</div>`).join("");abrir("dlgMem");}
+$("chipMem").addEventListener("click",abrirMem);
+$("chipCred").addEventListener("click",()=>toast(`Credibilidade ${S.cred}. Sobe com artigos aceitos e cai com artigos rejeitados, refutados ou anúncios sem prova.`));
+const FUNDOS=[
+ {id:"univ",n:"Edital da universidade",v:4,req:"Ter ao menos 1 artigo aceito ou aceito com revisões.",ok:()=>S.artigos.some(a=>a.res!=="rejeitado"),nao:"A comissão quer ver publicações antes."},
+ {id:"museu",n:"Museu de Arqueologia de Bolzano",v:4,req:"Ter encontrado 3 objetos sem danificar nenhum.",ok:()=>S.danos.length===0&&OBJS.filter(o=>S.fatos.includes(o)).length>=3,nao:"O museu só financia escavações cuidadosas com resultados."},
+ {id:"europa",n:"Agência europeia de pesquisa",v:6,req:"2 artigos aceitos e credibilidade de 60 ou mais.",ok:()=>S.artigos.filter(a=>a.res==="aceito"&&!a.ret).length>=2&&S.cred>=60,nao:"A agência exige reputação e resultados sólidos."},
+ {id:"tv",n:"Emissora de televisão",v:6,req:"Anunciar hoje, em rede nacional, que Ötzi foi assassinado.",ok:()=>true,tv:true}
+];
+function montarFundos(){$("fundos").innerHTML=`<p>Verba atual: <b>${S.verba}</b> · Credibilidade: <b>${S.cred}</b></p>`+FUNDOS.map(f=>{const u=S.fundos.includes(f.id);
+  return `<div class="fundo-f${u?" usado":""}"><div><strong>${f.n}</strong> <span class="selo ok">+${f.v}</span><small>${f.req}</small></div><button class="btn" data-f="${f.id}">${u?"Usado":f.tv?"Aceitar":"Pedir"}</button></div>`;}).join("");}
+function abrirFundos(){montarFundos();abrir("dlgFundos");}
+$("chipVerba").addEventListener("click",abrirFundos);
+$("fundos").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;const f=FUNDOS.find(x=>x.id===b.dataset.f);
+  if(S.fundos.includes(f.id))return;if(!f.ok()){toast(f.nao);return;}
+  if(f.tv){const prova=S.fatos.includes("f_flecha");
+    perguntar(prova?"A emissora quer um anúncio dramático antes do fim da investigação. Aceitar?":"Você ainda não tem prova de assassinato. Anunciar mesmo assim?","Aceitar a proposta",()=>{
+      mudarCred(prova?-8:-25);toast(prova?"Colegas criticaram o sensacionalismo: credibilidade −8.":"Anunciar sem provas custou caro: credibilidade −25.");
+      S.fundos.push(f.id);S.verba+=f.v;salvar();hud();pulso("chipVerba");montarFundos();});
+    return;}
+  toast(`Financiamento aprovado: +${f.v} de verba.`);
+  S.fundos.push(f.id);S.verba+=f.v;salvar();hud();pulso("chipVerba");montarFundos();});
+
+/* ---------- INÍCIO ---------- */
+if(S.polenTxt)F.f_polen.d=S.polenTxt;
+if(S.estTxt)F.f_estimativa.d=S.estTxt;
+hud();ir(S.tela||"intro");
+</script>
+</body>
+</html>

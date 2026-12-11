@@ -114,7 +114,7 @@ Sistema <span class="text-sage">Isidoro</span>
 <svg class="w-6 h-6 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg>
 <span class="block mt-3 font-serif font-bold text-lg leading-snug text-[#34322d]">Jogos investigativos</span>
 <span class="block mt-1 text-sm text-[#5e5e5b] leading-snug">O aluno investiga como um pesquisador.</span>
-<span class="block mt-2 text-xs font-medium text-sage" data-count="jogos"></span>
+<span class="block mt-2 text-xs font-medium text-sage" data-count="jogos">1 jogo</span>
 </a>
 <a href="#planos-de-aula" class="group block rounded-xl border border-black/10 bg-[#f8f8f7] p-4 hover:border-sage hover:bg-white transition-colors">
 <svg class="w-6 h-6 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>
@@ -137,7 +137,10 @@ Sistema <span class="text-sage">Isidoro</span>
 </nav>
 <div id="explorar" class="mt-8 hidden" hidden>
 <h2 class="text-sm font-semibold uppercase tracking-wider text-[#6b6a66]">Explorar os materiais</h2>
-<div id="explorar-grupos" class="mt-4 space-y-5"></div>
+<div id="explorar-grupos" class="mt-4 space-y-5">
+<!-- lista-estatica:explorar -->
+<!-- /lista-estatica:explorar -->
+</div>
 <p class="mt-5"><a href="/materiais/" class="text-sm font-medium text-sage hover:underline">Ver todos os materiais, com filtros combinados →</a></p>
 </div>
 </section>
@@ -171,8 +174,8 @@ O aluno assume o papel de pesquisador no caso real de Ötzi, a múmia de gelo do
 <strong>Indicado para:</strong> turmas com repertório prévio em leitura e raciocínio investigativo. Não recomendado como primeiro contato com jogos digitais.
 </p>
 <div class="mt-6">
-<a href="https://dacostaveronica19-cpu.github.io/iceman-game/" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-6 py-3 bg-sage text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity">
-Jogar agora<span class="sr-only"> (abre em nova aba)</span>
+<a href="/jogos/otzi/" class="inline-flex justify-center items-center px-6 py-3 bg-sage text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity">
+Jogar agora
 </a>
 </div>
 </div>
@@ -188,7 +191,9 @@ Sequências didáticas estruturadas com profundidade histórica, análise detalh
 </p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="container-planos">
+<!-- lista-estatica:planos -->
 <div class="col-span-full text-center py-12 text-sm text-[#6b6a66]">Carregando planos de aula...</div>
+<!-- /lista-estatica:planos -->
 </div>
 </section>
 
@@ -201,7 +206,9 @@ Kits de atividades prontas, exercícios adaptados e ferramentas pedagógicas de 
 </p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="container-downloads">
+<!-- lista-estatica:downloads -->
 <div class="col-span-full text-center py-12 text-sm text-[#6b6a66]">Carregando materiais didáticos...</div>
+<!-- /lista-estatica:downloads -->
 </div>
 </section>
 
@@ -214,7 +221,9 @@ Materiais didáticos exclusivos, sequências adaptadas, kits de avaliação diag
 </p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="container-recursos">
+<!-- lista-estatica:recursos -->
 <div class="col-span-full text-center py-12 text-sm text-[#6b6a66]">Carregando recursos exclusivos...</div>
+<!-- /lista-estatica:recursos -->
 </div>
 </section>
 
@@ -369,6 +378,7 @@ return `
 <div class="p-6 pt-0 mt-auto space-y-3">${priceLine}${detailsBtn}${buyBtn}</div>
 </div>`;
 }
+function temListaEstatica(el) { return !!(el && el.querySelector('[data-estatico]')); }
 async function loadPortalContent() {
 const apiEndpoint = CONFIG.apiBase + '/posts?number=100';
 try {
@@ -394,13 +404,17 @@ document.querySelectorAll('[data-count]').forEach(el => {
 const n = counts[el.dataset.count];
 if (n) el.textContent = n + (n === 1 ? ' material' : ' materiais');
 });
-containers.recursos.innerHTML = html.recursos || '<div class="col-span-full text-center py-12 text-sm text-[#6b6a66]">Nenhum recurso exclusivo disponível no momento.</div>';
-containers.planos.innerHTML = html.planos || '<div class="col-span-full text-center py-12 text-sm text-[#6b6a66]">Nenhum plano de aula disponível no momento.</div>';
-containers.downloads.innerHTML = html.downloads || '<div class="col-span-full text-center py-12 text-sm text-[#6b6a66]">Nenhum material gratuito disponível no momento.</div>';
+// As listas já vêm escritas no HTML pela rotina de atualização; a API só acrescenta o que foi publicado depois.
+// Se a API não trouxer nada para uma seção, a lista do HTML fica como está.
+const vazio = { recursos: 'Nenhum recurso exclusivo disponível no momento.', planos: 'Nenhum plano de aula disponível no momento.', downloads: 'Nenhum material gratuito disponível no momento.' };
+Object.keys(containers).forEach(k => {
+if (html[k]) containers[k].innerHTML = html[k];
+else if (!temListaEstatica(containers[k])) containers[k].innerHTML = `<div class="col-span-full text-center py-12 text-sm text-[#6b6a66]">${vazio[k]}</div>`;
+});
 } catch (error) {
 console.error(error);
 const errorMessage = '<div class="col-span-full text-center py-12 text-sm text-red-600">Não foi possível carregar os conteúdos agora. Tente novamente em instantes.</div>';
-['container-recursos','container-planos','container-downloads'].forEach(id => document.getElementById(id).innerHTML = errorMessage);
+['container-recursos','container-planos','container-downloads'].forEach(id => { const el = document.getElementById(id); if (!temListaEstatica(el)) el.innerHTML = errorMessage; });
 }
 }
 const allowedTags = new Set(['P','BR','HR','H2','H3','H4','UL','OL','LI','BLOCKQUOTE','STRONG','B','EM','I','U','S','DEL','A','IMG','FIGURE','FIGCAPTION','DIV','SPAN','TABLE','THEAD','TBODY','TR','TH','TD','PRE','CODE','SUP','SUB']);
