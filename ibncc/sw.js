@@ -1,7 +1,7 @@
 // Service worker do I-BNCC: guarda os arquivos do app para uso sem internet.
 // Os dados de cada ano (dados/*.js) são guardados quando o ano é aberto pela primeira vez.
 // Ao publicar uma nova versão, basta mudar o número abaixo.
-const VERSAO = 'ibncc-v0.25.0';
+const VERSAO = 'ibncc-v0.26.0';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -10,10 +10,10 @@ const ARQUIVOS = [
   './docx.js',
   './dados/catalogo.js',
   './manifest.webmanifest',
-  './icons/icone-192.png',
-  './icons/icone-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/favicon-32.png',
+  './icons/icone-192-v2.png',
+  './icons/icone-512-v2.png',
+  './icons/apple-touch-icon-v2.png',
+  './icons/favicon-32-v2.png',
   './icons/simbolo.svg',
   './fonts/atkinson-hyperlegible-latin-400-normal.woff2',
   './fonts/atkinson-hyperlegible-latin-700-normal.woff2',
