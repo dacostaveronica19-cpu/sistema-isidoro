@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          CAMINHOS="index.html materiais comece formacao-continuada materiais.json sitemap.xml robots.txt .github/relatorio-filtros.md"
+          CAMINHOS="index.html materiais comece aprender-em-casa formacao-continuada materiais.json sitemap.xml robots.txt .github/relatorio-filtros.md"
           git add -A $CAMINHOS
           if git diff --cached --quiet; then
             echo "Nada mudou."
