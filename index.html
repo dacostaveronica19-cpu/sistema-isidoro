@@ -116,8 +116,44 @@ body { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; scroll-behav
 <main id="portal-main" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
 <section id="apresentacao" class="rounded-2xl bg-white border border-black/5 shadow-sm px-5 py-8 sm:px-10 sm:py-14">
 <span class="text-xs font-semibold uppercase tracking-wider text-sage">Portal educacional</span>
-<h1 class="mt-2 text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#222A2B] max-w-3xl [text-wrap:balance]">Materiais didáticos para a sala de aula</h1>
-<p class="mt-4 text-base sm:text-lg text-[#4A5254] max-w-2xl leading-relaxed">Jogos investigativos, planos de aula e materiais didáticos para professores da educação básica e da EJA.</p>
+<h1 class="mt-2 text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#222A2B] max-w-3xl [text-wrap:balance]">Materiais, jogos e ferramentas para a educação básica</h1>
+<p class="mt-4 text-base sm:text-lg text-[#4A5254] max-w-2xl leading-relaxed">Para quem ensina, para quem estuda e para quem acompanha o estudo em casa. Escolha por onde começar.</p>
+<!-- Portas de entrada por perfil -->
+<div id="por-perfil" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="relative flex flex-col rounded-xl border border-black/10 bg-[#F7F5F0] p-5 hover:border-sage hover:bg-white transition-colors">
+<span class="absolute inset-x-0 top-0 h-1 rounded-t-xl" style="background:#1A4D54" aria-hidden="true"></span>
+<svg class="w-7 h-7 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h12"/><path d="M9 8h6M9 11h4"/></svg>
+<span class="mt-3 text-xs font-semibold uppercase tracking-wider text-[#5C6466]">Para quem ensina</span>
+<h2 class="mt-1 font-serif font-bold text-xl leading-snug text-[#222A2B]">Professoras e professores</h2>
+<p class="mt-2 text-sm text-[#4A5254] leading-relaxed flex-grow">Planos de aula, atividades prontas e materiais adaptados, com filtros por etapa e componente curricular.</p>
+<a href="/materiais/" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-terracota hover:underline after:absolute after:inset-0">Ver os materiais <span aria-hidden="true">→</span></a>
+<p class="relative z-10 mt-2 text-xs text-[#5C6466]">Também: <a href="/ibncc/" class="underline hover:text-sage">I-BNCC</a> · <a href="/formacao-continuada/" class="underline hover:text-sage">Formação Continuada</a></p>
+</div>
+<div class="relative flex flex-col rounded-xl border border-black/10 bg-[#F7F5F0] p-5 hover:border-sage hover:bg-white transition-colors">
+<span class="absolute inset-x-0 top-0 h-1 rounded-t-xl" style="background:#B4502B" aria-hidden="true"></span>
+<svg class="w-7 h-7 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg>
+<span class="mt-3 text-xs font-semibold uppercase tracking-wider text-[#5C6466]">EJA</span>
+<h2 class="mt-1 font-serif font-bold text-xl leading-snug text-[#222A2B]">Educação de Jovens e Adultos</h2>
+<p class="mt-2 text-sm text-[#4A5254] leading-relaxed flex-grow">Materiais pensados para turmas de jovens e adultos, com linguagem direta e temas ligados à vida de quem estuda e trabalha.</p>
+<a href="/materiais/etapa/eja/" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-terracota hover:underline after:absolute after:inset-0">Ver os materiais da EJA <span aria-hidden="true">→</span></a>
+</div>
+<div class="relative flex flex-col rounded-xl border border-black/10 bg-[#F7F5F0] p-5 hover:border-sage hover:bg-white transition-colors">
+<span class="absolute inset-x-0 top-0 h-1 rounded-t-xl" style="background:#8A7A2E" aria-hidden="true"></span>
+<svg class="w-7 h-7 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+<span class="mt-3 text-xs font-semibold uppercase tracking-wider text-[#5C6466]">Para as famílias</span>
+<h2 class="mt-1 font-serif font-bold text-xl leading-snug text-[#222A2B]">Aprender em casa</h2>
+<p class="mt-2 text-sm text-[#4A5254] leading-relaxed flex-grow">Atividades lúdicas para crianças e adolescentes aprenderem em casa, com pouco uso de telas.</p>
+<a href="/aprender-em-casa/" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-terracota hover:underline after:absolute after:inset-0">Ver as atividades <span aria-hidden="true">→</span></a>
+</div>
+<div class="relative flex flex-col rounded-xl border border-black/10 bg-[#F7F5F0] p-5 hover:border-sage hover:bg-white transition-colors">
+<span class="absolute inset-x-0 top-0 h-1 rounded-t-xl" style="background:#4F7A8C" aria-hidden="true"></span>
+<svg class="w-7 h-7 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/></svg>
+<span class="mt-3 text-xs font-semibold uppercase tracking-wider text-[#5C6466]">Para todas as idades</span>
+<h2 class="mt-1 font-serif font-bold text-xl leading-snug text-[#222A2B]">Jogos investigativos</h2>
+<p class="mt-2 text-sm text-[#4A5254] leading-relaxed flex-grow">Resolva casos reais como um pesquisador: analise pistas, levante hipóteses e chegue a uma conclusão.</p>
+<a href="#recursos-digitais" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-terracota hover:underline after:absolute after:inset-0">Jogar agora <span aria-hidden="true">→</span></a>
+</div>
+</div>
 <!-- Destaque do I-BNCC (fora dos marcadores lista-estatica, a rotina de materiais não mexe aqui) -->
 <a href="/ibncc/" class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border-2 border-sage bg-sage/5 p-5 sm:p-6 hover:bg-white transition-colors">
 <span class="block flex-grow">
@@ -127,7 +163,8 @@ body { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; scroll-behav
 </span>
 <span class="shrink-0 inline-flex justify-center items-center px-5 py-2.5 bg-terracota text-white text-sm font-medium rounded-lg">Abrir o I-BNCC</span>
 </a>
-<nav aria-label="Seções do portal" class="mt-8 grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+<h2 class="mt-10 text-sm font-semibold uppercase tracking-wider text-[#5C6466]">Ou escolha pelo tipo de material</h2>
+<nav aria-label="Seções do portal" class="mt-4 grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
 <a href="#recursos-digitais" class="group block rounded-xl border border-black/10 bg-[#F7F5F0] p-4 hover:border-sage hover:bg-white transition-colors">
 <svg class="w-6 h-6 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg>
 <span class="block mt-3 font-serif font-bold text-lg leading-snug text-[#222A2B]">Jogos investigativos</span>
