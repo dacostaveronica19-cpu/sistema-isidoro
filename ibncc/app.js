@@ -291,6 +291,12 @@
     const faixa = disp.length > 1 ? `${disp[0].nome.replace(' ano', '')} ao ${disp[disp.length - 1].nome}` : disp[0].nome;
     return { ok: true, txt: `Disponível: ${faixa} · ${n} disciplinas, com Computação` };
   }
+  // Aviso de que os Anos Finais e a EJA ainda estão em desenvolvimento; cita os anos finais que já podem ser consultados.
+  function avisoEscopo() {
+    const af = CAT.etapas.find((e) => e.id === 'af');
+    const prontos = af ? af.anos.filter(disponivel).map((a) => a.nome) : [];
+    return `<p class="aviso-escopo">Os Anos Finais (6º ao 9º ano) e a Educação de Jovens e Adultos (EJA) estão em desenvolvimento.${prontos.length ? ` Já é possível consultar ${esc(lista(prontos))} em versão de teste.` : ''}</p>`;
+  }
   function telaInicio() {
     const c = compAtual();
     const continuar = c ? `<a class="cartao cartao-link continuar" href="#/bimestres"><div><p class="rotulo" style="margin:0">Continuar de onde parou</p><b class="serif" style="font-size:20px">${esc(c.nome)} · ${esc(ANO.nome)}</b>${TURMAS.length > 1 ? `<div class="fonte">${esc(turmaAtual().nome)}</div>` : ''}</div><span class="seta">→</span></a>` : '';
@@ -304,6 +310,7 @@
       <p class="rotulo">Boas-vindas</p>
       <h1>BNCC para acompanhar o ano letivo</h1>
       <p class="descricao">As habilidades de cada ano, organizadas por bimestre, com explicações, Computação integrada e pontes entre as disciplinas. A escolha começa pela etapa de ensino.</p>
+      ${avisoEscopo()}
       ${continuar}
       <h2>Etapas</h2>
       ${cards}

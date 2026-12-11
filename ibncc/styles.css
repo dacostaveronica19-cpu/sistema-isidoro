@@ -278,3 +278,4 @@ details.outra li > button { border: 0; background: none; padding: 0; font: inher
 .form .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 body.com-integracao .abas { grid-template-columns: repeat(7, 1fr); }
 body.com-integracao .abas a { font-size: 9.5px; letter-spacing: -.01em; }
+.aviso-escopo { font-size: 13px; color: var(--texto-suave); background: var(--salvia-suave); border-left: 3px solid var(--salvia); border-radius: 0 10px 10px 0; padding: 8px 12px; margin: 10px 0 16px; }
