@@ -12,7 +12,7 @@
     {
      "slug": "anos-iniciais",
      "nome": "Anos Iniciais",
-     "total": 3
+     "total": 4
     },
     {
      "slug": "6-ano",
@@ -63,7 +63,7 @@
     {
      "slug": "matematica",
      "nome": "Matemática",
-     "total": 2
+     "total": 3
     },
     {
      "slug": "lingua-portuguesa",
@@ -83,7 +83,7 @@
     {
      "slug": "computacao",
      "nome": "Computação",
-     "total": 1
+     "total": 2
     }
    ]
   },
@@ -140,7 +140,7 @@
     {
      "slug": "casa",
      "nome": "Aprender em casa",
-     "total": 1
+     "total": 2
     },
     {
      "slug": "formacao",
@@ -151,6 +151,40 @@
   }
  ],
  "materiais": [
+  {
+   "slug": "missao-robo-explorador-caderno-de-ferias-do-1o-ao-3o-ano",
+   "titulo": "Missão Robô Explorador: caderno de férias de lógica, do 1º ao 3º ano",
+   "descricao": "Caderno de férias para imprimir (1º ao 3º ano): 13 missões de lógica e algoritmos com o robô Bip, cartas de recortar e Guia da Família. Sem telas.",
+   "tipo": "casa",
+   "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/12/missao-robo-explorador-capa.jpg",
+   "preco": "R$ 9,90",
+   "comprar": "https://pay.hotmart.com/D108914536N",
+   "etapa": [
+    "anos-iniciais"
+   ],
+   "componente": [
+    "matematica",
+    "computacao"
+   ],
+   "area": [],
+   "rotulos": [
+    "Anos Iniciais",
+    "Computação",
+    "Desplugada",
+    "Matemática",
+    "Singapura"
+   ],
+   "habilidades": [
+    "EF01CO02",
+    "EF02CO02",
+    "EF03CO01",
+    "EF03CO02",
+    "EF01MA09",
+    "EF02MA06",
+    "EF03MA06"
+   ],
+   "data": "2026-12-11T20:32:16.000Z"
+  },
   {
    "slug": "dossie-de-investigacao-rastros-do-passado",
    "titulo": "Dossiê de Investigação: Rastros do Passado",

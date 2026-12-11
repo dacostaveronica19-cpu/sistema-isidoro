@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Consentimento de cookies: por padrão, medição de audiência negada até o visitante aceitar -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+  analytics_storage: 'denied', wait_for_update: 500
+});
+try {
+  if (localStorage.getItem('isidoro-consent') === 'granted') {
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+  }
+} catch (_) {}
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WNL8HLW5');</script>
+<!-- End Google Tag Manager -->
+<title>Missão Robô Explorador: caderno de férias de lógica, do 1º ao 3º ano | Sistema Isidoro</title>
+<meta name="description" content="Caderno de férias para imprimir (1º ao 3º ano): 13 missões de lógica e algoritmos com o robô Bip, cartas de recortar e Guia da Família. Sem telas.">
+<link rel="canonical" href="https://sistemaisidoro.com.br/materiais/missao-robo-explorador-caderno-de-ferias-do-1o-ao-3o-ano/">
+<link rel="icon" type="image/svg+xml" href="/assets/marca/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/marca/icone-32.png">
+<link rel="apple-touch-icon" href="/assets/marca/icone-180.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Sistema Isidoro">
+<meta property="og:title" content="Missão Robô Explorador: caderno de férias de lógica, do 1º ao 3º ano | Sistema Isidoro">
+<meta property="og:description" content="Caderno de férias para imprimir (1º ao 3º ano): 13 missões de lógica e algoritmos com o robô Bip, cartas de recortar e Guia da Família. Sem telas.">
+<meta property="og:url" content="https://sistemaisidoro.com.br/materiais/missao-robo-explorador-caderno-de-ferias-do-1o-ao-3o-ano/">
+<meta property="og:image" content="https://academiaisidoro.wordpress.com/wp-content/uploads/2026/12/missao-robo-explorador-capa.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Missão Robô Explorador: caderno de férias de lógica, do 1º ao 3º ano","description":"Caderno de férias para imprimir (1º ao 3º ano): 13 missões de lógica e algoritmos com o robô Bip, cartas de recortar e Guia da Família. Sem telas.","url":"https://sistemaisidoro.com.br/materiais/missao-robo-explorador-caderno-de-ferias-do-1o-ao-3o-ano/","inLanguage":"pt-BR","learningResourceType":"Aprender em casa","isAccessibleForFree":false,"author":{"@type":"Person","name":"Verônica Silveira"},"publisher":{"@type":"Organization","name":"Sistema Isidoro","url":"https://sistemaisidoro.com.br/"},"image":"https://academiaisidoro.wordpress.com/wp-content/uploads/2026/12/missao-robo-explorador-capa.jpg","datePublished":"2026-12-11T20:32:16.000Z","dateModified":"2026-12-11T20:32:16.000Z","keywords":"Anos Iniciais, Computação","offers":{"@type":"Offer","price":"9.90","priceCurrency":"BRL","url":"https://pay.hotmart.com/D108914536N"}}</script>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts -->
+<script>
+tailwind.config = { theme: { extend: { colors: {
+  sage: '#1A4D54', petroleo: '#1A4D54', terracota: '#B4502B', 'terracota-logo': '#C85A32'
+} } } };
+</script>
+<link rel="preload" href="/assets/fontes/literata-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/marca/marca.css">
+<style>
+body { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; scroll-behavior: smooth; }
+.font-serif { font-family: 'Literata', Georgia, serif; }
+.bg-sage { background-color: #1A4D54; }
+.text-sage { color: #1A4D54; }
+.border-sage { border-color: #1A4D54; }
+.article-prose > * + * { margin-top: 1.25rem; }
+.article-prose h2, .article-prose h3, .article-prose h4 { font-family: 'Literata', Georgia, serif; font-weight: 700; line-height: 1.25; margin-top: 2rem; }
+.article-prose h2 { font-size: 2rem; }
+.article-prose h3 { font-size: 1.6rem; }
+.article-prose h4 { font-size: 1.3rem; }
+.article-prose a { color: #1A4D54; text-decoration: underline; }
+.article-prose ul { list-style: disc; padding-left: 1.5rem; }
+.article-prose ol { list-style: decimal; padding-left: 1.5rem; }
+.article-prose blockquote { border-left: 3px solid #1A4D54; padding-left: 1rem; color: #4A5254; }
+.article-prose img { max-width: 100%; height: auto; margin: 1.5rem auto; border-radius: .5rem; }
+.article-prose figure { margin: 1.5rem 0; }
+.article-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.article-prose th, .article-prose td { border: 1px solid #ddd; padding: .5rem .75rem; }
+</style>
+</head>
+<body class="bg-[#F7F5F0] text-[#222A2B] min-h-screen flex flex-col">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WNL8HLW5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="bg-white border-b border-black/10 sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="h-16 flex items-center justify-between">
+<a href="/" id="logo-link" class="flex items-center shrink-0" aria-label="Sistema Isidoro, página inicial">
+<img src="/assets/marca/logo-horizontal.svg" alt="Sistema Isidoro" width="160" height="40" class="h-10 w-auto">
+</a>
+
+<!-- Botão do Menu Mobile (Visível apenas em telas pequenas) -->
+<button id="mobile-menu-btn" class="md:hidden p-2 text-[#4A5254] hover:text-sage focus:outline-none" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+</svg>
+</button>
+
+<!-- Menu Desktop (Oculto em telas pequenas) -->
+<nav class="hidden md:flex space-x-5 lg:space-x-8 text-sm font-medium">
+<a href="https://academiaisidoro.wordpress.com/" class="text-[#4A5254] hover:text-sage transition-colors">Blog</a>
+<a href="/#recursos-digitais" class="text-[#4A5254] hover:text-sage transition-colors">Jogos</a>
+<a href="/#planos-de-aula" class="text-[#4A5254] hover:text-sage transition-colors">Planos de Aula</a>
+<a href="/#downloads-gratuitos" class="text-[#4A5254] hover:text-sage transition-colors">Materiais Gratuitos</a>
+<a href="/#recursos-especiais" class="text-[#4A5254] hover:text-sage transition-colors">Loja</a>
+<a href="/aprender-em-casa/" class="text-[#4A5254] hover:text-sage transition-colors">Aprender em casa</a>
+<a href="/formacao-continuada/" class="text-[#4A5254] hover:text-sage transition-colors">Formação Continuada</a>
+</nav>
+</div>
+</div>
+
+<!-- Menu Mobile (Injetado verticalmente, oculto por padrão) -->
+<nav id="mobile-menu" class="hidden md:hidden border-t border-black/5 bg-[#FBFAF6] px-4 pt-2 pb-4 space-y-3 text-sm font-medium shadow-inner">
+<a href="https://academiaisidoro.wordpress.com/" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Blog</a>
+<a href="/#recursos-digitais" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Jogos</a>
+<a href="/#planos-de-aula" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Planos de Aula</a>
+<a href="/#downloads-gratuitos" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Materiais Gratuitos</a>
+<a href="/#recursos-especiais" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Loja</a>
+<a href="/aprender-em-casa/" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors">Aprender em casa</a>
+<a href="/formacao-continuada/" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors">Formação Continuada</a>
+</nav>
+</header>
+<main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<div class="max-w-3xl mx-auto">
+<nav aria-label="Navegação" class="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+<a href="/" class="inline-flex items-center gap-2 text-sage hover:underline">← Voltar ao portal</a>
+<a href="/materiais/" class="text-sage hover:underline">Todos os materiais</a>
+<a href="/aprender-em-casa/" class="text-sage hover:underline">Aprender em casa</a>
+</nav>
+<article>
+<header class="mb-8 border-b border-black/10 pb-6">
+<p class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sage mb-3">Aprender em casa <a href="/materiais/etapa/anos-iniciais/" class="inline-block px-2 py-0.5 rounded-full bg-[#EEEBE3] text-xs text-[#4A5254] hover:bg-sage hover:text-white normal-case tracking-normal">Anos Iniciais</a> <a href="/materiais/componente/matematica/" class="inline-block px-2 py-0.5 rounded-full bg-[#EEEBE3] text-xs text-[#4A5254] hover:bg-sage hover:text-white normal-case tracking-normal">Matemática</a> <a href="/materiais/componente/computacao/" class="inline-block px-2 py-0.5 rounded-full bg-[#EEEBE3] text-xs text-[#4A5254] hover:bg-sage hover:text-white normal-case tracking-normal">Computação</a></p>
+<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#222A2B]">Missão Robô Explorador: caderno de férias de lógica, do 1º ao 3º ano</h1>
+<p class="mt-4 text-sm text-[#5C6466]">11 de dezembro de 2026</p>
+</header>
+<div class="mb-8 rounded-xl border border-black/10 bg-white p-5">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div><p class="text-2xl font-bold font-serif text-[#222A2B]">R$ 9,90</p><p class="text-sm text-[#4A5254]">Material pago, vendido pela Hotmart.</p></div>
+<a href="https://pay.hotmart.com/D108914536N" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-6 py-3 bg-terracota text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity">Comprar na Hotmart<span class="sr-only"> (abre em nova aba)</span></a>
+</div>
+<div class="mt-5 border-t border-black/10 pt-4">
+<h2 class="text-sm font-semibold text-[#222A2B]">O que vem no pacote</h2>
+<ul class="mt-2 list-disc pl-5 space-y-1 text-sm text-[#4A5254]"><li>Caderno de férias em PDF, com 20 páginas, 13 missões em 5 fases e certificado de explorador(a)</li><li>Kit para recortar: 32 cartas de comandos, peão do Bip, 12 fichas de cristal, reta numérica de 0 a 20 e 24 peças geométricas</li><li>Guia da Família em PDF, com 7 páginas, respostas e dicas de conversa</li></ul>
+</div>
+</div>
+<div class="mb-8"><img src="https://academiaisidoro.wordpress.com/wp-content/uploads/2026/12/missao-robo-explorador-capa.jpg" alt="" loading="lazy" class="w-full max-h-[32rem] object-cover rounded-xl"></div>
+<div class="article-prose text-base leading-8 text-[#222A2B]">
+
+<p class="wp-block-paragraph">A <strong>Missão Robô Explorador</strong> é um caderno de férias para imprimir, com 13 missões de lógica, matemática e algoritmos para crianças de 6 a 8 anos, do 1º ao 3º ano do Ensino Fundamental. A criança programa o robô Bip com cartas de recortar: monta o código sobre o tabuleiro da própria página, testa o caminho com o peão do Bip e só depois registra com lápis.</p>
+
+
+
+<p class="wp-block-paragraph">Quando o robô bate numa rocha, a criança procura a carta errada e a troca. Na programação, esse erro se chama <em>bug</em>, e encontrá-lo faz parte do jogo.</p>
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-794e3cfa wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-large"><img loading="lazy" width="520" height="662" src="https://academiaisidoro.wordpress.com/wp-content/uploads/2026/12/missao-robo-explorador-pagina-4.jpg?w=520" alt="Página 4 do caderno: tabuleiro 5×5 com o robô Bip na casa A3, duas rochas e um cristal, e oito quadros pontilhados para as cartas de comando." class="wp-image-829" referrerpolicy="no-referrer" /><figcaption class="wp-element-caption">Missão 2, “Desviando das Rochas”: o Bip precisa chegar ao cristal contornando as pedras.</figcaption></figure>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<figure class="wp-block-image size-large"><img loading="lazy" width="520" height="647" src="https://academiaisidoro.wordpress.com/wp-content/uploads/2026/12/missao-robo-explorador-pagina-11.jpg?w=520" alt="Página 11 do caderno: tabuleiro com rochas e baú, e seis cartas de comando para a criança circular a carta que tem o bug." class="wp-image-830" referrerpolicy="no-referrer" /><figcaption class="wp-element-caption">Missão 9, “Onde Bip Bateu?”: a criança procura a carta errada do código.</figcaption></figure>
+</div>
+</div>
+
+
+
+<p class="wp-block-paragraph">O material foi pensado para o aprendizado em casa, com o mínimo de uso de telas. É computação desplugada, ou seja, pensamento computacional sem computador, tablet ou celular: sequência de comandos, repetição, condição e correção de erros acontecem em papel, na mesa da sala.</p>
+
+
+
+<h2 class="wp-block-heading">O que o caderno contém</h2>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Caderno em PDF, 20 páginas:</strong> 13 missões em 5 fases, o Modo Criador (a criança inventa um desafio e a família resolve) e o Certificado de Explorador(a).</li>
+
+
+
+<li><strong>Kit para recortar:</strong> 32 cartas de comandos, peão do Bip dobrável, 12 cartas de obstáculos e marcadores, 12 fichas de cristal, reta numérica de 0 a 20 e 24 peças geométricas. Bastam tesoura sem ponta, cola e lápis.</li>
+
+
+
+<li><strong>Tabuleiro Livre 5×5:</strong> para inventar fases novas depois que o caderno termina.</li>
+
+
+
+<li><strong>Guia da Família, 7 páginas:</strong> como arrumar cada página, perguntas para puxar conversa, respostas esperadas, o que fazer quando a criança trava e duas brincadeiras extras, a “Caça ao Tesouro em Dupla” e “O Robô Cego”.</li>
+</ul>
+
+
+
+<figure class="wp-block-image aligncenter size-large"><img loading="lazy" width="520" height="706" src="https://academiaisidoro.wordpress.com/wp-content/uploads/2026/12/missao-robo-explorador-pagina-19.jpg?w=520" alt="Página 19 do caderno: baralho de 32 cartas de comandos para recortar, com código de cores e lista de conferência do kit." class="wp-image-832" referrerpolicy="no-referrer" /><figcaption class="wp-element-caption">Baralho de comandos do kit: 32 cartas para recortar, com código de cores.</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">As cinco fases</h2>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Primeiros passos:</strong> sequência de comandos e lateralidade (direita e esquerda do robô), com desvio de rochas e coleta de cristais.</li>
+
+
+
+<li><strong>Padrões:</strong> sequências de formas geométricas e trilhas numéricas.</li>
+
+
+
+<li><strong>Loops:</strong> a carta REPETIR resume comandos iguais, como na missão “A Mochila Ficou Pesada!”.</li>
+
+
+
+<li><strong>Caça ao bug:</strong> achar a carta errada de um código e comparar caminhos com uma bateria de 10 pontos, o que pede subtração.</li>
+
+
+
+<li><strong>Portões lógicos:</strong> Verdadeiro ou Falso (“Tenho mais de 6 cristais?”) e o sensor de obstáculos (“se poça, então pular”), até a missão final.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">As missões têm três níveis de dificuldade, indicados em cada página (cerca de 6, 7 e 8 anos).</p>
+
+
+
+<figure class="wp-block-image aligncenter size-large"><img loading="lazy" width="520" height="662" src="https://academiaisidoro.wordpress.com/wp-content/uploads/2026/12/missao-robo-explorador-pagina-8.jpg?w=520" alt="Página 8 do caderno: comparação entre quatro cartas AVANÇAR e a carta REPETIR 4×, com exercícios para economizar cartas." class="wp-image-831" referrerpolicy="no-referrer" /><figcaption class="wp-element-caption">Missão 6, “A Mochila Ficou Pesada!”: a carta REPETIR resume comandos iguais.</figcaption></figure>
+
+
+
+<h2 class="wp-block-heading">Como o caderno ensina</h2>
+
+
+
+<p class="wp-block-paragraph">Cada missão segue o Método de Singapura, em três passos. No <strong>concreto</strong>, a criança manipula cartas e peão. No <strong>pictórico</strong>, desenha setas e caminhos. No <strong>abstrato</strong>, resolve somas, subtrações, repetições e portões lógicos.</p>
+
+
+
+<p class="wp-block-paragraph">O caderno trabalha as habilidades da BNCC (Base Nacional Comum Curricular) EF01CO02, EF02CO02, EF03CO01, EF03CO02, EF01MA09, EF02MA06 e EF03MA06.</p>
+
+
+
+<h2 class="wp-block-heading">Perguntas frequentes</h2>
+
+
+
+<h3 class="wp-block-heading">Precisa de computador ou internet para fazer as atividades?</h3>
+
+
+
+<p class="wp-block-paragraph">Não. A internet serve só para baixar o PDF. Depois de impresso, tudo se faz com papel.</p>
+
+
+
+<h3 class="wp-block-heading">A família precisa saber programar?</h3>
+
+
+
+<p class="wp-block-paragraph">Não. O Guia da Família traz as respostas de todas as missões e as perguntas para o adulto fazer.</p>
+
+
+
+<h3 class="wp-block-heading">Como imprimir?</h3>
+
+
+
+<p class="wp-block-paragraph">Em tamanho real (100%), conferindo a régua de 5 cm da página 2. Assim as cartas e as peças cabem nos tabuleiros.</p>
+
+
+
+<h3 class="wp-block-heading">Pode usar em casa e na escola?</h3>
+
+
+
+<p class="wp-block-paragraph">O uso doméstico e escolar, para fins educacionais, é permitido. A revenda e a redistribuição não são.</p>
+
+
+
+<p class="wp-block-paragraph">Para crianças de 9 a 12 anos, o Sistema Isidoro também publicou o <a href="https://academiaisidoro.wordpress.com/2026/12/11/dossie-de-investigacao-rastros-do-passado/" target="_blank" rel="noopener noreferrer">Dossiê de Investigação: Rastros do Passado</a>.</p>
+
+
+
+<h2 class="wp-block-heading">Preço e compra</h2>
+
+
+
+<p class="wp-block-paragraph"><strong>R$ 9,90</strong>, pagamento pela Hotmart. Os arquivos em PDF (caderno e Guia da Família) ficam disponíveis depois da compra.</p>
+
+
+
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://pay.hotmart.com/D108914536N" target="_blank" rel="noopener noreferrer">Comprar na Hotmart</a></div>
+</div>
+
+</div>
+</article>
+</div>
+</main>
+<footer class="bg-white border-t border-black/10 py-8 mt-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<div class="text-xs text-[#5C6466]">
+<p>&copy; 2026 Sistema Isidoro. Todos os direitos reservados.</p>
+<p class="mt-1"><a href="/materiais/" class="hover:text-sage underline">Todos os materiais</a> · <a href="/privacidade.html" class="hover:text-sage underline">Política de privacidade</a> · <button type="button" id="gerenciar-cookies" class="hover:text-sage underline">Gerenciar cookies</button></p>
+</div>
+<div class="text-xs text-[#5C6466]">
+<p>Desenvolvedora: <span class="font-medium text-[#222A2B]">Verônica Silveira</span> (<a href="mailto:dacostaveronica19@gmail.com" class="hover:text-sage underline">dacostaveronica19@gmail.com</a>)</p>
+</div>
+</div>
+</footer>
+<!-- Aviso de cookies -->
+<div id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" class="hidden fixed inset-x-0 bottom-0 z-[60] bg-white border-t border-black/10 shadow-lg" hidden>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center gap-4">
+<div class="text-sm text-[#222A2B] md:flex-1">
+<p id="cookie-title" class="font-semibold">Cookies de medição de audiência</p>
+<p id="cookie-text" class="mt-1 text-[#4A5254]">O site usa o Google Tag Manager para medir quantas pessoas acessam cada página. Esses cookies só são ativados com a sua autorização. A <a href="/privacidade.html" class="underline text-sage">política de privacidade</a> explica os detalhes.</p>
+</div>
+<div class="flex gap-3">
+<button type="button" id="cookie-recusar" class="px-4 py-2.5 text-sm font-medium rounded-lg border border-black/20 text-[#222A2B] hover:bg-black/5">Recusar</button>
+<button type="button" id="cookie-aceitar" class="px-4 py-2.5 text-sm font-medium rounded-lg bg-sage text-white hover:opacity-90">Aceitar</button>
+</div>
+</div>
+</div>
+<script>
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const menuIcon = document.getElementById('menu-icon');
+function toggleMobileMenu() {
+mobileMenu.classList.toggle('hidden');
+mobileMenuBtn.setAttribute('aria-expanded', String(!mobileMenu.classList.contains('hidden')));
+menuIcon.setAttribute('d', mobileMenu.classList.contains('hidden') ? 'M4 6h16M4 12h16M4 18h16' : 'M6 18L18 6M6 6l12 12');
+}
+mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+const cookieBanner = document.getElementById('cookie-banner');
+function setCookieBanner(visible) {
+cookieBanner.classList.toggle('hidden', !visible);
+cookieBanner.hidden = !visible;
+}
+function saveConsent(value) {
+try { localStorage.setItem('isidoro-consent', value); } catch (_) {}
+gtag('consent', 'update', { analytics_storage: value === 'granted' ? 'granted' : 'denied' });
+setCookieBanner(false);
+}
+document.getElementById('cookie-aceitar').addEventListener('click', () => saveConsent('granted'));
+document.getElementById('cookie-recusar').addEventListener('click', () => saveConsent('denied'));
+document.getElementById('gerenciar-cookies').addEventListener('click', () => setCookieBanner(true));
+try { if (!localStorage.getItem('isidoro-consent')) setCookieBanner(true); } catch (_) { setCookieBanner(true); }
+</script>
+</body>
+</html>

@@ -3,13 +3,13 @@
 Gerado pela rotina de atualização. Mostra como os materiais do blog foram classificados em `config/filtros.json`.
 
 ## Materiais por filtro
-**Etapa ou modalidade**: EJA (7), Anos Iniciais (3), 6º ano (6), 7º ano (4), 8º ano (5), 9º ano (6), Ensino Médio (10), Educação Inclusiva (8)
+**Etapa ou modalidade**: EJA (7), Anos Iniciais (4), 6º ano (6), 7º ano (4), 8º ano (5), 9º ano (6), Ensino Médio (10), Educação Inclusiva (8)
 
-**Componente curricular**: História (28), Geografia (2), Matemática (2), Língua Portuguesa (1), Sociologia (1), Arte (1), Computação (1)
+**Componente curricular**: História (28), Geografia (2), Matemática (3), Língua Portuguesa (1), Sociologia (1), Arte (1), Computação (2)
 
 **Período ou tema histórico**: História Antiga (8), História Moderna (5), História Contemporânea (4), História do Brasil (11), História da África (4)
 
-**Tipo de material**: Plano de aula (5), Material gratuito (21), Recurso especial (8), Aprender em casa (1), Formação continuada (10)
+**Tipo de material**: Plano de aula (5), Material gratuito (21), Recurso especial (8), Aprender em casa (2), Formação continuada (10)
 
 ## Sem etapa ou modalidade (8)
 - Dossiê de Investigação: Rastros do Passado (aprender em casa)
@@ -46,6 +46,7 @@ Rótulos (categorias e tags) usados nos posts do portal que não correspondem a 
 - educação (2)
 - Educação Científica (2)
 - povos indígenas (2)
+- Singapura (2)
 - Belle Époque (1)
 - Caça-Palavras Educativo (1)
 - Concursos (1)
@@ -66,5 +67,4 @@ Rótulos (categorias e tags) usados nos posts do portal que não correspondem a 
 - Revolta dos Malês (1)
 - riscos (1)
 - Rugendas (1)
-- Singapura (1)
 - vestibulares (1)
