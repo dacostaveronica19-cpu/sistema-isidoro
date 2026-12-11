@@ -1,0 +1,25 @@
+/* Identidade visual do Sistema Isidoro
+   Paleta: azul-petróleo #1A4D54 · terracota #C85A32 (logo) / #B4502B (botões e textos, contraste AA)
+           off-white #F7F5F0 · neutro escuro #222A2B
+   Fontes: Literata (títulos) · Atkinson Hyperlegible (texto) */
+@font-face { font-family: 'Literata'; src: url('/assets/fontes/literata-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Literata'; src: url('/assets/fontes/literata-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Literata'; src: url('/assets/fontes/literata-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Literata'; src: url('/assets/fontes/literata-latin-700-normal.woff2') format('woff2'); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('/assets/fontes/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('/assets/fontes/atkinson-hyperlegible-latin-400-italic.woff2') format('woff2'); font-weight: 400 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('/assets/fontes/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('/assets/fontes/atkinson-hyperlegible-latin-700-italic.woff2') format('woff2'); font-weight: 600 800; font-style: italic; font-display: swap; }
+
+:root {
+  --petroleo: #1A4D54; --petroleo-escuro: #123A40; --petroleo-claro: #E3ECEC;
+  --terracota: #C85A32; --terracota-texto: #B4502B;
+  --off-white: #F7F5F0; --tinta: #222A2B;
+}
+body { font-size: 17px; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .font-serif { letter-spacing: -0.01em; }
+/* Faixa terracota sob o cabeçalho: assinatura discreta da marca */
+header.sticky { border-bottom: 1px solid rgba(26,77,84,.12) !important; box-shadow: inset 0 -3px 0 var(--terracota); }
+.bg-terracota:hover { background-color: #9C4524 !important; opacity: 1 !important; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--terracota); outline-offset: 2px; }
+::selection { background: #F3D9CC; color: var(--tinta); }

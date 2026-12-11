@@ -36,7 +36,7 @@
   }
 
   // ---------- conteúdo ----------
-  const VERDE = '3F5B50';
+  const VERDE = '1A4D54';
   function run(t, o = {}) {
     const rp = (o.b ? '<w:b/>' : '') + (o.i ? '<w:i/>' : '') + (o.cor ? `<w:color w:val="${o.cor}"/>` : '') + (o.tam ? `<w:sz w:val="${o.tam}"/><w:szCs w:val="${o.tam}"/>` : '') + (o.fonte ? `<w:rFonts w:ascii="${o.fonte}" w:hAnsi="${o.fonte}"/>` : '');
     return String(t).split('\n').map((linha, k) => (k ? '<w:r><w:br/></w:r>' : '') + `<w:r>${rp ? `<w:rPr>${rp}</w:rPr>` : ''}<w:t xml:space="preserve">${x(linha)}</w:t></w:r>`).join('');

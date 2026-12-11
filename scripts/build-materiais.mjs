@@ -269,7 +269,9 @@ ${consentAndGtm}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a7c6f'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/assets/marca/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/marca/icone-32.png">
+<link rel="apple-touch-icon" href="/assets/marca/icone-180.png">
 <meta property="og:type" content="${ogType}">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Sistema Isidoro">
@@ -322,22 +324,22 @@ function materialPage(m) {
   const buyBox = typeInfo.paid && (price || buy) ? `
 <div class="mb-8 rounded-xl border border-black/10 bg-white p-5">
 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-<div>${price ? `<p class="text-2xl font-bold font-serif text-[#34322d]">${esc(price)}</p>` : ''}<p class="text-sm text-[#5e5e5b]">Material pago${buy ? `, vendido pela ${platformOf(buy)}` : ''}.</p></div>
-${buy ? `<a href="${esc(buy)}" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-6 py-3 bg-sage text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity">Comprar na ${platformOf(buy)}<span class="sr-only"> (abre em nova aba)</span></a>` : ''}
+<div>${price ? `<p class="text-2xl font-bold font-serif text-[#222A2B]">${esc(price)}</p>` : ''}<p class="text-sm text-[#4A5254]">Material pago${buy ? `, vendido pela ${platformOf(buy)}` : ''}.</p></div>
+${buy ? `<a href="${esc(buy)}" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-6 py-3 bg-terracota text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity">Comprar na ${platformOf(buy)}<span class="sr-only"> (abre em nova aba)</span></a>` : ''}
 </div>${inclui.length ? `
 <div class="mt-5 border-t border-black/10 pt-4">
-<h2 class="text-sm font-semibold text-[#34322d]">O que vem no pacote</h2>
-<ul class="mt-2 list-disc pl-5 space-y-1 text-sm text-[#5e5e5b]">${inclui.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+<h2 class="text-sm font-semibold text-[#222A2B]">O que vem no pacote</h2>
+<ul class="mt-2 list-disc pl-5 space-y-1 text-sm text-[#4A5254]">${inclui.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
 </div>` : ''}
 </div>` : '';
   const jogoBox = jogo ? `
 <div class="mb-8 rounded-xl border border-black/10 bg-white p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-<div><p class="text-lg font-bold font-serif text-[#34322d]">${esc(jogo.titulo)}</p><p class="text-sm text-[#5e5e5b]">Jogo gratuito, direto no navegador.</p></div>
-<a href="${esc(jogo.caminho)}" class="inline-flex justify-center items-center px-6 py-3 bg-sage text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity">Jogar agora</a>
+<div><p class="text-lg font-bold font-serif text-[#222A2B]">${esc(jogo.titulo)}</p><p class="text-sm text-[#4A5254]">Jogo gratuito, direto no navegador.</p></div>
+<a href="${esc(jogo.caminho)}" class="inline-flex justify-center items-center px-6 py-3 bg-terracota text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity">Jogar agora</a>
 </div>` : '';
   const featured = httpsUrl(post.featured_image) ? `<div class="mb-8"><img src="${esc(httpsUrl(post.featured_image))}" alt="" loading="lazy" class="w-full max-h-[32rem] object-cover rounded-xl"></div>` : '';
-  const facetLinks = FILTROS.grupos.flatMap((g) => (m.facets[g.id] || []).map((v) => `<a href="/materiais/${g.id}/${v}/" class="inline-block px-2 py-0.5 rounded-full bg-[#f1f1ef] text-xs text-[#5e5e5b] hover:bg-sage hover:text-white normal-case tracking-normal">${esc(valorPorSlug(g.id, v).nome)}</a>`));
-  const chips = (facetLinks.length ? facetLinks : labels.map((n) => `<span class="inline-block px-2 py-0.5 rounded-full bg-[#f1f1ef] text-xs text-[#5e5e5b] normal-case tracking-normal">${esc(n)}</span>`)).join(' ');
+  const facetLinks = FILTROS.grupos.flatMap((g) => (m.facets[g.id] || []).map((v) => `<a href="/materiais/${g.id}/${v}/" class="inline-block px-2 py-0.5 rounded-full bg-[#EEEBE3] text-xs text-[#4A5254] hover:bg-sage hover:text-white normal-case tracking-normal">${esc(valorPorSlug(g.id, v).nome)}</a>`));
+  const chips = (facetLinks.length ? facetLinks : labels.map((n) => `<span class="inline-block px-2 py-0.5 rounded-full bg-[#EEEBE3] text-xs text-[#4A5254] normal-case tracking-normal">${esc(n)}</span>`)).join(' ');
 
   const main = `<main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
 <div class="max-w-3xl mx-auto">
@@ -348,11 +350,11 @@ ${buy ? `<a href="${esc(buy)}" target="_blank" rel="noopener noreferrer" class="
 <article>
 <header class="mb-8 border-b border-black/10 pb-6">
 <p class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sage mb-3">${esc(typeInfo.label)} ${chips}</p>
-<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#34322d]">${esc(title)}</h1>
-${dateText ? `<p class="mt-4 text-sm text-[#6b6a66]">${esc(dateText)}</p>` : ''}
+<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#222A2B]">${esc(title)}</h1>
+${dateText ? `<p class="mt-4 text-sm text-[#5C6466]">${esc(dateText)}</p>` : ''}
 </header>${buyBox}${jogoBox}
 ${featured}
-<div class="article-prose text-base leading-8 text-[#34322d]">
+<div class="article-prose text-base leading-8 text-[#222A2B]">
 ${body}
 </div>${!typeInfo.paid && (m.facets.etapa || []).includes('eja') && slug !== CAPTACAO.material ? ofertaBox() : ''}
 </article>
@@ -375,10 +377,10 @@ const chipBase = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bord
 function itemCard(i, { showChips = true } = {}) {
   const tags = [TYPES[i.key].label, ...(i.formacao && i.key !== 'formacao' ? [TYPES.formacao.label] : []), ...FILTROS.grupos.flatMap((g) => (i.facets[g.id] || []).map((v) => valorPorSlug(g.id, v).nome))];
   return `<li class="rounded-xl bg-white border border-black/5 p-5" data-tipo="${i.key}${i.formacao && i.key !== 'formacao' ? ' formacao' : ''}"${FILTROS.grupos.map((g) => ` data-${g.id}="${(i.facets[g.id] || []).join(' ')}"`).join('')}>
-${showChips ? `<p class="text-xs text-[#6b6a66]">${tags.map(esc).join(' · ')}</p>` : ''}
+${showChips ? `<p class="text-xs text-[#5C6466]">${tags.map(esc).join(' · ')}</p>` : ''}
 <a href="/materiais/${encodeURIComponent(i.slug)}/" class="mt-1 block text-xl font-bold font-serif text-sage hover:underline">${esc(i.title)}</a>
-<p class="mt-1 text-sm text-[#5e5e5b]">${esc(i.description)}</p>${i.price ? `
-<p class="mt-2 text-base font-bold font-serif text-[#34322d]">${esc(i.price)}</p>` : ''}
+<p class="mt-1 text-sm text-[#4A5254]">${esc(i.description)}</p>${i.price ? `
+<p class="mt-2 text-base font-bold font-serif text-[#222A2B]">${esc(i.price)}</p>` : ''}
 </li>`;
 }
 
@@ -419,7 +421,7 @@ const HUB_SCRIPT = `<script>
       var on = sel[c.dataset.grupo].indexOf(c.dataset.valor) !== -1;
       c.setAttribute('aria-pressed', String(on));
       c.classList.toggle('bg-sage', on); c.classList.toggle('text-white', on); c.classList.toggle('border-sage', on);
-      c.classList.toggle('bg-white', !on); c.classList.toggle('text-[#34322d]', !on); c.classList.toggle('border-black/15', !on);
+      c.classList.toggle('bg-white', !on); c.classList.toggle('text-[#222A2B]', !on); c.classList.toggle('border-black/15', !on);
     });
     contagem.textContent = n + (n === 1 ? ' material' : ' materiais');
     vazio.hidden = n !== 0; vazio.classList.toggle('hidden', n !== 0);
@@ -444,29 +446,29 @@ const HUB_SCRIPT = `<script>
 function hubPage(items) {
   const grupos = facetas(items);
   const painel = grupos.map((g) => `<fieldset class="mt-5">
-<legend class="text-xs font-semibold uppercase tracking-wider text-[#6b6a66]">${esc(g.titulo)}</legend>
+<legend class="text-xs font-semibold uppercase tracking-wider text-[#5C6466]">${esc(g.titulo)}</legend>
 <div class="mt-2 flex flex-wrap gap-2">
-${g.valores.map((v) => `<button type="button" data-chip data-grupo="${g.id}" data-valor="${esc(v.slug)}" aria-pressed="false" class="${chipBase} bg-white text-[#34322d] border-black/15 hover:border-sage">${esc(v.nome)} <span class="text-xs opacity-70">${v.total}</span></button>`).join('\n')}
+${g.valores.map((v) => `<button type="button" data-chip data-grupo="${g.id}" data-valor="${esc(v.slug)}" aria-pressed="false" class="${chipBase} bg-white text-[#222A2B] border-black/15 hover:border-sage">${esc(v.nome)} <span class="text-xs opacity-70">${v.total}</span></button>`).join('\n')}
 </div>
 </fieldset>`).join('\n');
   const main = `<main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
 <div class="max-w-3xl mx-auto">
 <nav aria-label="Navegação" class="mb-8 text-sm font-medium"><a href="/" class="text-sage hover:underline">← Voltar ao portal</a></nav>
-<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#34322d]">Todos os materiais</h1>
-<p class="mt-4 text-base text-[#5e5e5b]">Planos de aula, materiais gratuitos e recursos especiais do Sistema Isidoro. Os filtros combinam entre grupos: por exemplo, EJA e História Antiga mostra o que atende às duas escolhas.</p>
+<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#222A2B]">Todos os materiais</h1>
+<p class="mt-4 text-base text-[#4A5254]">Planos de aula, materiais gratuitos e recursos especiais do Sistema Isidoro. Os filtros combinam entre grupos: por exemplo, EJA e História Antiga mostra o que atende às duas escolhas.</p>
 ${ofertaBox()}
 <div class="mt-6 rounded-xl border border-black/10 bg-white p-5">
-<h2 class="text-lg font-bold font-serif text-[#34322d]">Filtrar</h2>
+<h2 class="text-lg font-bold font-serif text-[#222A2B]">Filtrar</h2>
 ${painel}
 <div class="mt-5 flex items-center justify-between gap-4">
-<p id="contagem" class="text-sm font-medium text-[#34322d]" aria-live="polite">${items.length} materiais</p>
+<p id="contagem" class="text-sm font-medium text-[#222A2B]" aria-live="polite">${items.length} materiais</p>
 <button type="button" id="limpar-filtros" class="text-sm text-sage underline hidden" hidden>Limpar filtros</button>
 </div>
 </div>
 <ul id="lista-materiais" class="mt-8 space-y-4">
 ${items.map((i) => itemCard(i)).join('\n')}
 </ul>
-<p id="sem-resultado" class="mt-8 text-center text-[#5e5e5b] hidden" hidden>Nenhum material combina com essas escolhas. Tente retirar um filtro.</p>
+<p id="sem-resultado" class="mt-8 text-center text-[#4A5254] hidden" hidden>Nenhum material combina com essas escolhas. Tente retirar um filtro.</p>
 </div>
 </main>`;
   return pageShell({
@@ -489,24 +491,24 @@ function comecePage(items) {
   const loja = items.filter((i) => i.key === 'recursos');
   const main = `<main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
 <div class="max-w-2xl mx-auto">
-<p class="text-sm text-[#6b6a66]">Materiais de <a href="${SITE}/" class="text-sage hover:underline">${esc(AUTHOR)}</a>, do Sistema Isidoro</p>
-<h1 class="mt-3 text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#34322d]">${esc(c.titulo)}</h1>
-<p class="mt-4 text-base text-[#5e5e5b]">${esc(c.subtitulo)}</p>
+<p class="text-sm text-[#5C6466]">Materiais de <a href="${SITE}/" class="text-sage hover:underline">${esc(AUTHOR)}</a>, do Sistema Isidoro</p>
+<h1 class="mt-3 text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#222A2B]">${esc(c.titulo)}</h1>
+<p class="mt-4 text-base text-[#4A5254]">${esc(c.subtitulo)}</p>
 <div class="mt-8 rounded-xl border border-black/10 bg-white p-5 sm:p-6">
-<h2 class="text-sm font-semibold text-[#34322d]">O que a coleção contém</h2>
-<ul class="mt-2 list-disc pl-5 space-y-1 text-sm text-[#5e5e5b]">${lista(c.contem)}</ul>
-<h2 class="mt-5 text-sm font-semibold text-[#34322d]">Para quem</h2>
-<p class="mt-1 text-sm text-[#5e5e5b]">${esc(c.para_quem)}</p>
-<h2 class="mt-5 text-sm font-semibold text-[#34322d]">Como funciona</h2>
-<p class="mt-1 text-sm text-[#5e5e5b]">${esc(inscricao ? c.como_funciona_com_inscricao : c.como_funciona_sem_inscricao)}</p>
-<a href="${esc(destino)}"${inscricao ? ' target="_blank" rel="noopener noreferrer"' : ''} class="mt-6 w-full inline-flex justify-center items-center px-6 py-3 bg-sage text-white text-base font-medium rounded-lg hover:opacity-90 transition-opacity">${esc(inscricao ? c.chamada_com_inscricao : c.chamada_sem_inscricao)}${inscricao ? '<span class="sr-only"> (abre em nova aba)</span>' : ''}</a>
-${inscricao ? `<p class="mt-3 text-xs text-[#6b6a66]">${esc(c.aviso_privacidade)} <a href="/privacidade.html" class="underline">Política de privacidade</a>.</p>` : ''}
+<h2 class="text-sm font-semibold text-[#222A2B]">O que a coleção contém</h2>
+<ul class="mt-2 list-disc pl-5 space-y-1 text-sm text-[#4A5254]">${lista(c.contem)}</ul>
+<h2 class="mt-5 text-sm font-semibold text-[#222A2B]">Para quem</h2>
+<p class="mt-1 text-sm text-[#4A5254]">${esc(c.para_quem)}</p>
+<h2 class="mt-5 text-sm font-semibold text-[#222A2B]">Como funciona</h2>
+<p class="mt-1 text-sm text-[#4A5254]">${esc(inscricao ? c.como_funciona_com_inscricao : c.como_funciona_sem_inscricao)}</p>
+<a href="${esc(destino)}"${inscricao ? ' target="_blank" rel="noopener noreferrer"' : ''} class="mt-6 w-full inline-flex justify-center items-center px-6 py-3 bg-terracota text-white text-base font-medium rounded-lg hover:opacity-90 transition-opacity">${esc(inscricao ? c.chamada_com_inscricao : c.chamada_sem_inscricao)}${inscricao ? '<span class="sr-only"> (abre em nova aba)</span>' : ''}</a>
+${inscricao ? `<p class="mt-3 text-xs text-[#5C6466]">${esc(c.aviso_privacidade)} <a href="/privacidade.html" class="underline">Política de privacidade</a>.</p>` : ''}
 </div>
-${loja.length ? `<h2 class="mt-12 text-2xl font-bold font-serif text-[#34322d]">Materiais da loja</h2>
+${loja.length ? `<h2 class="mt-12 text-2xl font-bold font-serif text-[#222A2B]">Materiais da loja</h2>
 <ul class="mt-4 space-y-4">
 ${loja.map((i) => itemCard(i, { showChips: false })).join('\n')}
 </ul>` : ''}
-<h2 class="mt-12 text-2xl font-bold font-serif text-[#34322d]">Mais materiais</h2>
+<h2 class="mt-12 text-2xl font-bold font-serif text-[#222A2B]">Mais materiais</h2>
 <ul class="mt-4 space-y-2 text-base">
 <li><a href="/materiais/" class="text-sage hover:underline">Todos os materiais</a>, com filtros por etapa, componente curricular e período histórico</li>
 ${items.some((i) => i.formacao) ? '<li><a href="/formacao-continuada/" class="text-sage hover:underline">Formação continuada</a>, textos para professores</li>' : ''}
@@ -527,7 +529,7 @@ ${items.some((i) => i.formacao) ? '<li><a href="/formacao-continuada/" class="te
 // Aviso que leva à página /comece/, usado na lista de materiais e nas páginas gratuitas da EJA.
 function ofertaBox() {
   return `<div class="mt-6 rounded-xl border border-sage/30 bg-white p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-<p class="text-sm text-[#34322d]">${esc(CAPTACAO.titulo)}</p>
+<p class="text-sm text-[#222A2B]">${esc(CAPTACAO.titulo)}</p>
 <a href="/comece/" class="shrink-0 inline-flex justify-center items-center px-5 py-2.5 border border-sage text-sage text-sm font-medium rounded-lg hover:bg-sage/5">Saber mais</a>
 </div>`;
 }
@@ -540,12 +542,12 @@ function casaPage(items) {
   const main = `<main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
 <div class="max-w-3xl mx-auto">
 <nav aria-label="Navegação" class="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium"><a href="/" class="text-sage hover:underline">← Voltar ao portal</a><a href="/materiais/" class="text-sage hover:underline">Todos os materiais</a></nav>
-<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#34322d]">Aprender em casa</h1>
-<p class="mt-4 text-base text-[#5e5e5b]">${esc(CASA_TEXTO)}</p>
-<p class="mt-3 text-sm text-[#6b6a66]">Materiais de ${esc(AUTHOR)}, professora de História, com as respostas no fim de cada caderno para a família acompanhar.</p>
+<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#222A2B]">Aprender em casa</h1>
+<p class="mt-4 text-base text-[#4A5254]">${esc(CASA_TEXTO)}</p>
+<p class="mt-3 text-sm text-[#5C6466]">Materiais de ${esc(AUTHOR)}, professora de História, com as respostas no fim de cada caderno para a família acompanhar.</p>
 ${lista.length ? `<ul class="mt-8 space-y-4">
 ${lista.map((i) => itemCard(i, { showChips: false })).join('\n')}
-</ul>` : '<p class="mt-8 rounded-xl border border-black/10 bg-white p-5 text-[#5e5e5b]">Os primeiros materiais desta seção estão a caminho.</p>'}
+</ul>` : '<p class="mt-8 rounded-xl border border-black/10 bg-white p-5 text-[#4A5254]">Os primeiros materiais desta seção estão a caminho.</p>'}
 </div>
 </main>`;
   return pageShell({
@@ -564,8 +566,8 @@ function formacaoPage(items) {
   const main = `<main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
 <div class="max-w-3xl mx-auto">
 <nav aria-label="Navegação" class="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium"><a href="/" class="text-sage hover:underline">← Voltar ao portal</a><a href="/materiais/" class="text-sage hover:underline">Todos os materiais</a></nav>
-<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#34322d]">Formação continuada</h1>
-<p class="mt-4 text-base text-[#5e5e5b]">Textos para professores: estudos sobre a EJA, inclusão, educação para as relações étnico-raciais e inteligência artificial na escola. ${lista.length} ${lista.length === 1 ? 'texto' : 'textos'}.</p>
+<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#222A2B]">Formação continuada</h1>
+<p class="mt-4 text-base text-[#4A5254]">Textos para professores: estudos sobre a EJA, inclusão, educação para as relações étnico-raciais e inteligência artificial na escola. ${lista.length} ${lista.length === 1 ? 'texto' : 'textos'}.</p>
 <ul class="mt-8 space-y-4">
 ${lista.map((i) => itemCard(i)).join('\n')}
 </ul>
@@ -589,12 +591,12 @@ function landingPage(grupo, valor, items, grupos) {
   const main = `<main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
 <div class="max-w-3xl mx-auto">
 <nav aria-label="Navegação" class="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium"><a href="/" class="text-sage hover:underline">← Voltar ao portal</a><a href="/materiais/" class="text-sage hover:underline">Todos os materiais, com filtros</a></nav>
-<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#34322d]">${esc(titulo)}</h1>
-<p class="mt-4 text-base text-[#5e5e5b]">${lista.length} ${lista.length === 1 ? 'material' : 'materiais'} do Sistema Isidoro: planos de aula, atividades e recursos de ${esc(valor.nome)}.</p>
+<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#222A2B]">${esc(titulo)}</h1>
+<p class="mt-4 text-base text-[#4A5254]">${lista.length} ${lista.length === 1 ? 'material' : 'materiais'} do Sistema Isidoro: planos de aula, atividades e recursos de ${esc(valor.nome)}.</p>
 <ul class="mt-8 space-y-4">
 ${lista.map((i) => itemCard(i)).join('\n')}
 </ul>
-${outros.length ? `<section class="mt-12 border-t border-black/10 pt-6"><h2 class="text-lg font-bold font-serif text-[#34322d]">${esc(grupo.titulo)}: outras opções</h2><p class="mt-3 flex flex-wrap gap-2">${outros.map((v) => `<a href="/materiais/${grupo.id}/${v.slug}/" class="${chipBase} bg-white text-[#34322d] border-black/15 hover:border-sage">${esc(v.nome)}</a>`).join(' ')}</p></section>` : ''}
+${outros.length ? `<section class="mt-12 border-t border-black/10 pt-6"><h2 class="text-lg font-bold font-serif text-[#222A2B]">${esc(grupo.titulo)}: outras opções</h2><p class="mt-3 flex flex-wrap gap-2">${outros.map((v) => `<a href="/materiais/${grupo.id}/${v.slug}/" class="${chipBase} bg-white text-[#222A2B] border-black/15 hover:border-sage">${esc(v.nome)}</a>`).join(' ')}</p></section>` : ''}
 </div>
 </main>`;
   return {
@@ -628,12 +630,12 @@ function cartaoInicio(i, key) {
   const preco = loja ? i.price : '';
   const comprar = loja ? i.buy : '';
   const btnBase = 'w-full inline-flex justify-center items-center px-4 py-2.5 text-sm font-medium rounded-lg transition-opacity';
-  const labels = i.labels.map((n) => `<span class="inline-block px-2 py-0.5 rounded-full bg-[#f1f1ef] text-xs text-[#5e5e5b]">${esc(n)}</span>`).join('');
+  const labels = i.labels.map((n) => `<span class="inline-block px-2 py-0.5 rounded-full bg-[#EEEBE3] text-xs text-[#4A5254]">${esc(n)}</span>`).join('');
   return `<div data-estatico class="bg-white rounded-xl overflow-hidden shadow-sm border border-black/5 flex flex-col justify-between hover:shadow-md transition-shadow duration-200">
 <div><div class="h-48 w-full bg-gray-100 relative"><img src="${esc(i.image)}" alt="" class="w-full h-full object-cover" loading="lazy" onerror="this.src='${DEFAULT_IMAGE}';"></div>
-<div class="p-6"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-semibold text-sage uppercase tracking-wider">${esc(ui.type)}</span>${labels}</div><h3 class="text-xl font-bold font-serif mt-3 text-[#34322d] leading-snug">${esc(i.title)}</h3>
-<p class="text-sm text-[#5e5e5b] mt-3 line-clamp-3">${esc(i.description)}</p></div></div>
-<div class="p-6 pt-0 mt-auto space-y-3">${preco ? `<p class="text-xl font-bold font-serif text-[#34322d]">${esc(preco)}</p>` : ''}<a href="/materiais/${encodeURIComponent(i.slug)}/" class="${btnBase} ${comprar ? 'border border-sage text-sage hover:bg-sage/5' : 'bg-sage text-white hover:opacity-90'}">${esc(ui.primary)}</a>${comprar ? `<a href="${esc(comprar)}" target="_blank" rel="noopener noreferrer" class="${btnBase} bg-sage text-white hover:opacity-90">Comprar na ${platformOf(comprar)}<span class="sr-only"> (abre em nova aba)</span></a>` : ''}</div>
+<div class="p-6"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-semibold text-sage uppercase tracking-wider">${esc(ui.type)}</span>${labels}</div><h3 class="text-xl font-bold font-serif mt-3 text-[#222A2B] leading-snug">${esc(i.title)}</h3>
+<p class="text-sm text-[#4A5254] mt-3 line-clamp-3">${esc(i.description)}</p></div></div>
+<div class="p-6 pt-0 mt-auto space-y-3">${preco ? `<p class="text-xl font-bold font-serif text-[#222A2B]">${esc(preco)}</p>` : ''}<a href="/materiais/${encodeURIComponent(i.slug)}/" class="${btnBase} ${comprar ? 'border border-sage text-sage hover:bg-sage/5' : 'bg-sage text-white hover:opacity-90'}">${esc(ui.primary)}</a>${comprar ? `<a href="${esc(comprar)}" target="_blank" rel="noopener noreferrer" class="${btnBase} bg-sage text-white hover:opacity-90">Comprar na ${platformOf(comprar)}<span class="sr-only"> (abre em nova aba)</span></a>` : ''}</div>
 </div>`;
 }
 // Troca o que está entre <!-- lista-estatica:nome --> e <!-- /lista-estatica:nome --> no index.html.
@@ -650,7 +652,7 @@ function paginaInicial(html, items, grupos) {
   const vazio = { casa: 'Nenhum material disponível no momento.', recursos: 'Nenhum recurso exclusivo disponível no momento.', planos: 'Nenhum plano de aula disponível no momento.', downloads: 'Nenhum material gratuito disponível no momento.' };
   for (const key of Object.keys(SECOES_INICIO)) {
     const lista = items.filter((i) => naSecao(i, key));
-    html = trocarBloco(html, key, lista.length ? lista.map((i) => cartaoInicio(i, key)).join('\n') : `<div class="col-span-full text-center py-12 text-sm text-[#6b6a66]">${vazio[key]}</div>`);
+    html = trocarBloco(html, key, lista.length ? lista.map((i) => cartaoInicio(i, key)).join('\n') : `<div class="col-span-full text-center py-12 text-sm text-[#5C6466]">${vazio[key]}</div>`);
     html = html.replace(new RegExp(`(<span[^>]*data-count="${key}"[^>]*>)[^<]*(</span>)`), `$1${lista.length ? `${lista.length} ${lista.length === 1 ? 'material' : 'materiais'}` : ''}$2`);
   }
   // A seção "Aprender em casa" só aparece na página inicial quando tem material publicado.
@@ -658,7 +660,7 @@ function paginaInicial(html, items, grupos) {
     ? html.replace('<section id="aprender-em-casa" class="scroll-mt-20 hidden" hidden>', '<section id="aprender-em-casa" class="scroll-mt-20">')
     : html.replace('<section id="aprender-em-casa" class="scroll-mt-20">', '<section id="aprender-em-casa" class="scroll-mt-20 hidden" hidden>');
   const explorar = grupos.filter((g) => ['etapa', 'componente', 'area'].includes(g.id));
-  html = trocarBloco(html, 'explorar', explorar.map((g) => `<div><h3 class="text-sm font-medium text-[#34322d]">${esc(g.titulo)}</h3><div class="mt-2 flex flex-wrap gap-2">${g.valores.map((v) => `<a href="/materiais/${encodeURIComponent(g.id)}/${encodeURIComponent(v.slug)}/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-black/15 bg-white text-sm text-[#34322d] hover:border-sage transition-colors">${esc(v.nome)} <span class="text-xs opacity-70">${Number(v.total)}</span></a>`).join('')}</div></div>`).join('\n'));
+  html = trocarBloco(html, 'explorar', explorar.map((g) => `<div><h3 class="text-sm font-medium text-[#222A2B]">${esc(g.titulo)}</h3><div class="mt-2 flex flex-wrap gap-2">${g.valores.map((v) => `<a href="/materiais/${encodeURIComponent(g.id)}/${encodeURIComponent(v.slug)}/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-black/15 bg-white text-sm text-[#222A2B] hover:border-sage transition-colors">${esc(v.nome)} <span class="text-xs opacity-70">${Number(v.total)}</span></a>`).join('')}</div></div>`).join('\n'));
   // A caixa "Explorar os materiais" só aparece quando tem conteúdo.
   html = explorar.length
     ? html.replace('<div id="explorar" class="mt-8 hidden" hidden>', '<div id="explorar" class="mt-8">')
