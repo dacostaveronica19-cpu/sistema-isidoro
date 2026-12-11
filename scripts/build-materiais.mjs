@@ -750,6 +750,8 @@ ${[...usoRotulos].filter(([l]) => !rotuloClassificado(l)).sort((a, b) => b[1] - 
 
 const urls = [
   `<url><loc>${SITE}/</loc></url>`,
+  // I-BNCC: ferramenta gratuita de planejamento, com prioridade alta.
+  `<url><loc>${SITE}/ibncc/</loc><priority>0.9</priority></url>`,
   `<url><loc>${SITE}/materiais/</loc></url>`,
   `<url><loc>${SITE}/comece/</loc></url>`,
   ...JOGOS.filter((j) => existsSync(join(ROOT, j.caminho, 'index.html'))).map((j) => `<url><loc>${SITE}${j.caminho}</loc></url>`),
