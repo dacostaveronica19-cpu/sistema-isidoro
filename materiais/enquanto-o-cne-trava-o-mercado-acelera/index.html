@@ -27,7 +27,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>Enquanto o CNE trava, o mercado acelera | Sistema Isidoro</title>
 <meta name="description" content="Enquanto o Conselho Nacional de Educação gastava uma semana desenhando os limites do que uma criança de 8 anos pode fazer sozinha com um chatbot, Google…">
 <link rel="canonical" href="https://sistemaisidoro.com.br/materiais/enquanto-o-cne-trava-o-mercado-acelera/">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a7c6f'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/assets/marca/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/marca/icone-32.png">
+<link rel="apple-touch-icon" href="/assets/marca/icone-180.png">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Sistema Isidoro">
@@ -40,41 +42,46 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Tailwind CSS CDN -->
 <script src="https://cdn.tailwindcss.com"></script>
 <!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = { theme: { extend: { colors: {
+  sage: '#1A4D54', petroleo: '#1A4D54', terracota: '#B4502B', 'terracota-logo': '#C85A32'
+} } } };
+</script>
+<link rel="preload" href="/assets/fontes/literata-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/marca/marca.css">
 <style>
-body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-.font-serif { font-family: 'Crimson Text', serif; }
-.bg-sage { background-color: #5a7c6f; }
-.text-sage { color: #5a7c6f; }
-.border-sage { border-color: #5a7c6f; }
+body { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; scroll-behavior: smooth; }
+.font-serif { font-family: 'Literata', Georgia, serif; }
+.bg-sage { background-color: #1A4D54; }
+.text-sage { color: #1A4D54; }
+.border-sage { border-color: #1A4D54; }
 .article-prose > * + * { margin-top: 1.25rem; }
-.article-prose h2, .article-prose h3, .article-prose h4 { font-family: 'Crimson Text', serif; font-weight: 700; line-height: 1.25; margin-top: 2rem; }
+.article-prose h2, .article-prose h3, .article-prose h4 { font-family: 'Literata', Georgia, serif; font-weight: 700; line-height: 1.25; margin-top: 2rem; }
 .article-prose h2 { font-size: 2rem; }
 .article-prose h3 { font-size: 1.6rem; }
 .article-prose h4 { font-size: 1.3rem; }
-.article-prose a { color: #5a7c6f; text-decoration: underline; }
+.article-prose a { color: #1A4D54; text-decoration: underline; }
 .article-prose ul { list-style: disc; padding-left: 1.5rem; }
 .article-prose ol { list-style: decimal; padding-left: 1.5rem; }
-.article-prose blockquote { border-left: 3px solid #5a7c6f; padding-left: 1rem; color: #5e5e5b; }
+.article-prose blockquote { border-left: 3px solid #1A4D54; padding-left: 1rem; color: #4A5254; }
 .article-prose img { max-width: 100%; height: auto; margin: 1.5rem auto; border-radius: .5rem; }
 .article-prose figure { margin: 1.5rem 0; }
 .article-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .article-prose th, .article-prose td { border: 1px solid #ddd; padding: .5rem .75rem; }
 </style>
 </head>
-<body class="bg-[#f8f8f7] text-[#34322d] min-h-screen flex flex-col">
+<body class="bg-[#F7F5F0] text-[#222A2B] min-h-screen flex flex-col">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WNL8HLW5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="bg-white border-b border-black/10 sticky top-0 z-50">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="h-16 flex items-center justify-between">
-<a href="/" id="logo-link" class="font-serif text-2xl font-bold tracking-tight text-[#34322d]">
-Sistema <span class="text-sage">Isidoro</span>
+<a href="/" id="logo-link" class="flex items-center shrink-0" aria-label="Sistema Isidoro, página inicial">
+<img src="/assets/marca/logo-horizontal.svg" alt="Sistema Isidoro" width="160" height="40" class="h-10 w-auto">
 </a>
 
 <!-- Botão do Menu Mobile (Visível apenas em telas pequenas) -->
-<button id="mobile-menu-btn" class="md:hidden p-2 text-[#5e5e5b] hover:text-sage focus:outline-none" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+<button id="mobile-menu-btn" class="md:hidden p-2 text-[#4A5254] hover:text-sage focus:outline-none" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
 </svg>
@@ -82,26 +89,26 @@ Sistema <span class="text-sage">Isidoro</span>
 
 <!-- Menu Desktop (Oculto em telas pequenas) -->
 <nav class="hidden md:flex space-x-5 lg:space-x-8 text-sm font-medium">
-<a href="https://academiaisidoro.wordpress.com/" class="text-[#5e5e5b] hover:text-sage transition-colors">Blog</a>
-<a href="/#recursos-digitais" class="text-[#5e5e5b] hover:text-sage transition-colors">Jogos</a>
-<a href="/#planos-de-aula" class="text-[#5e5e5b] hover:text-sage transition-colors">Planos de Aula</a>
-<a href="/#downloads-gratuitos" class="text-[#5e5e5b] hover:text-sage transition-colors">Materiais Gratuitos</a>
-<a href="/#recursos-especiais" class="text-[#5e5e5b] hover:text-sage transition-colors">Loja</a>
-<a href="/aprender-em-casa/" class="text-[#5e5e5b] hover:text-sage transition-colors">Aprender em casa</a>
-<a href="/formacao-continuada/" class="text-[#5e5e5b] hover:text-sage transition-colors">Formação Continuada</a>
+<a href="https://academiaisidoro.wordpress.com/" class="text-[#4A5254] hover:text-sage transition-colors">Blog</a>
+<a href="/#recursos-digitais" class="text-[#4A5254] hover:text-sage transition-colors">Jogos</a>
+<a href="/#planos-de-aula" class="text-[#4A5254] hover:text-sage transition-colors">Planos de Aula</a>
+<a href="/#downloads-gratuitos" class="text-[#4A5254] hover:text-sage transition-colors">Materiais Gratuitos</a>
+<a href="/#recursos-especiais" class="text-[#4A5254] hover:text-sage transition-colors">Loja</a>
+<a href="/aprender-em-casa/" class="text-[#4A5254] hover:text-sage transition-colors">Aprender em casa</a>
+<a href="/formacao-continuada/" class="text-[#4A5254] hover:text-sage transition-colors">Formação Continuada</a>
 </nav>
 </div>
 </div>
 
 <!-- Menu Mobile (Injetado verticalmente, oculto por padrão) -->
-<nav id="mobile-menu" class="hidden md:hidden border-t border-black/5 bg-[#fafafa] px-4 pt-2 pb-4 space-y-3 text-sm font-medium shadow-inner">
-<a href="https://academiaisidoro.wordpress.com/" class="block text-[#5e5e5b] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Blog</a>
-<a href="/#recursos-digitais" class="block text-[#5e5e5b] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Jogos</a>
-<a href="/#planos-de-aula" class="block text-[#5e5e5b] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Planos de Aula</a>
-<a href="/#downloads-gratuitos" class="block text-[#5e5e5b] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Materiais Gratuitos</a>
-<a href="/#recursos-especiais" class="block text-[#5e5e5b] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Loja</a>
-<a href="/aprender-em-casa/" class="block text-[#5e5e5b] hover:text-sage py-1.5 transition-colors">Aprender em casa</a>
-<a href="/formacao-continuada/" class="block text-[#5e5e5b] hover:text-sage py-1.5 transition-colors">Formação Continuada</a>
+<nav id="mobile-menu" class="hidden md:hidden border-t border-black/5 bg-[#FBFAF6] px-4 pt-2 pb-4 space-y-3 text-sm font-medium shadow-inner">
+<a href="https://academiaisidoro.wordpress.com/" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Blog</a>
+<a href="/#recursos-digitais" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Jogos</a>
+<a href="/#planos-de-aula" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Planos de Aula</a>
+<a href="/#downloads-gratuitos" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Materiais Gratuitos</a>
+<a href="/#recursos-especiais" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors" onclick="toggleMobileMenu()">Loja</a>
+<a href="/aprender-em-casa/" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors">Aprender em casa</a>
+<a href="/formacao-continuada/" class="block text-[#4A5254] hover:text-sage py-1.5 transition-colors">Formação Continuada</a>
 </nav>
 </header>
 <main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -113,12 +120,12 @@ Sistema <span class="text-sage">Isidoro</span>
 </nav>
 <article>
 <header class="mb-8 border-b border-black/10 pb-6">
-<p class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sage mb-3">Formação continuada <span class="inline-block px-2 py-0.5 rounded-full bg-[#f1f1ef] text-xs text-[#5e5e5b] normal-case tracking-normal">Inteligência Artificial</span></p>
-<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#34322d]">Enquanto o CNE trava, o mercado acelera</h1>
-<p class="mt-4 text-sm text-[#6b6a66]">7 de setembro de 2026</p>
+<p class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sage mb-3">Formação continuada <span class="inline-block px-2 py-0.5 rounded-full bg-[#EEEBE3] text-xs text-[#4A5254] normal-case tracking-normal">Inteligência Artificial</span></p>
+<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#222A2B]">Enquanto o CNE trava, o mercado acelera</h1>
+<p class="mt-4 text-sm text-[#5C6466]">7 de setembro de 2026</p>
 </header>
 <div class="mb-8"><img src="https://academiaisidoro.wordpress.com/wp-content/uploads/2026/09/gemini_generated_image_ezdtjdezdtjdezdt.jpg" alt="" loading="lazy" class="w-full max-h-[32rem] object-cover rounded-xl"></div>
-<div class="article-prose text-base leading-8 text-[#34322d]">
+<div class="article-prose text-base leading-8 text-[#222A2B]">
 
 <p class="wp-block-paragraph">Enquanto o Conselho Nacional de Educação gastava uma semana desenhando os limites do que uma criança de 8 anos pode fazer sozinha com um chatbot, Google, Khan Academy e MagicSchool lançavam, quase ao mesmo tempo, um pacote de novidades que caminha na direção oposta: mais automação, mais delegação, mais “inteligência” decidindo por quem ensina.</p>
 
@@ -148,24 +155,24 @@ Sistema <span class="text-sage">Isidoro</span>
 </main>
 <footer class="bg-white border-t border-black/10 py-8 mt-12">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-<div class="text-xs text-[#6b6a66]">
+<div class="text-xs text-[#5C6466]">
 <p>&copy; 2026 Sistema Isidoro. Todos os direitos reservados.</p>
 <p class="mt-1"><a href="/materiais/" class="hover:text-sage underline">Todos os materiais</a> · <a href="/privacidade.html" class="hover:text-sage underline">Política de privacidade</a> · <button type="button" id="gerenciar-cookies" class="hover:text-sage underline">Gerenciar cookies</button></p>
 </div>
-<div class="text-xs text-[#6b6a66]">
-<p>Desenvolvedora: <span class="font-medium text-[#34322d]">Verônica Silveira</span> (<a href="mailto:dacostaveronica19@gmail.com" class="hover:text-sage underline">dacostaveronica19@gmail.com</a>)</p>
+<div class="text-xs text-[#5C6466]">
+<p>Desenvolvedora: <span class="font-medium text-[#222A2B]">Verônica Silveira</span> (<a href="mailto:dacostaveronica19@gmail.com" class="hover:text-sage underline">dacostaveronica19@gmail.com</a>)</p>
 </div>
 </div>
 </footer>
 <!-- Aviso de cookies -->
 <div id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" class="hidden fixed inset-x-0 bottom-0 z-[60] bg-white border-t border-black/10 shadow-lg" hidden>
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center gap-4">
-<div class="text-sm text-[#34322d] md:flex-1">
+<div class="text-sm text-[#222A2B] md:flex-1">
 <p id="cookie-title" class="font-semibold">Cookies de medição de audiência</p>
-<p id="cookie-text" class="mt-1 text-[#5e5e5b]">O site usa o Google Tag Manager para medir quantas pessoas acessam cada página. Esses cookies só são ativados com a sua autorização. A <a href="/privacidade.html" class="underline text-sage">política de privacidade</a> explica os detalhes.</p>
+<p id="cookie-text" class="mt-1 text-[#4A5254]">O site usa o Google Tag Manager para medir quantas pessoas acessam cada página. Esses cookies só são ativados com a sua autorização. A <a href="/privacidade.html" class="underline text-sage">política de privacidade</a> explica os detalhes.</p>
 </div>
 <div class="flex gap-3">
-<button type="button" id="cookie-recusar" class="px-4 py-2.5 text-sm font-medium rounded-lg border border-black/20 text-[#34322d] hover:bg-black/5">Recusar</button>
+<button type="button" id="cookie-recusar" class="px-4 py-2.5 text-sm font-medium rounded-lg border border-black/20 text-[#222A2B] hover:bg-black/5">Recusar</button>
 <button type="button" id="cookie-aceitar" class="px-4 py-2.5 text-sm font-medium rounded-lg bg-sage text-white hover:opacity-90">Aceitar</button>
 </div>
 </div>

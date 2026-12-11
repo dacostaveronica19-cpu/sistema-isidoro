@@ -1,24 +1,25 @@
 /* I-BNCC · identidade visual do Sistema Isidoro */
-@font-face { font-family: 'Inter'; src: url('fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Crimson Text'; src: url('fonts/crimson-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Crimson Text'; src: url('fonts/crimson-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Crimson Text'; src: url('fonts/crimson-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: 'Literata'; src: url('fonts/literata-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Literata'; src: url('fonts/literata-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Literata'; src: url('fonts/literata-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
 :root {
-  --salvia: #5a7c6f;
-  --salvia-escuro: #3f5b50;
-  --salvia-claro: #e8efec;
-  --salvia-suave: #f2f6f4;
-  --tinta: #34322d;
-  --texto: #5e5e5b;
-  --texto-suave: #6b6a66;
-  --fundo: #f8f8f7;
+  --salvia: #1A4D54;
+  --salvia-escuro: #123A40;
+  --salvia-claro: #E3ECEC;
+  --salvia-suave: #EEF3F2;
+  --tinta: #222A2B;
+  --texto: #4A5254;
+  --texto-suave: #5C6466;
+  --fundo: #F7F5F0;
   --cartao: #ffffff;
   --borda: rgba(0, 0, 0, .1);
   --borda-suave: rgba(0, 0, 0, .06);
   --azul: #2f6a9a;
   --azul-claro: #e6eff7;
-  --pago: #9a4a12;
+  --pago: #B4502B;
   --pago-claro: #fbe9dc;
   --sugestao: #7a5a00;
   --sugestao-claro: #fbf1d3;
@@ -28,24 +29,24 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--fundo); color: var(--tinta);
+  margin: 0; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; background: var(--fundo); color: var(--tinta);
   line-height: 1.5; font-size: 16px; padding-bottom: calc(var(--abas-altura) + env(safe-area-inset-bottom));
 }
 a { color: var(--salvia); }
 button { font: inherit; color: inherit; }
-.serif { font-family: 'Crimson Text', Georgia, serif; }
+.serif { font-family: 'Literata', Georgia, serif; }
 
 /* Topo */
 .topo { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--borda); padding-top: env(safe-area-inset-top); }
 .topo-linha { max-width: 760px; margin: 0 auto; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; }
-.marca { font-family: 'Crimson Text', Georgia, serif; font-weight: 700; font-size: 26px; color: var(--tinta); text-decoration: none; letter-spacing: -.01em; }
+.marca { font-family: 'Literata', Georgia, serif; font-weight: 700; font-size: 26px; color: var(--tinta); text-decoration: none; letter-spacing: -.01em; }
 .marca span { color: var(--salvia); }
 .contexto { font-size: 13px; color: var(--texto-suave); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .btn-instalar { background: var(--salvia); color: #fff; border: 0; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
 
 /* Tela */
 main { max-width: 760px; margin: 0 auto; padding: 16px 16px 32px; outline: none; }
-h1, h2, h3 { font-family: 'Crimson Text', Georgia, serif; color: var(--tinta); line-height: 1.2; }
+h1, h2, h3 { font-family: 'Literata', Georgia, serif; color: var(--tinta); line-height: 1.2; }
 h1 { font-size: 30px; margin: 8px 0 4px; }
 h2 { font-size: 24px; margin: 24px 0 8px; }
 h3 { font-size: 20px; margin: 20px 0 8px; }
@@ -55,7 +56,7 @@ h3 { font-size: 20px; margin: 20px 0 8px; }
 /* Resumo */
 .resumo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 8px; }
 .resumo > div { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: 10px 12px; }
-.resumo b { display: block; font-family: 'Crimson Text', Georgia, serif; font-size: 26px; line-height: 1.1; color: var(--salvia-escuro); }
+.resumo b { display: block; font-family: 'Literata', Georgia, serif; font-size: 26px; line-height: 1.1; color: var(--salvia-escuro); }
 .resumo span { font-size: 12px; color: var(--texto-suave); }
 .barra { height: 6px; background: var(--salvia-claro); border-radius: 99px; overflow: hidden; margin-top: 6px; }
 .barra i { display: block; height: 100%; background: var(--salvia); border-radius: 99px; }
@@ -180,7 +181,7 @@ a.contexto::after { content: "▾"; font-size: 11px; opacity: .7; }
 .etapa.foco { border-color: var(--salvia); box-shadow: 0 0 0 2px rgba(90,124,111,.18); }
 .anos { display: grid; gap: 8px; }
 .ano-item { border: 1px solid var(--borda); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; background: #fff; }
-.ano-item > b { font-family: 'Crimson Text', Georgia, serif; font-size: 18px; }
+.ano-item > b { font-family: 'Literata', Georgia, serif; font-size: 18px; }
 .ano-item.indisponivel { display: flex; justify-content: space-between; align-items: center; background: transparent; opacity: .6; }
 .ano-item.indisponivel span { font-size: 12px; }
 .ano-comps { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -194,7 +195,7 @@ a.contexto::after { content: "▾"; font-size: 11px; opacity: .7; }
 .ponte summary::-webkit-details-marker { display: none; }
 .ponte summary::after { content: "Ver a ponte ▾"; font-size: 12px; color: #6a3d80; font-weight: 600; }
 .ponte[open] summary::after { content: "Fechar ▴"; }
-.ponte-titulo { font-family: 'Crimson Text', Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.2; }
+.ponte-titulo { font-family: 'Literata', Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.2; }
 .ponte-discs { display: flex; flex-wrap: wrap; gap: 4px; }
 .ponte-ideia { font-style: italic; color: var(--texto-suave); }
 .ponte p { margin: 6px 0; }
@@ -234,16 +235,16 @@ a.contexto::after { content: "▾"; font-size: 11px; opacity: .7; }
   @page { size: A4; margin: 18mm 16mm; }
   body.imprimindo > *:not(#impressao) { display: none !important; }
   body.imprimindo { background: #fff; padding: 0 !important; }
-  body.imprimindo #impressao { display: block; font-family: Inter, Arial, sans-serif; font-size: 10.5pt; color: #222; line-height: 1.4; }
-  #impressao h1 { font-family: 'Crimson Text', Georgia, serif; color: #3f5b50; font-size: 20pt; margin: 0 0 2pt; }
-  #impressao h2 { font-family: 'Crimson Text', Georgia, serif; color: #3f5b50; font-size: 14pt; margin: 14pt 0 5pt; break-after: avoid; }
+  body.imprimindo #impressao { display: block; font-family: 'Atkinson Hyperlegible', Arial, sans-serif; font-size: 10.5pt; color: #222; line-height: 1.4; }
+  #impressao h1 { font-family: 'Literata', Georgia, serif; color: #1A4D54; font-size: 20pt; margin: 0 0 2pt; }
+  #impressao h2 { font-family: 'Literata', Georgia, serif; color: #123A40; font-size: 14pt; margin: 14pt 0 5pt; break-after: avoid; }
   #impressao h3 { font-size: 11pt; margin: 10pt 0 4pt; break-after: avoid; }
   #impressao .imp-sub { color: #6b6a66; margin: 0 0 10pt; }
   #impressao .imp-forte { font-weight: 700; }
   #impressao .imp-nota { font-style: italic; color: #6b6a66; font-size: 9pt; margin-top: 14pt; }
   #impressao table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 4pt 0 8pt; }
   #impressao th, #impressao td { border: 0.6pt solid #bfbfbf; padding: 4pt 5pt; text-align: left; vertical-align: top; word-wrap: break-word; }
-  #impressao th { background: #e8efec; color: #3f5b50; }
+  #impressao th { background: #E3ECEC; color: #123A40; }
   #impressao .imp-kv td:first-child { font-weight: 700; }
   #impressao tr { break-inside: avoid; }
 }
@@ -279,3 +280,9 @@ details.outra li > button { border: 0; background: none; padding: 0; font: inher
 body.com-integracao .abas { grid-template-columns: repeat(7, 1fr); }
 body.com-integracao .abas a { font-size: 9.5px; letter-spacing: -.01em; }
 .aviso-escopo { font-size: 13px; color: var(--texto-suave); background: var(--salvia-suave); border-left: 3px solid var(--salvia); border-radius: 0 10px 10px 0; padding: 8px 12px; margin: 10px 0 16px; }
+
+/* Marca: símbolo da coluna ao lado do nome */
+.marca { display: inline-flex; align-items: center; gap: 8px; }
+.marca img { height: 30px; width: auto; display: block; }
+.topo { box-shadow: inset 0 -3px 0 #C85A32; }
+.marca b { font-weight: inherit; }
