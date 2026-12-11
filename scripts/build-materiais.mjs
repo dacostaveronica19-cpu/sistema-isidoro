@@ -35,6 +35,16 @@ const PRECOS = JSON.parse(readFileSync(join(ROOT, 'config', 'precos.json'), 'utf
 // Textos da página /comece/ (link da bio) e endereço do formulário de inscrição por e-mail.
 const CAPTACAO = JSON.parse(readFileSync(join(ROOT, 'config', 'captacao.json'), 'utf8'));
 const RESERVED_SLUGS = new Set(FILTROS.grupos.map((g) => g.id));
+// Jogos hospedados no próprio domínio (pasta jogos/, mantida à mão). Links do blog para o endereço
+// antigo de cada jogo passam a apontar para o endereço no portal, e a página do material ganha o botão "Jogar agora".
+const JOGOS = [
+  {
+    caminho: '/jogos/otzi/',
+    titulo: 'O enigma do Homem de Gelo',
+    antigo: /https?:\/\/dacostaveronica19-cpu\.github\.io\/iceman-game(?:\/(?:index\.html)?)?(?=["'?#\s<]|$)/gi,
+  },
+];
+const comJogosNoPortal = (html) => JOGOS.reduce((h, j) => h.replace(j.antigo, SITE + j.caminho), String(html ?? ''));
 const TIPO_GRUPO = { id: 'tipo', titulo: 'Tipo de material' };
 
 // ---------- utilidades ----------
@@ -197,10 +207,12 @@ const SANITIZE = {
   disallowedTagsMode: 'discard',
   transformTags: {
     h1: 'h2',
-    // Link sem endereço http(s) vira texto simples; os demais abrem em nova aba.
-    a: (tagName, attribs) => /^https?:\/\//i.test(attribs.href || '')
-      ? { tagName, attribs: { ...attribs, target: '_blank', rel: 'noopener noreferrer' } }
-      : { tagName: 'span', attribs: {} },
+    // Link sem endereço http(s) vira texto simples; os de outros sites abrem em nova aba, os do portal na mesma.
+    a: (tagName, attribs) => {
+      if (!/^https?:\/\//i.test(attribs.href || '')) return { tagName: 'span', attribs: {} };
+      if (attribs.href.startsWith(SITE + '/')) { const { target, rel, ...resto } = attribs; return { tagName, attribs: resto }; }
+      return { tagName, attribs: { ...attribs, target: '_blank', rel: 'noopener noreferrer' } };
+    },
     img: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: 'lazy', referrerpolicy: 'no-referrer' } }),
   },
   // Imagem sem endereço https (relativo, http ou inexistente) é descartada.
@@ -283,7 +295,8 @@ ${PAGE_SCRIPT}
 function materialPage(m) {
   const { post, key, title, slug, url, description, image, labels, price, buy, inclui, modified } = m;
   const typeInfo = TYPES[key];
-  const body = sanitizeHtml(String(post.content || ''), SANITIZE);
+  const body = sanitizeHtml(comJogosNoPortal(post.content), SANITIZE);
+  const jogo = JOGOS.find((j) => body.includes(`href="${SITE}${j.caminho}"`));
   const date = post.date ? new Date(post.date) : null;
   const dateText = date && !isNaN(date) ? date.toLocaleDateString('pt-BR', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Sao_Paulo' }) : '';
   const schema = {
@@ -315,6 +328,11 @@ ${buy ? `<a href="${esc(buy)}" target="_blank" rel="noopener noreferrer" class="
 <ul class="mt-2 list-disc pl-5 space-y-1 text-sm text-[#5e5e5b]">${inclui.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
 </div>` : ''}
 </div>` : '';
+  const jogoBox = jogo ? `
+<div class="mb-8 rounded-xl border border-black/10 bg-white p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div><p class="text-lg font-bold font-serif text-[#34322d]">${esc(jogo.titulo)}</p><p class="text-sm text-[#5e5e5b]">Jogo gratuito, direto no navegador.</p></div>
+<a href="${esc(jogo.caminho)}" class="inline-flex justify-center items-center px-6 py-3 bg-sage text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity">Jogar agora</a>
+</div>` : '';
   const featured = httpsUrl(post.featured_image) ? `<div class="mb-8"><img src="${esc(httpsUrl(post.featured_image))}" alt="" loading="lazy" class="w-full max-h-[32rem] object-cover rounded-xl"></div>` : '';
   const facetLinks = FILTROS.grupos.flatMap((g) => (m.facets[g.id] || []).map((v) => `<a href="/materiais/${g.id}/${v}/" class="inline-block px-2 py-0.5 rounded-full bg-[#f1f1ef] text-xs text-[#5e5e5b] hover:bg-sage hover:text-white normal-case tracking-normal">${esc(valorPorSlug(g.id, v).nome)}</a>`));
   const chips = (facetLinks.length ? facetLinks : labels.map((n) => `<span class="inline-block px-2 py-0.5 rounded-full bg-[#f1f1ef] text-xs text-[#5e5e5b] normal-case tracking-normal">${esc(n)}</span>`)).join(' ');
@@ -330,7 +348,7 @@ ${buy ? `<a href="${esc(buy)}" target="_blank" rel="noopener noreferrer" class="
 <p class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sage mb-3">${esc(typeInfo.label)} ${chips}</p>
 <h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#34322d]">${esc(title)}</h1>
 ${dateText ? `<p class="mt-4 text-sm text-[#6b6a66]">${esc(dateText)}</p>` : ''}
-</header>${buyBox}
+</header>${buyBox}${jogoBox}
 ${featured}
 <div class="article-prose text-base leading-8 text-[#34322d]">
 ${body}
@@ -563,6 +581,57 @@ ${outros.length ? `<section class="mt-12 border-t border-black/10 pt-6"><h2 clas
   };
 }
 
+// ---------- página inicial ----------
+// Cartões das listas da página inicial, iguais aos que o JavaScript do index.html monta a partir da API.
+// Ficam escritos no HTML para que buscadores e visitantes sem JavaScript vejam os materiais.
+const SECOES_INICIO = {
+  recursos: { type: 'Recurso especial', primary: 'Ver detalhes' },
+  planos: { type: 'Plano de aula', primary: 'Ver plano de aula' },
+  downloads: { type: 'Material gratuito', primary: 'Ver material' },
+};
+function naSecao(item, key) {
+  return Object.values(item.post.categories || {}).flatMap((c) => ancestorsOf(c.slug)).includes(CATEGORIES[key]);
+}
+function cartaoInicio(i, key) {
+  const ui = SECOES_INICIO[key];
+  const loja = key === 'recursos';
+  const preco = loja ? i.price : '';
+  const comprar = loja ? i.buy : '';
+  const btnBase = 'w-full inline-flex justify-center items-center px-4 py-2.5 text-sm font-medium rounded-lg transition-opacity';
+  const labels = i.labels.map((n) => `<span class="inline-block px-2 py-0.5 rounded-full bg-[#f1f1ef] text-xs text-[#5e5e5b]">${esc(n)}</span>`).join('');
+  return `<div data-estatico class="bg-white rounded-xl overflow-hidden shadow-sm border border-black/5 flex flex-col justify-between hover:shadow-md transition-shadow duration-200">
+<div><div class="h-48 w-full bg-gray-100 relative"><img src="${esc(i.image)}" alt="" class="w-full h-full object-cover" loading="lazy" onerror="this.src='${DEFAULT_IMAGE}';"></div>
+<div class="p-6"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-semibold text-sage uppercase tracking-wider">${esc(ui.type)}</span>${labels}</div><h3 class="text-xl font-bold font-serif mt-3 text-[#34322d] leading-snug">${esc(i.title)}</h3>
+<p class="text-sm text-[#5e5e5b] mt-3 line-clamp-3">${esc(i.description)}</p></div></div>
+<div class="p-6 pt-0 mt-auto space-y-3">${preco ? `<p class="text-xl font-bold font-serif text-[#34322d]">${esc(preco)}</p>` : ''}<a href="/materiais/${encodeURIComponent(i.slug)}/" class="${btnBase} ${comprar ? 'border border-sage text-sage hover:bg-sage/5' : 'bg-sage text-white hover:opacity-90'}">${esc(ui.primary)}</a>${comprar ? `<a href="${esc(comprar)}" target="_blank" rel="noopener noreferrer" class="${btnBase} bg-sage text-white hover:opacity-90">Comprar na ${platformOf(comprar)}<span class="sr-only"> (abre em nova aba)</span></a>` : ''}</div>
+</div>`;
+}
+// Troca o que está entre <!-- lista-estatica:nome --> e <!-- /lista-estatica:nome --> no index.html.
+// Sem os marcadores, avisa e deixa o arquivo como está.
+function trocarBloco(html, nome, conteudo) {
+  const ini = `<!-- lista-estatica:${nome} -->`;
+  const fim = `<!-- /lista-estatica:${nome} -->`;
+  const a = html.indexOf(ini);
+  const b = html.indexOf(fim, a);
+  if (a < 0 || b < 0) { console.warn(`index.html: marcadores da lista "${nome}" não encontrados; a lista não foi escrita.`); return html; }
+  return html.slice(0, a + ini.length) + '\n' + conteudo + (conteudo ? '\n' : '') + html.slice(b);
+}
+function paginaInicial(html, items, grupos) {
+  const vazio = { recursos: 'Nenhum recurso exclusivo disponível no momento.', planos: 'Nenhum plano de aula disponível no momento.', downloads: 'Nenhum material gratuito disponível no momento.' };
+  for (const key of Object.keys(SECOES_INICIO)) {
+    const lista = items.filter((i) => naSecao(i, key));
+    html = trocarBloco(html, key, lista.length ? lista.map((i) => cartaoInicio(i, key)).join('\n') : `<div class="col-span-full text-center py-12 text-sm text-[#6b6a66]">${vazio[key]}</div>`);
+    html = html.replace(new RegExp(`(<span[^>]*data-count="${key}"[^>]*>)[^<]*(</span>)`), `$1${lista.length ? `${lista.length} ${lista.length === 1 ? 'material' : 'materiais'}` : ''}$2`);
+  }
+  const explorar = grupos.filter((g) => ['etapa', 'componente', 'area'].includes(g.id));
+  html = trocarBloco(html, 'explorar', explorar.map((g) => `<div><h3 class="text-sm font-medium text-[#34322d]">${esc(g.titulo)}</h3><div class="mt-2 flex flex-wrap gap-2">${g.valores.map((v) => `<a href="/materiais/${encodeURIComponent(g.id)}/${encodeURIComponent(v.slug)}/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-black/15 bg-white text-sm text-[#34322d] hover:border-sage transition-colors">${esc(v.nome)} <span class="text-xs opacity-70">${Number(v.total)}</span></a>`).join('')}</div></div>`).join('\n'));
+  // A caixa "Explorar os materiais" só aparece quando tem conteúdo.
+  html = explorar.length
+    ? html.replace('<div id="explorar" class="mt-8 hidden" hidden>', '<div id="explorar" class="mt-8">')
+    : html.replace('<div id="explorar" class="mt-8">', '<div id="explorar" class="mt-8 hidden" hidden>');
+  return html;
+}
+
 // ---------- execução ----------
 const rawPosts = await loadPosts();
 const items = [];
@@ -614,6 +683,7 @@ for (const m of items) {
 }
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'index.html'), hubPage(items));
+writeFileSync(join(ROOT, 'index.html'), paginaInicial(index, items, grupos));
 mkdirSync(join(ROOT, 'comece'), { recursive: true });
 writeFileSync(join(ROOT, 'comece', 'index.html'), comecePage(items));
 if (!items.some((i) => i.slug === CAPTACAO.material)) console.warn(`config/captacao.json: nenhum material com o endereço "${CAPTACAO.material}".`);
@@ -682,6 +752,7 @@ const urls = [
   `<url><loc>${SITE}/</loc></url>`,
   `<url><loc>${SITE}/materiais/</loc></url>`,
   `<url><loc>${SITE}/comece/</loc></url>`,
+  ...JOGOS.filter((j) => existsSync(join(ROOT, j.caminho, 'index.html'))).map((j) => `<url><loc>${SITE}${j.caminho}</loc></url>`),
   ...(items.some((i) => i.formacao) ? [`<url><loc>${SITE}/formacao-continuada/</loc></url>`] : []),
   ...landings.map((u) => `<url><loc>${esc(u)}</loc></url>`),
   `<url><loc>${SITE}/privacidade.html</loc></url>`,
