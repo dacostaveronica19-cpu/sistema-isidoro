@@ -53,7 +53,7 @@
     {
      "slug": "historia",
      "nome": "História",
-     "total": 27
+     "total": 28
     },
     {
      "slug": "geografia",
@@ -94,7 +94,7 @@
     {
      "slug": "historia-antiga",
      "nome": "História Antiga",
-     "total": 7
+     "total": 8
     },
     {
      "slug": "historia-moderna",
@@ -138,6 +138,11 @@
      "total": 8
     },
     {
+     "slug": "casa",
+     "nome": "Aprender em casa",
+     "total": 1
+    },
+    {
      "slug": "formacao",
      "nome": "Formação continuada",
      "total": 10
@@ -146,6 +151,26 @@
   }
  ],
  "materiais": [
+  {
+   "slug": "dossie-de-investigacao-rastros-do-passado",
+   "titulo": "Dossiê de Investigação: Rastros do Passado",
+   "descricao": "Caderno de férias para imprimir: três casos de História para crianças de 9 a 12 anos resolverem em casa, com lápis e papel e pouco uso de telas.",
+   "tipo": "casa",
+   "imagem": "https://academiaisidoro.wordpress.com/wp-content/uploads/2026/05/academia-isidoro-6a036c94490d0.png",
+   "preco": "R$ 9,90",
+   "comprar": "https://pay.hotmart.com/H108903154L",
+   "etapa": [],
+   "componente": [
+    "historia"
+   ],
+   "area": [
+    "historia-antiga"
+   ],
+   "rotulos": [
+    "pré-história"
+   ],
+   "data": "2026-12-11T03:12:12.000Z"
+  },
   {
    "slug": "a-ia-ja-faz-o-trabalho-de-juniores-e-agora-o-conselho-de-dario-amodei-e-14-cursos-gratuitos-para-comecar-hoje",
    "titulo": "A IA já faz o trabalho de juniores. E agora? O conselho de Dario Amodei — e 14 cursos gratuitos para começar hoje",

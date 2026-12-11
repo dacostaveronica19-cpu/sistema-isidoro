@@ -5,13 +5,14 @@ Gerado pela rotina de atualização. Mostra como os materiais do blog foram clas
 ## Materiais por filtro
 **Etapa ou modalidade**: EJA (7), Anos Iniciais (3), 6º ano (6), 7º ano (4), 8º ano (5), 9º ano (6), Ensino Médio (10), Educação Inclusiva (8)
 
-**Componente curricular**: História (27), Geografia (2), Matemática (2), Língua Portuguesa (1), Sociologia (1), Arte (1), Computação (1)
+**Componente curricular**: História (28), Geografia (2), Matemática (2), Língua Portuguesa (1), Sociologia (1), Arte (1), Computação (1)
 
-**Período ou tema histórico**: História Antiga (7), História Moderna (5), História Contemporânea (4), História do Brasil (11), História da África (4)
+**Período ou tema histórico**: História Antiga (8), História Moderna (5), História Contemporânea (4), História do Brasil (11), História da África (4)
 
-**Tipo de material**: Plano de aula (5), Material gratuito (21), Recurso especial (8), Formação continuada (10)
+**Tipo de material**: Plano de aula (5), Material gratuito (21), Recurso especial (8), Aprender em casa (1), Formação continuada (10)
 
-## Sem etapa ou modalidade (7)
+## Sem etapa ou modalidade (8)
+- Dossiê de Investigação: Rastros do Passado (aprender em casa)
 - A IA já faz o trabalho de juniores. E agora? O conselho de Dario Amodei — e 14 cursos gratuitos para começar hoje (formação continuada)
 - IA na escola: antes de ensinar a ferramenta, precisamos formar quem ensina (formação continuada)
 - IA – O altar que ninguém acendeu, mas todos alimentam (formação continuada)
