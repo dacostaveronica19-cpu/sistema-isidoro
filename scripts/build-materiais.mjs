@@ -17,8 +17,10 @@ import sanitizeHtml from 'sanitize-html';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://sistemaisidoro.com.br';
 const API = 'https://public-api.wordpress.com/rest/v1.1/sites/academiaisidoro.wordpress.com/posts';
-const CATEGORIES = { recursos: 'loja-recursos-especiais', planos: 'planos-de-aula', downloads: 'materiais-didaticos' };
+const CATEGORIES = { casa: 'aprender-em-casa', recursos: 'loja-recursos-especiais', planos: 'planos-de-aula', downloads: 'materiais-didaticos' };
 const TYPES = {
+  // Materiais para as famílias (crianças e adolescentes em casa), vendidos como os da loja. Página própria em /aprender-em-casa/.
+  casa: { label: 'Aprender em casa', paid: true },
   recursos: { label: 'Recurso especial', paid: true },
   planos: { label: 'Plano de aula', paid: false },
   downloads: { label: 'Material gratuito', paid: false },
@@ -123,7 +125,7 @@ async function loadPosts() {
 
 function classify(post) {
   const slugs = Object.values(post.categories || {}).flatMap((c) => ancestorsOf(c.slug));
-  return ['recursos', 'planos', 'downloads'].find((k) => slugs.includes(CATEGORIES[k])) || (isFormacao(post) ? 'formacao' : null);
+  return ['casa', 'recursos', 'planos', 'downloads'].find((k) => slugs.includes(CATEGORIES[k])) || (isFormacao(post) ? 'formacao' : null);
 }
 function isFormacao(post) {
   const slugs = Object.values(post.categories || {}).flatMap((c) => ancestorsOf(c.slug));
@@ -341,7 +343,7 @@ ${buy ? `<a href="${esc(buy)}" target="_blank" rel="noopener noreferrer" class="
 <div class="max-w-3xl mx-auto">
 <nav aria-label="Navegação" class="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
 <a href="/" class="inline-flex items-center gap-2 text-sage hover:underline">← Voltar ao portal</a>
-<a href="/materiais/" class="text-sage hover:underline">Todos os materiais</a>${m.formacao ? '\n<a href="/formacao-continuada/" class="text-sage hover:underline">Formação continuada</a>' : ''}
+<a href="/materiais/" class="text-sage hover:underline">Todos os materiais</a>${key === 'casa' ? '\n<a href="/aprender-em-casa/" class="text-sage hover:underline">Aprender em casa</a>' : ''}${m.formacao ? '\n<a href="/formacao-continuada/" class="text-sage hover:underline">Formação continuada</a>' : ''}
 </nav>
 <article>
 <header class="mb-8 border-b border-black/10 pb-6">
@@ -367,7 +369,7 @@ ${body}
   });
 }
 
-const TIPO_ORDEM = ['planos', 'downloads', 'recursos', 'formacao'];
+const TIPO_ORDEM = ['planos', 'downloads', 'recursos', 'casa', 'formacao'];
 const chipBase = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm transition-colors';
 
 function itemCard(i, { showChips = true } = {}) {
@@ -530,6 +532,33 @@ function ofertaBox() {
 </div>`;
 }
 
+// Página /aprender-em-casa/: materiais lúdicos para as famílias. Existe mesmo sem material publicado,
+// para que o endereço funcione desde já; vazia, avisa que os materiais estão a caminho e pede aos buscadores que não a listem.
+const CASA_TEXTO = 'Materiais lúdicos para crianças e adolescentes aprenderem em casa, com o mínimo de uso de telas: cadernos em PDF para imprimir e resolver com lápis e papel.';
+function casaPage(items) {
+  const lista = items.filter((i) => naSecao(i, 'casa'));
+  const main = `<main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<div class="max-w-3xl mx-auto">
+<nav aria-label="Navegação" class="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium"><a href="/" class="text-sage hover:underline">← Voltar ao portal</a><a href="/materiais/" class="text-sage hover:underline">Todos os materiais</a></nav>
+<h1 class="text-4xl sm:text-5xl font-bold font-serif leading-tight text-[#34322d]">Aprender em casa</h1>
+<p class="mt-4 text-base text-[#5e5e5b]">${esc(CASA_TEXTO)}</p>
+<p class="mt-3 text-sm text-[#6b6a66]">Materiais de ${esc(AUTHOR)}, professora de História, com as respostas no fim de cada caderno para a família acompanhar.</p>
+${lista.length ? `<ul class="mt-8 space-y-4">
+${lista.map((i) => itemCard(i, { showChips: false })).join('\n')}
+</ul>` : '<p class="mt-8 rounded-xl border border-black/10 bg-white p-5 text-[#5e5e5b]">Os primeiros materiais desta seção estão a caminho.</p>'}
+</div>
+</main>`;
+  return pageShell({
+    title: 'Aprender em casa | Sistema Isidoro',
+    description: truncate(CASA_TEXTO, 155),
+    canonical: SITE + '/aprender-em-casa/',
+    ogType: 'website',
+    ogImage: lista[0] ? lista[0].image : DEFAULT_IMAGE,
+    extraHead: lista.length ? '' : '<meta name="robots" content="noindex">',
+    main,
+  });
+}
+
 function formacaoPage(items) {
   const lista = items.filter((i) => i.formacao);
   const main = `<main class="flex-grow w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -585,6 +614,7 @@ ${outros.length ? `<section class="mt-12 border-t border-black/10 pt-6"><h2 clas
 // Cartões das listas da página inicial, iguais aos que o JavaScript do index.html monta a partir da API.
 // Ficam escritos no HTML para que buscadores e visitantes sem JavaScript vejam os materiais.
 const SECOES_INICIO = {
+  casa: { type: 'Aprender em casa', primary: 'Ver detalhes' },
   recursos: { type: 'Recurso especial', primary: 'Ver detalhes' },
   planos: { type: 'Plano de aula', primary: 'Ver plano de aula' },
   downloads: { type: 'Material gratuito', primary: 'Ver material' },
@@ -594,7 +624,7 @@ function naSecao(item, key) {
 }
 function cartaoInicio(i, key) {
   const ui = SECOES_INICIO[key];
-  const loja = key === 'recursos';
+  const loja = TYPES[key].paid;
   const preco = loja ? i.price : '';
   const comprar = loja ? i.buy : '';
   const btnBase = 'w-full inline-flex justify-center items-center px-4 py-2.5 text-sm font-medium rounded-lg transition-opacity';
@@ -617,12 +647,16 @@ function trocarBloco(html, nome, conteudo) {
   return html.slice(0, a + ini.length) + '\n' + conteudo + (conteudo ? '\n' : '') + html.slice(b);
 }
 function paginaInicial(html, items, grupos) {
-  const vazio = { recursos: 'Nenhum recurso exclusivo disponível no momento.', planos: 'Nenhum plano de aula disponível no momento.', downloads: 'Nenhum material gratuito disponível no momento.' };
+  const vazio = { casa: 'Nenhum material disponível no momento.', recursos: 'Nenhum recurso exclusivo disponível no momento.', planos: 'Nenhum plano de aula disponível no momento.', downloads: 'Nenhum material gratuito disponível no momento.' };
   for (const key of Object.keys(SECOES_INICIO)) {
     const lista = items.filter((i) => naSecao(i, key));
     html = trocarBloco(html, key, lista.length ? lista.map((i) => cartaoInicio(i, key)).join('\n') : `<div class="col-span-full text-center py-12 text-sm text-[#6b6a66]">${vazio[key]}</div>`);
     html = html.replace(new RegExp(`(<span[^>]*data-count="${key}"[^>]*>)[^<]*(</span>)`), `$1${lista.length ? `${lista.length} ${lista.length === 1 ? 'material' : 'materiais'}` : ''}$2`);
   }
+  // A seção "Aprender em casa" só aparece na página inicial quando tem material publicado.
+  html = items.some((i) => naSecao(i, 'casa'))
+    ? html.replace('<section id="aprender-em-casa" class="scroll-mt-20 hidden" hidden>', '<section id="aprender-em-casa" class="scroll-mt-20">')
+    : html.replace('<section id="aprender-em-casa" class="scroll-mt-20">', '<section id="aprender-em-casa" class="scroll-mt-20 hidden" hidden>');
   const explorar = grupos.filter((g) => ['etapa', 'componente', 'area'].includes(g.id));
   html = trocarBloco(html, 'explorar', explorar.map((g) => `<div><h3 class="text-sm font-medium text-[#34322d]">${esc(g.titulo)}</h3><div class="mt-2 flex flex-wrap gap-2">${g.valores.map((v) => `<a href="/materiais/${encodeURIComponent(g.id)}/${encodeURIComponent(v.slug)}/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-black/15 bg-white text-sm text-[#34322d] hover:border-sage transition-colors">${esc(v.nome)} <span class="text-xs opacity-70">${Number(v.total)}</span></a>`).join('')}</div></div>`).join('\n'));
   // A caixa "Explorar os materiais" só aparece quando tem conteúdo.
@@ -687,6 +721,8 @@ writeFileSync(join(ROOT, 'index.html'), paginaInicial(index, items, grupos));
 mkdirSync(join(ROOT, 'comece'), { recursive: true });
 writeFileSync(join(ROOT, 'comece', 'index.html'), comecePage(items));
 if (!items.some((i) => i.slug === CAPTACAO.material)) console.warn(`config/captacao.json: nenhum material com o endereço "${CAPTACAO.material}".`);
+mkdirSync(join(ROOT, 'aprender-em-casa'), { recursive: true });
+writeFileSync(join(ROOT, 'aprender-em-casa', 'index.html'), casaPage(items));
 if (items.some((i) => i.formacao)) {
   mkdirSync(join(ROOT, 'formacao-continuada'), { recursive: true });
   writeFileSync(join(ROOT, 'formacao-continuada', 'index.html'), formacaoPage(items));
@@ -756,6 +792,7 @@ const urls = [
   `<url><loc>${SITE}/comece/</loc></url>`,
   ...JOGOS.filter((j) => existsSync(join(ROOT, j.caminho, 'index.html'))).map((j) => `<url><loc>${SITE}${j.caminho}</loc></url>`),
   ...(items.some((i) => i.formacao) ? [`<url><loc>${SITE}/formacao-continuada/</loc></url>`] : []),
+  ...(items.some((i) => naSecao(i, 'casa')) ? [`<url><loc>${SITE}/aprender-em-casa/</loc></url>`] : []),
   ...landings.map((u) => `<url><loc>${esc(u)}</loc></url>`),
   `<url><loc>${SITE}/privacidade.html</loc></url>`,
   ...items.map((m) => `<url><loc>${esc(m.url)}</loc>${m.modified ? `<lastmod>${m.modified.slice(0, 10)}</lastmod>` : ''}</url>`),
@@ -763,4 +800,4 @@ const urls = [
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
-console.log(`${items.length} materiais gerados (${items.filter((i) => i.key === 'planos').length} planos, ${items.filter((i) => i.key === 'downloads').length} gratuitos, ${items.filter((i) => i.key === 'recursos').length} da loja, ${items.filter((i) => i.formacao).length} de formação continuada) e ${landings.length} páginas de filtro.`);
+console.log(`${items.length} materiais gerados (${items.filter((i) => i.key === 'casa').length} de aprender em casa, ${items.filter((i) => i.key === 'planos').length} planos, ${items.filter((i) => i.key === 'downloads').length} gratuitos, ${items.filter((i) => i.key === 'recursos').length} da loja, ${items.filter((i) => i.formacao).length} de formação continuada) e ${landings.length} páginas de filtro.`);
